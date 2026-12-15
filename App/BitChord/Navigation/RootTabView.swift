@@ -10,7 +10,7 @@ struct RootTabView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PlayerController.self) private var player
     @Environment(AppModel.self) private var model
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(LikeState.self) private var likeState
     @Environment(SearchHistory.self) private var searchHistory
     @Environment(\.locale) private var locale
@@ -71,7 +71,7 @@ struct RootTabView: View {
             .environment(model)
             .environment(router)
             .environment(player)
-            .environment(settings)
+            .environmentObject(settings)
             .environment(likeState)
             .environment(searchHistory)
             .environment(\.locale, locale)
