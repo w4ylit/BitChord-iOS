@@ -21,7 +21,7 @@ struct AlbumPlaylistScreen: View {
 
     @Environment(AppModel.self) private var model
     @Environment(PlayerController.self) private var player
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @State private var opened = false
     @State private var searching = false
     @State private var query = ""
