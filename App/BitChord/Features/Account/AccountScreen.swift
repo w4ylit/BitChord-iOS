@@ -70,7 +70,7 @@ struct AccountScreen: View {
             }
         }
         .settingsGroupList()
-        .contentMargins(.bottom, 24, for: .scrollContent)
+        .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 24) }
         .navigationTitle(L10n.accountScrobbling)
         .navigationBarTitleDisplayMode(.inline)
         .accountAlert($alert) { which in
