@@ -143,7 +143,7 @@ struct ListenTogetherPage: View {
             // The top bar's ping line stays current while the page is looked at: every 10 s, the
             // interval Android's health monitor uses while this screen is active.
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(10))
+                try? await sleep(for: .seconds(10))
                 await model.refreshServer()
             }
         }
@@ -368,7 +368,7 @@ private struct PartyNowPlayingSection: View {
         .task(id: "\(state.playback.seq)-\(state.playback.isPlaying)") {
             while !Task.isCancelled {
                 positionMs = await model.service.partyPositionMs() ?? 0
-                try? await Task.sleep(for: .milliseconds(250))
+                try? await sleep(for: .milliseconds(250))
             }
         }
     }
