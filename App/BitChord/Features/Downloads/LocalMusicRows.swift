@@ -147,7 +147,7 @@ struct LocalSongRow: View {
     let onMore: () -> Void
     let onSwipe: () -> Void
 
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
         HStack(spacing: 14) {
