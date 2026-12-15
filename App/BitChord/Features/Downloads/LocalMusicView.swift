@@ -35,7 +35,7 @@ struct LocalMusicView: View {
     @Environment(AppModel.self) private var model
     @Environment(PlayerController.self) private var player
     @Environment(AppRouter.self) private var router
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
 
     init(title: String, browseId: String, songs: [Song], collections: [DownloadedCollection] = [],
