@@ -1,5 +1,5 @@
 import Foundation
-import Observation
+import Combine
 
 // Ports data/settings/SearchHistory.kt.
 
@@ -13,8 +13,7 @@ import Observation
 /// contain any character, so no delimited string). Because it shares that storage, a settings
 /// import replaces it: call ``reload()`` after ``AppSettings/importPrefs(_:)``.
 @MainActor
-@Observable
-public final class SearchHistory {
+public final class SearchHistory: ObservableObject {
     /// Deep enough to be useful, shallow enough that the list stays scannable.
     nonisolated public static let maxEntries = 20
 
@@ -22,9 +21,9 @@ public final class SearchHistory {
     public static let shared = SearchHistory()
 
     /// Most recent first.
-    public private(set) var recent: [SearchHistoryEntity] = []
+    @Published public private(set) var recent: [SearchHistoryEntity] = []
 
-    @ObservationIgnored private let defaults: UserDefaults
+    private let defaults: UserDefaults
     private static var storageKey: String { AppSettings.Key.searchHistory.rawValue }
 
     public init(defaults: UserDefaults = .standard) {
