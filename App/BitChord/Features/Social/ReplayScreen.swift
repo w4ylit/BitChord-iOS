@@ -52,14 +52,14 @@ struct ReplayPage: View {
     @EnvironmentObject private var router: AppRouter
     @Environment(\.colorScheme) private var colorScheme
 
-    @State private var model: ReplayPageModel
+    @StateObject private var model: ReplayPageModel
     @State private var story: ReplayStoryLaunch?
     @State private var share: ReplayShareRequest?
 
     init(source: ReplayDataSource, landingPage: ReplayStoryPage = .intro, genresAvailable: Bool = false, period: ReplayPeriod? = nil) {
         self.landingPage = landingPage
         self.genresAvailable = genresAvailable
-        _model = State(initialValue: ReplayPageModel(source: source, period: period))
+        _model = StateObject(wrappedValue: ReplayPageModel(source: source, period: period))
     }
 
     private var dark: Bool { colorScheme == .dark }
