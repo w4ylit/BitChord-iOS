@@ -116,7 +116,7 @@ private struct LocalMusicFileImporter: ViewModifier {
 }
 
 private struct WebDavConflictPromptModifier: ViewModifier {
-    @Bindable var context: DownloadsContext
+    @ObservedObject var context: DownloadsContext
 
     func body(content: Content) -> some View {
         content.sheet(isPresented: Binding(
