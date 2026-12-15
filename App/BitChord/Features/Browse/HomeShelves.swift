@@ -185,7 +185,7 @@ struct RecentShelf: View {
     let onOpen: (ShelfItem) -> Void
     var onMenu: ((ShelfItem) -> Void)?
 
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     private static let tracksPerColumn = 4
 
     var body: some View {
