@@ -14,7 +14,7 @@ import SwiftUI
 struct BrowseActionsSheet: View {
     let item: BrowseItem
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(PlayerController.self) private var player
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
