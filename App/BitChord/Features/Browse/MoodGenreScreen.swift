@@ -12,7 +12,7 @@ import SwiftUI
 struct MoodGenreScreen: View {
     let moodGenre: MoodGenre
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var page = MoodGenreModel()
 
     var body: some View {
