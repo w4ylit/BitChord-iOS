@@ -38,8 +38,8 @@ struct AppShell: View {
             .environment(model.router)
             .environment(model.player)
             .environmentObject(model.settings)
-            .environment(model.likeState)
-            .environment(model.searchHistory)
+            .environmentObject(model.likeState)
+            .environmentObject(model.searchHistory)
             // Theme.kt: System follows the device; Light and Dark force it on every screen,
             // presented sheets included.
             .preferredColorScheme(model.settings.themeMode.colorScheme)
