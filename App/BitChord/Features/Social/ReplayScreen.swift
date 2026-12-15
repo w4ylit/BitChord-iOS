@@ -16,7 +16,7 @@ struct ReplayScreen: View {
     /// the top.
     var landingPage: ReplayStoryPage = .intro
 
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
 
     var body: some View {
         ReplayPage(source: source, landingPage: landingPage, genresAvailable: ReplayText.genresAvailable(settings: app.settings))
@@ -47,7 +47,7 @@ struct ReplayPage: View {
     let landingPage: ReplayStoryPage
     let genresAvailable: Bool
 
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @Environment(PlayerController.self) private var player
     @EnvironmentObject private var router: AppRouter
     @Environment(\.colorScheme) private var colorScheme
