@@ -265,7 +265,7 @@ private struct PortraitPlayer: View {
         let hero = router.nowPlaying.isBanner(live: heroMode)
         let bannerHeight = sleeveFrame == .zero ? 0 : sleeveFrame.maxY + NowPlayingLayout.artTitleGap / 2
         let spread = self.spread
-        let deckShown = model.panes.deckShown(picking: lyricsShare?.picking ?? false)
+        let deckShown = model.panes.deckShown(picking: lyricsShare.picking)
         ZStack(alignment: .top) {
             backdrop(main: main, seam: hero ? bannerHeight : 0)
                 .dockFade()
