@@ -10,7 +10,7 @@ import SwiftUI
 /// for the visit (``OfflineBackup/ordered(_:places:)``), or playing from it would reshuffle it.
 struct OfflineBackupScreen: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @State private var songs: [Song]?
     /// Where each row sits for this visit.
     @State private var places = OfflineBackup.Places()
