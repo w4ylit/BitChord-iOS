@@ -16,7 +16,7 @@ struct PlayerLyricStrip: View {
     var onOpen: () -> Void
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
         Group {
@@ -181,7 +181,7 @@ private struct SyncedLyricStripLine: View {
     let offsetMs: Int
     let onOpen: () -> Void
 
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
