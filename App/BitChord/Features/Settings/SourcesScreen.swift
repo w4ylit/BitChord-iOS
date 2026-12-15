@@ -396,7 +396,7 @@ struct ServerEditorSheet: View {
             }
             .interactiveDismissDisabled(testing)
         }
-        .presentationDetents([.medium, .large])
+        .compatibleSheetDetents(["medium", "large"])
     }
 
     @ViewBuilder
