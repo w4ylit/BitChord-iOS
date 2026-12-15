@@ -2,7 +2,7 @@
 
 These are the notes the iOS port was planned and checked against. Code comments cite their sections (for example "PORTING.md §4") and the open questions in section 6 (for example "Q8").
 
-Target: native iOS app in SwiftUI, iOS 17+.
+Target: native iOS app in SwiftUI, iOS 15+. The iOS 15 compatibility work is tracked in §7; lowering the deployment target alone is not considered a completed port.
 Source: [BitChord for Android](https://github.com/kushagrasinghx/BitChord), in Kotlin and Jetpack Compose (`app/`), plus a Go party server (`backend/`). The checklist was written against Android 1.7 ([tag v1.7](https://github.com/kushagrasinghx/BitChord/tree/v1.7)); items added from later Android releases say so, for example the app icon picker from 1.8.2.
 
 Android paths below are relative to [`app/src/main/java/com/music/bitchord/`](https://github.com/kushagrasinghx/BitChord/tree/v1.7/app/src/main/java/com/music/bitchord) in the upstream repository, unless they start with `app/`, `backend/`, `native/`, `docs/` or `res/` (short for `app/src/main/res/`), which are relative to the upstream repository root. Paths that start with `App/` or name an iOS test (`BitChordTests/…`, `LyricsTests/…`) are in this repository.
@@ -628,3 +628,26 @@ Each question has a recommendation and a short reason. Several depend on Q1, so 
 15. **Canvas sources: all four or only no-login ones?**
     - Recommendation: when Canvas comes (v2), ship Apple Music and the community index only. Leave out Spotify.
     - Why: the Spotify source needs users to paste their `sp_dc` cookie, and a hidden WebView to harvest a token. That is the most fragile and most privacy-sensitive path.
+
+
+## 7. iOS 15 compatibility port
+
+The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
+
+### 7.1 Changes made
+
+- Swift package platform minimum changed to iOS 15.
+- Xcode app deployment target changed to iOS 15.
+- Root scene lifecycle uses the iOS 15 one-argument `onChange` callback.
+- The tab shell now has an iOS 15 `NavigationView` fallback. Its hidden `NavigationLink` chain mirrors the router path and preserves push/back navigation.
+- Sheet detents are applied only on iOS 16 and later; iOS 15 uses the system sheet presentation.
+- Removed newer presentation-background and geometry-change modifiers from the tab shell. Geometry is measured with `GeometryReader`.
+- Replaced duration-based task sleeping and spring animation initializers in the tab shell with older equivalents.
+
+### 7.2 Remaining compatibility blockers
+
+This is an incremental port, not yet a complete iOS 15 build. The largest remaining blocker is Observation-based state: `AppModel`, `AppRouter`, player/settings state and other models use the iOS 17 Observation framework and SwiftUI's typed observable environment. These need to be migrated to an iOS 15-compatible `ObservableObject` / `@Published` / `@EnvironmentObject` architecture (or an equivalent backport), including all consuming views and tests.
+
+The app also contains SwiftUI APIs introduced after iOS 15 outside the root shell, plus App Intents, widget and other system integrations with newer OS requirements. Each needs an explicit availability guard, an iOS 15 fallback, or exclusion from the iOS 15 app target. Do not mark an item complete merely because the project file's deployment target is 15.
+
+Automix and widgets are not part of the user's requested iOS 15 feature scope. Preserve the core music experience: YouTube Music search and playback, background audio, queue, playlists, favorites, downloads, lyrics, artwork and player/navigation.
