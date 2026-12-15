@@ -33,7 +33,6 @@ struct NowPlayingScreen: View {
     @State private var lyricsShare = LyricsShareController()
 
     var body: some View {
-        @Bindable var model = model
         GeometryReader { proxy in
             ZStack {
                 if let song = player.currentSong {
@@ -62,7 +61,7 @@ struct NowPlayingScreen: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("screen.nowPlaying")
         .accessibilityAction(.escape) { router.nowPlaying.close() }
-        .sheet(item: $model.sheet) { sheet in
+        .sheet(item: Binding(get: { model.sheet }, set: { model.sheet = $0 })) { sheet in
             sheetContent(sheet)
         }
         .environment(\.injectedLyricsSession, model.lyrics)
