@@ -60,10 +60,8 @@ struct BrowseActionsSheet: View {
                         .padding(.top, 12)
                         .padding(.bottom, 24)
                 }
-                .scrollBounceBehavior(.basedOnSize)
             }
         }
-        .presentationDragIndicator(.visible)
         .onDisappear { store.pageMenuContext = nil }
         .task(id: item.browseId) {
             await store.loadPlaylistsIfNeeded()
