@@ -1,6 +1,6 @@
 import BitChordCore
 import Foundation
-import Observation
+import Combine
 import Sources
 
 // The state and rules of ui/screens/SourcesScreen.kt and its editors (SourceEditorAlert,
@@ -9,11 +9,10 @@ import Sources
 /// The Sources screen's list: the order sources are tried in, their switches, and what each row's
 /// second line says.
 @MainActor
-@Observable
-final class SourcesModel {
+final class SourcesModel: ObservableObject {
     let registry: SourceRegistry
     /// Last known reachability per source, filled in as the probes come back.
-    private(set) var health: [String: SourceHealth] = [:]
+    @Published private(set) var health: [String: SourceHealth] = [:]
 
     init(registry: SourceRegistry) {
         self.registry = registry
@@ -118,16 +117,15 @@ final class SourcesModel {
 /// Both buttons identify what is at the URL, refuse a duplicate and probe it; Save then stores a
 /// success even when the probe was unhappy, but never a URL nothing can be made of.
 @MainActor
-@Observable
-final class AddonEditorModel {
+final class AddonEditorModel: ObservableObject {
     let registry: SourceRegistry
     let original: SourceConfig
     let isNew: Bool
     /// Changing the address clears the result: it described the address it was run against.
-    var url: String { didSet { if url != oldValue { status = nil } } }
-    private(set) var busy = false
-    private(set) var status: String?
-    private(set) var statusIsGood = false
+    @Published var url: String { didSet { if url != oldValue { status = nil } } }
+    @Published private(set) var busy = false
+    @Published private(set) var status: String?
+    @Published private(set) var statusIsGood = false
 
     init(registry: SourceRegistry, config: SourceConfig) {
         self.registry = registry
