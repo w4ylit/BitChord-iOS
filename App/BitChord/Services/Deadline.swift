@@ -21,7 +21,15 @@ func withDeadline<T: Sendable>(_ timeout: Duration, _ operation: @escaping @Send
             }
             gate.onDeadline = { work.cancel() }
             Task.detached {
-                try? await Task.sleep(for: timeout)
+                let components = timeout.components
+                let seconds = UInt64(max(0, components.seconds))
+                let fractionalNanoseconds = UInt64(max(0, components.attoseconds / 1_000_000_000))
+                let wholeNanoseconds = seconds.multipliedReportingOverflow(by: 1_000_000_000)
+                let totalNanoseconds = wholeNanoseconds.partialValue.addingReportingOverflow(fractionalNanoseconds)
+                let sleepNanoseconds = totalNanoseconds.overflow || wholeNanoseconds.overflow
+                    ? UInt64.max
+                    : totalNanoseconds.partialValue
+                try? await Task.sleep(nanoseconds: sleepNanoseconds)
                 gate.expire()
             }
         }
