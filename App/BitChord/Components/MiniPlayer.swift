@@ -34,7 +34,7 @@ struct MiniPlayer: View {
 
     @Environment(PlayerController.self) private var player
     @Environment(AppRouter.self) private var router
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     @State private var dragOffset: CGFloat = 0
     /// How far a pull has raised the bar (a rubber band on the finger's travel).
