@@ -18,7 +18,7 @@ import SwiftUI
 struct LyricsPanel: View {
     @Environment(AppModel.self) private var app: AppModel?
     @Environment(PlayerController.self) private var player: PlayerController?
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(LyricsSession.self) private var injectedSession: LyricsSession?
     @Environment(LyricsTranslationController.self) private var injectedTranslation: LyricsTranslationController?
     @Environment(LyricsShareController.self) private var share: LyricsShareController?
@@ -198,7 +198,7 @@ struct LyricsPanelContent: View {
     let translation: LyricsTranslationController
     let onSeek: (Int) -> Void
 
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(\.lyricsPanelChrome) private var chrome
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(LyricsShareController.self) private var share: LyricsShareController?
