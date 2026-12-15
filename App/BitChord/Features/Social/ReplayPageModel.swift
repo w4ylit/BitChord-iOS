@@ -1,6 +1,6 @@
 import BitChordCore
 import Foundation
-import Observation
+import Combine
 import Replay
 
 // Ports ui/replay/ReplayModel.kt's app half: `rememberReplayState` (the period, the summary for it,
@@ -36,17 +36,16 @@ struct LiveReplayDataSource: ReplayDataSource {
 /// The Replay's state: which stretch of listening is shown, and the numbers for it. The period
 /// survives (a choice); the summary is re-read each time the page opens (a result).
 @MainActor
-@Observable
-final class ReplayPageModel {
-    @ObservationIgnored private let source: ReplayDataSource
+final class ReplayPageModel: ObservableObject {
+    private let source: ReplayDataSource
 
-    private(set) var period: ReplayPeriod
-    private(set) var summary: ReplaySummary?
-    private(set) var loading = true
-    private(set) var memberSince: String?
+    @Published private(set) var period: ReplayPeriod
+    @Published private(set) var summary: ReplaySummary?
+    @Published private(set) var loading = true
+    @Published private(set) var memberSince: String?
 
     /// The period chosen last, kept across openings like Android's `rememberSaveable`.
-    @ObservationIgnored private static var rememberedPeriod: ReplayPeriod = .thisYear
+    private static var rememberedPeriod: ReplayPeriod = .thisYear
 
     init(source: ReplayDataSource, period: ReplayPeriod? = nil) {
         self.source = source
