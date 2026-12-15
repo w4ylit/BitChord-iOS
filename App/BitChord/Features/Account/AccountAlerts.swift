@@ -41,7 +41,6 @@ extension View {
                                      @ViewBuilder content: @escaping (AccountAlert) -> Content) -> some View {
         fullScreenCover(item: alert) { which in
             content(which)
-                .presentationBackground(.clear)
         }
     }
 }
