@@ -73,7 +73,7 @@ struct PlayerThinSlider: View {
                         onEnd()
                     }
             )
-            .onChange(of: touching) { _, now in
+            .onChangeCompat(of: touching) { _, now in
                 guard !now, dragging else { return }
                 dragging = false
                 onCancel()
@@ -165,7 +165,7 @@ struct PlayerScrubberView: View {
             player.seek(to: min(target, duration))
         }
         .accessibilityIdentifier("nowPlaying.scrubber")
-        .onChange(of: player.position) { _, position in
+        .onChangeCompat(of: player.position) { _, position in
             scrub.positionDidChange(position, duration: duration)
         }
         .onChange(of: player.currentSong?.id) {
@@ -742,20 +742,20 @@ struct PlayerMarqueeText: View {
             .background {
                 GeometryReader { proxy in
                     Color.clear.onAppear { boxWidth = proxy.size.width }
-                        .onChange(of: proxy.size.width) { _, width in boxWidth = width }
+                        .onChangeCompat(of: proxy.size.width) { _, width in boxWidth = width }
                 }
             }
             .background {
                 Text(text).font(font).lineLimit(1).fixedSize().hidden()
                     .background(GeometryReader { proxy in
                         Color.clear.onAppear { textWidth = proxy.size.width }
-                            .onChange(of: proxy.size.width) { _, width in textWidth = width }
+                            .onChangeCompat(of: proxy.size.width) { _, width in textWidth = width }
                     })
             }
             .clipped()
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
-            .onChange(of: overflowing, initial: true) { _, value in onOverflowChange(value) }
+            .onChangeCompat(of: overflowing, initial: true) { _, value in onOverflowChange(value) }
             .task(id: "\(text)|\(scrolls)|\(textWidth)|\(startDelay)") {
                 offset = 0
                 guard scrolls else { return }
