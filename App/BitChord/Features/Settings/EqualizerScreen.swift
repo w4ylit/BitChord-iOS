@@ -14,12 +14,11 @@ import SwiftUI
 
 /// The app's own equaliser (`AppRoute.equalizer`, from Settings › Playback › Equalizer).
 struct EqualizerScreen: View {
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(PlayerController.self) private var player
     @State private var pickingPreset = false
 
     var body: some View {
-        @Bindable var settings = settings
         let enabled = settings.equalizerEnabled
         List {
             SettingsGroup(footer: L10n.equalizerFooter, topSpacing: 8) {
@@ -84,7 +83,6 @@ struct EqualizerScreen: View {
 
     @ViewBuilder
     private var dynamicSections: some View {
-        @Bindable var settings = settings
         SettingsGroup(header: L10n.equalizerTone,
                       footer: settings.equalizerFocused ? L10n.equalizerFocusedFooter : L10n.equalizerBroadFooter) {
             TonePad(x: settings.equalizerToneX, y: settings.equalizerToneY) { x, y in
@@ -107,7 +105,6 @@ struct EqualizerScreen: View {
 
     @ViewBuilder
     private var manualSections: some View {
-        @Bindable var settings = settings
         SettingsGroup {
             SettingsRow(symbol: "waveform", title: L10n.equalizerPreset,
                         value: EqualizerMath.preset(of: settings.equalizerBands).settingsLabel) {
