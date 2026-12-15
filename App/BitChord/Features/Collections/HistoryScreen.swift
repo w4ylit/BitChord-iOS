@@ -8,7 +8,7 @@ import SwiftUI
 /// row plays it with the rest of the history behind it — the list doubles as a queue already
 /// approved once. Loaded on every visit; signed out, it says so.
 struct HistoryScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(PlayerController.self) private var player
 
     private var store: CollectionsStore { CollectionsStore.shared(for: model) }
