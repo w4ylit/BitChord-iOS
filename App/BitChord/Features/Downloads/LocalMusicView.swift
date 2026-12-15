@@ -322,7 +322,7 @@ struct LocalMusicView: View {
                 }
             }
         }
-        .scrollDismissesKeyboard(.immediately)
+        
         .accessibilityIdentifier("downloads.songs")
     }
 
@@ -353,7 +353,7 @@ struct LocalMusicView: View {
                 }
             }
         }
-        .scrollDismissesKeyboard(.immediately)
+        
         .accessibilityIdentifier("downloads.artists")
     }
 
@@ -388,7 +388,7 @@ struct LocalMusicView: View {
                 }
             }
         }
-        .scrollDismissesKeyboard(.immediately)
+        
         .accessibilityIdentifier("downloads.albums")
     }
 
