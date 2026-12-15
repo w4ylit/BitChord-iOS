@@ -12,7 +12,7 @@ import SwiftUI
 /// and Last.fm's timing sliders. The ListenBrainz token and Last.fm sign-in are frosted alerts.
 struct AccountScreen: View {
     @Environment(AppModel.self) private var model
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(AppRouter.self) private var router
     @State private var alert: AccountAlert?
 
@@ -93,7 +93,6 @@ struct AccountScreen: View {
 
     @ViewBuilder
     private var scrobblingGroups: some View {
-        @Bindable var settings = settings
         let lbConnected = AccountScrobbling.listenBrainzConnected(settings)
         let lastfmActive = AccountScrobbling.lastfmActive(settings)
         SettingsGroup(header: L10n.scrobbling, footer: L10n.scrobblingFooter) {
