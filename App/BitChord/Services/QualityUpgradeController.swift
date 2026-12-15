@@ -723,13 +723,13 @@ final class QualityUpgradeController {
     private func waitOutCrossfade(for song: Song) async {
         let deadline = ContinuousClock.now + Self.crossfadeWait
         while crossfadeReading().isRunning, ContinuousClock.now < deadline {
-            guard (try? await Task.sleep(for: Self.crossfadePoll)) != nil else { return }
+            guard (try? await sleep(for: Self.crossfadePoll)) != nil else { return }
         }
         // Read again after each hold: a blend that began and ended during it starts the grace over.
         while let since = crossfadeReading().sinceEnded, since < Self.afterCrossfade {
             let hold = Self.afterCrossfade - since
             Self.log("upgrade holding \(Int(hold * 1_000))ms: a transition just ended", song)
-            guard (try? await Task.sleep(for: .seconds(hold))) != nil else { return }
+            guard (try? await sleep(for: .seconds(hold))) != nil else { return }
         }
     }
 
@@ -745,7 +745,7 @@ final class QualityUpgradeController {
                !player.engine.isBuffering, player.engine.duration > 0 {
                 return player.engine.duration
             }
-            try? await Task.sleep(for: .milliseconds(100))
+            try? await sleep(for: .milliseconds(100))
         }
         return nil
     }
@@ -953,7 +953,7 @@ final class QualityUpgradeController {
             if current, !player.engine.isBuffering, player.engine.duration > 0 {
                 return lengthsAgree(player.engine.duration, previousSeconds)
             }
-            guard (try? await Task.sleep(for: .milliseconds(100))) != nil else { return true }
+            guard (try? await sleep(for: .milliseconds(100))) != nil else { return true }
         }
         return false
     }
