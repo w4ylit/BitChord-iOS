@@ -19,7 +19,7 @@ import UniformTypeIdentifiers
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var app
     @EnvironmentObject private var settings: AppSettings
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(PlayerController.self) private var player
 
     @State private var query = ""
