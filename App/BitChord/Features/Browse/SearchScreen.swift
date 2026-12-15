@@ -21,7 +21,7 @@ import SwiftUI
 struct SearchScreen: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var history: SearchHistory
-    @State private var search = SearchModel()
+    @StateObject private var search = SearchModel()
     @State private var pendingPlay: String?
     @FocusState private var fieldFocused: Bool
 
