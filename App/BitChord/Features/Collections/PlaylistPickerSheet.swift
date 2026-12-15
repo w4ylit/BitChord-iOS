@@ -14,7 +14,7 @@ import SwiftUI
 struct PlaylistPickerSheet: View {
     let songs: [Song]
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var creating: Bool
     @State private var selection = PlaylistPickerSelection()
