@@ -100,8 +100,7 @@ struct ReplayShareSheet: View {
                 }
                 .accessibilityIdentifier("replayShare.save")
                 if let poster = model.poster {
-                    ShareLink(item: Image(uiImage: poster),
-                              preview: SharePreview(L10n.shareYourReplay, image: Image(uiImage: poster))) {
+                    ActivityShareButton(items: [poster]) {
                         ShareActionLabel(title: L10n.share, symbol: "square.and.arrow.up", accent: true, enabled: true)
                     }
                     .buttonStyle(.plain)
