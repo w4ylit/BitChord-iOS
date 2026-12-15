@@ -39,7 +39,7 @@ struct NowPlayingScreen: View {
                 if let song = player.currentSong {
                     if NowPlayingLayout.isLandscape(proxy.size) {
                         LandscapePlayer(song: song, model: model, size: proxy.size)
-                            .safeAreaPadding(proxy.safeAreaInsets)
+                            .padding(proxy.safeAreaInsets)
                     } else {
                         PortraitPlayer(song: song, model: model, size: proxy.size, insets: proxy.safeAreaInsets)
                     }
@@ -184,12 +184,12 @@ struct NowPlayingScreen: View {
                 isPlaying: player.isPlaying
             )
             .presentationDetents([.medium, .large])
-            .presentationBackground(.ultraThinMaterial)
+            .background(.ultraThinMaterial)
             .preferredColorScheme(.dark)
         case .pipeline:
             AudioPipelineSheet(pipeline: AudioPipelineSheet.build(player: player, settings: settings), isPlaying: player.isPlaying)
                 .presentationDetents([.large])
-                .presentationBackground(.ultraThinMaterial)
+                .background(.ultraThinMaterial)
                 .preferredColorScheme(.dark)
         case .songActions:
             if let song = player.currentSong {
