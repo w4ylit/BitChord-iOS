@@ -33,7 +33,7 @@ struct LocalMusicView: View {
     /// the playing row moving on re-runs the body, and must not sort and group the folder again.
     @State private var listings = ViewMemo<LocalMusicListing.Input, LocalMusicListing>()
     @EnvironmentObject private var model: AppModel
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
