@@ -20,7 +20,7 @@ import SwiftUI
 /// opens its menu.
 struct SearchScreen: View {
     @Environment(AppModel.self) private var model
-    @Environment(SearchHistory.self) private var history
+    @EnvironmentObject private var history: SearchHistory
     @State private var search = SearchModel()
     @State private var pendingPlay: String?
     @FocusState private var fieldFocused: Bool
