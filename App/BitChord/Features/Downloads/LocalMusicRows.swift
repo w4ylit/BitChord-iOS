@@ -110,7 +110,6 @@ private struct NowPlayingGlyph: View {
     var body: some View {
         Image(systemName: isPlaying ? "waveform" : "play.fill")
             .font(.system(size: size * 0.8, weight: .semibold))
-            .symbolEffect(.variableColor.iterative, isActive: isPlaying)
             .foregroundStyle(Color.accentColor)
             .accessibilityLabel(L10n.nowPlaying)
     }
