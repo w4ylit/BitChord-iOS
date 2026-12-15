@@ -117,7 +117,7 @@ struct PartyServerEditor: View {
             }
         }
         .onAppear {
-            withAnimation(.spring(duration: 0.28)) { shown = true }
+            withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) { shown = true }
             fieldFocused = true
         }
     }
