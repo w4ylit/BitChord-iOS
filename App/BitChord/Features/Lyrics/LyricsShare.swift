@@ -1,6 +1,6 @@
 import BitChordCore
 import Lyrics
-import Observation
+import Combine
 import SwiftUI
 import UIKit
 
@@ -69,16 +69,16 @@ func fitsOnCard(taken: Int, text: String?) -> Bool {
 /// none of them can be right on its own — the panel's rows, the bar under them, and the deck that
 /// stands down while a pick is open.
 @MainActor
-@Observable
-final class LyricsShareController {
+final class LyricsShareController: ObservableObject {
+    static let shared = LyricsShareController()
     /// Whether the reader is choosing lines to put on a share card.
-    private(set) var picking = false
+    @Published private(set) var picking = false
     /// Which lines are chosen, as indices into the panel's own list.
-    private(set) var picks: Set<Int> = []
+    @Published private(set) var picks: Set<Int> = []
     /// Set when a tap would have pushed the selection past what one card holds.
-    private(set) var overBudget = false
+    @Published private(set) var overBudget = false
     /// The passage handed to the sheet, once Share is confirmed.
-    private(set) var request: LyricsShareRequest?
+    @Published private(set) var request: LyricsShareRequest?
 
     /// False until something is picked, and again once the pick is over budget.
     /// Agrees with what `share()` sends: a pick of blank lines alone makes no card, so it can't
@@ -92,11 +92,11 @@ final class LyricsShareController {
         picks.reduce(0) { total, index in total + (line(at: index)?.text.utf16.count ?? 0) }
     }
 
-    @ObservationIgnored private var song: Song?
-    @ObservationIgnored private var trackKey = ""
-    @ObservationIgnored private var lines: [LyricLine] = []
-    @ObservationIgnored private var subLines: [LyricLine]?
-    @ObservationIgnored private var artworkUrl: String?
+    private var song: Song?
+    private var trackKey = ""
+    private var lines: [LyricLine] = []
+    private var subLines: [LyricLine]?
+    private var artworkUrl: String?
 
     /// The panel's lines, index for index with the picks. The picks index into `lines`, and the
     /// panel outlives changes to it — another track or a re-fetched verse would otherwise leave a
