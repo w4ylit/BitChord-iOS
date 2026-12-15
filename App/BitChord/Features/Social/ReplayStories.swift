@@ -242,7 +242,7 @@ struct ReplayStories: View {
     private func runClock() async {
         var last = ContinuousClock.now
         while !Task.isCancelled {
-            try? await Task.sleep(for: .milliseconds(33))
+            try? await sleep(for: .milliseconds(33))
             let now = ContinuousClock.now
             let elapsed = now - last
             last = now
