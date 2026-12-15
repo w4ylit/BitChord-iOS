@@ -157,7 +157,7 @@ struct SongActionsSheet: View {
             }
         }
         if !isOffline, !song.videoId.isEmpty, let url = DetailText.shareURL(videoId: song.videoId) {
-            ShareLink(item: url, subject: Text(song.title)) {
+            ActivityShareButton(items: [url]) {
                 SheetActionRowLabel(symbol: AppSymbol.share, label: L10n.share, accent: palette.accentColor)
             }
             .buttonStyle(SheetRowButtonStyle())
