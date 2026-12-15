@@ -47,8 +47,9 @@ struct CollectionsListBottomInset: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onGeometryChangeCompat(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { reported = $0 }
-            .contentMargins(.bottom, detailBottomInset(bottomInset: reported, isPlaying: player.currentSong != nil),
-                            for: .scrollContent)
+            .safeAreaInset(edge: .bottom) {
+                Color.clear.frame(height: detailBottomInset(bottomInset: reported, isPlaying: player.currentSong != nil))
+            }
     }
 }
 
