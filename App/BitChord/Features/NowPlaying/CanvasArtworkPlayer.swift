@@ -84,7 +84,7 @@ final class PlayerCanvasModel {
         // searches match. Give it that moment; if it arrives the task restarts, and a track with
         // no album still gets its search a beat later.
         if canvas == nil, song.albumName == nil, albumSettle > 0 {
-            try? await Task.sleep(for: .seconds(albumSettle))
+            try? await sleep(for: .seconds(albumSettle))
             guard !Task.isCancelled else { return }
         }
         let found = await lookup.lookUpCanvas(for: song, spotifyFirst: spotifyFirst)
