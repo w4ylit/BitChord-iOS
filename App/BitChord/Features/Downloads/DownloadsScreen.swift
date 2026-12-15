@@ -18,7 +18,7 @@ struct DownloadsScreen: View {
         self.folder = folder
     }
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var songs: [Song] = []
     @State private var collections: [DownloadedCollection] = []
     @State private var loaded = false
@@ -98,7 +98,7 @@ extension View {
 
 private struct LocalMusicFileImporter: ViewModifier {
     @Binding var isPresented: Bool
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     func body(content: Content) -> some View {
         content.fileImporter(isPresented: $isPresented, allowedContentTypes: [.audio, .folder], allowsMultipleSelection: true) { result in
