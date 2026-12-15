@@ -1,5 +1,5 @@
 import BitChordCore
-import Observation
+import Combine
 import Photos
 import Replay
 import SwiftUI
@@ -31,15 +31,14 @@ enum ReplayPhotos {
 }
 
 @MainActor
-@Observable
-final class ReplayShareModel {
-    private(set) var poster: UIImage?
-    private(set) var failed = false
-    private(set) var saved = false
-    private(set) var saving = false
+final class ReplayShareModel: ObservableObject {
+    @Published private(set) var poster: UIImage?
+    @Published private(set) var failed = false
+    @Published private(set) var saved = false
+    @Published private(set) var saving = false
 
-    @ObservationIgnored private let draw: () async -> UIImage?
-    @ObservationIgnored private let saver: ReplayPhotoSaver
+    private let draw: () async -> UIImage?
+    private let saver: ReplayPhotoSaver
 
     init(draw: @escaping () async -> UIImage?, saver: @escaping ReplayPhotoSaver = ReplayPhotos.live) {
         self.draw = draw
@@ -68,12 +67,12 @@ final class ReplayShareModel {
 
 struct ReplayShareSheet: View {
     let page: ReplayStoryPage?
-    @State private var model: ReplayShareModel
+    @StateObject private var model: ReplayShareModel
 
     init(summary: ReplaySummary, periodLabel: String, holder: String, memberSince: String?, page: ReplayStoryPage?,
          saver: @escaping ReplayPhotoSaver = ReplayPhotos.live) {
         self.page = page
-        _model = State(initialValue: ReplayShareModel(draw: {
+        _model = StateObject(wrappedValue: ReplayShareModel(draw: {
             await ReplayPoster.render(summary: summary, periodLabel: periodLabel, holder: holder,
                                       memberSince: memberSince, page: page)
         }, saver: saver))
