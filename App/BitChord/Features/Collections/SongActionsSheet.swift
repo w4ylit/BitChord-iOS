@@ -20,7 +20,7 @@ struct SongActionsSheet: View {
     let song: Song
 
     @EnvironmentObject private var model: AppModel
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @Environment(\.dismiss) private var dismiss
     @State private var pickingSleepTimer = false
     @State private var links: Song?
@@ -316,7 +316,7 @@ struct SleepTimerPicker: View {
     let divider: Color
     let onBack: () -> Void
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     var body: some View {
         let timer = player.sleepTimer
