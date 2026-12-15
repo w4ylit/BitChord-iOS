@@ -95,7 +95,7 @@ struct ListenTogetherPage: View {
         .navigationTitle(L10n.listenTogether)
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .navigationBarTrailing) {
                 ServerPing(connection: model.connection)
             }
         }
