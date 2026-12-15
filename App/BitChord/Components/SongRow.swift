@@ -165,7 +165,7 @@ struct SwipeToQueue: ViewModifier {
                                 action()
                             }
                             armed = false
-                            withAnimation(.spring(duration: 0.3)) { offset = 0 }
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.82)) { offset = 0 }
                         }
                 )
         } else {
