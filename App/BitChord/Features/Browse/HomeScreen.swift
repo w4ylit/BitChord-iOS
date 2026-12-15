@@ -192,7 +192,7 @@ struct SignInBanner: View {
             Text(L10n.personalizedRecommendations)
                 .font(BrowseFont.body)
                 .foregroundStyle(.secondary)
-                .lineLimit(3)
+                .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
