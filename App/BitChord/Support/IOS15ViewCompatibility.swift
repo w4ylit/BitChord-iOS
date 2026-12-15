@@ -74,3 +74,38 @@ extension View {
         }
     }
 }
+
+private struct OnChangeCompatModifier<Value: Equatable>: ViewModifier {
+    let value: Value
+    let initial: Bool
+    let action: (Value, Value) -> Void
+
+    @State private var previousValue: Value?
+    @State private var hasAppeared = false
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                guard !hasAppeared else { return }
+                hasAppeared = true
+                previousValue = value
+                if initial { action(value, value) }
+            }
+            .onChange(of: value) { newValue in
+                let oldValue = previousValue ?? newValue
+                previousValue = newValue
+                action(oldValue, newValue)
+            }
+    }
+}
+
+extension View {
+    /// Backports the old/new value callback and optional initial delivery to iOS 15.
+    func onChangeCompat<Value: Equatable>(
+        of value: Value,
+        initial: Bool = false,
+        perform action: @escaping (Value, Value) -> Void
+    ) -> some View {
+        modifier(OnChangeCompatModifier(value: value, initial: initial, action: action))
+    }
+}
