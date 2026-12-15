@@ -244,7 +244,7 @@ struct PlayerDeck: View {
 
     @Environment(PlayerController.self) private var player
     @Environment(AppModel.self) private var app
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(AppRouter.self) private var router
 
     var body: some View {
