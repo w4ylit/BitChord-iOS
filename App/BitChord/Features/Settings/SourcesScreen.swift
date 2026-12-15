@@ -55,7 +55,7 @@ struct SourcesScreen: View {
 
 /// The list itself, over an explicit model so it can be hosted in tests.
 struct SourcesList: View {
-    let model: SourcesModel
+    @ObservedObject var model: SourcesModel
     let metered: Bool?
     @Binding var editing: SourceConfig?
     @Binding var editingLibrary: RemoteLibraryKind?
@@ -270,7 +270,7 @@ private struct RemoteLibrarySection: View {
 /// Test / Save / Remove / Cancel). An iOS alert can't stay open across a Test or show its result,
 /// so the closest native control is a small form sheet with the same fields and actions.
 struct AddonEditorSheet: View {
-    @State var model: AddonEditorModel
+    @ObservedObject var model: AddonEditorModel
     var onDone: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
 
