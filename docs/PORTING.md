@@ -661,7 +661,7 @@ The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
 
 ### 7.2 Remaining compatibility blockers
 
-This is an incremental port, not yet a complete iOS 15 build. The largest remaining blocker is Observation-based state: `AppModel`, `AppRouter`, player/settings state and other models use the iOS 17 Observation framework and SwiftUI's typed observable environment. These need to be migrated to an iOS 15-compatible `ObservableObject` / `@Published` / `@EnvironmentObject` architecture (or an equivalent backport), including all consuming views and tests.
+This is an incremental port, not yet a complete iOS 15 build. The app container, router, player controller, settings, likes and search history now use Combine-compatible observable objects, and several high-traffic screen models have been migrated. The remaining Observation-based state is concentrated in Now Playing and its nested artwork/gesture models, collection/library state, lyrics session/share controllers, canvas services, and a few account/social models. Those still need an iOS 15-compatible `ObservableObject` / `@Published` architecture (or an equivalent backport), including their consumers and tests.
 
 The app also contains SwiftUI APIs introduced after iOS 15 outside the root shell, plus App Intents, widget and other system integrations with newer OS requirements. Each needs an explicit availability guard, an iOS 15 fallback, or exclusion from the iOS 15 app target. Do not mark an item complete merely because the project file's deployment target is 15.
 
