@@ -121,7 +121,6 @@ struct ListenTogetherPage: View {
                 if let toast { player.notice = QueueNotice(message: toast, symbol: nil) }
                 Task { await model.refreshServer() }
             }
-            .presentationBackground(.clear)
         }
         .task {
             await model.appeared()
