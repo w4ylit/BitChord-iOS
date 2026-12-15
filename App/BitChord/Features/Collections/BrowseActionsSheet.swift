@@ -103,7 +103,7 @@ struct BrowseActionsSheet: View {
             }
         }
         if remote, item.type == .album || item.type == .playlist, let url = DetailText.shareURL(browseId: item.browseId, type: item.type) {
-            ShareLink(item: url, subject: Text(item.title)) {
+            ActivityShareButton(items: [url]) {
                 SheetActionRowLabel(symbol: AppSymbol.share, label: L10n.share)
             }
             .buttonStyle(SheetRowButtonStyle())
