@@ -230,7 +230,7 @@ final class SearchModel {
         let suggestDelay = self.suggestDelay
         let typeaheadDelay = self.typeaheadDelay
         suggestTask = Task {
-            try? await Task.sleep(for: suggestDelay)
+            try? await sleep(for: suggestDelay)
             guard !Task.isCancelled, stillWanted(input) else { return }
             // A failure is left on the floor: the typed text is a working first row regardless.
             guard let fetched = try? await catalog.searchSuggestions(input: input),
@@ -238,7 +238,7 @@ final class SearchModel {
             suggestions = [input] + fetched.filter { $0.caseInsensitiveCompare(input) != .orderedSame }
         }
         typeaheadTask = Task {
-            try? await Task.sleep(for: typeaheadDelay)
+            try? await sleep(for: typeaheadDelay)
             guard !Task.isCancelled else { return }
             if searchSubmitted {
                 typeahead = []
