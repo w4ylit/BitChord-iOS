@@ -14,7 +14,7 @@ import Combine
 ///
 /// Use ``shared`` in the app; tests build their own over an ephemeral suite and an
 /// ``InMemoryCredentialStore``. Assigning a property persists it immediately (write-through), and
-/// SwiftUI can bind to it directly (`@Bindable var settings`; `Toggle(isOn: $settings.autoplay)`).
+/// SwiftUI can bind to it directly through `@EnvironmentObject` and Combine's `@Published` properties (`Toggle(isOn: $settings.autoplay)`).
 /// Values are normalised on assignment (clamped ranges, dependent switches), so read the property
 /// back rather than assuming what you wrote stuck.
 ///
