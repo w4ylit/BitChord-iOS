@@ -34,7 +34,7 @@ struct LyricsOffsetControl {
 /// is that control on iOS, so the handle is the sheet's drag indicator. Like every player drawer
 /// it is dark whatever the app theme — it rises over the player.
 struct LyricsOffsetSheet: View {
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     /// 19 sp on Android, so it grows with the reader's text size like the rest of the drawer.
     @ScaledMetric(relativeTo: .title3) private var titleSize: CGFloat = 19
@@ -136,7 +136,7 @@ private struct OffsetStepButton: View {
 /// The dark frosted ground every player drawer stands on (Android: HazeMaterials.regular over
 /// #141414, then #121212 at 90 %; solid #121212 with Reduce dynamic blur).
 struct PlayerDrawerBackground: View {
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
         ZStack {
