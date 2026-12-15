@@ -11,8 +11,8 @@ struct RootTabView: View {
     @Environment(PlayerController.self) private var player
     @Environment(AppModel.self) private var model
     @EnvironmentObject private var settings: AppSettings
-    @Environment(LikeState.self) private var likeState
-    @Environment(SearchHistory.self) private var searchHistory
+    @EnvironmentObject private var likeState: LikeState
+    @EnvironmentObject private var searchHistory: SearchHistory
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var layoutDirection
     @State private var downloadsReady = false
@@ -72,8 +72,8 @@ struct RootTabView: View {
             .environment(router)
             .environment(player)
             .environmentObject(settings)
-            .environment(likeState)
-            .environment(searchHistory)
+            .environmentObject(likeState)
+            .environmentObject(searchHistory
             .environment(\.locale, locale)
             .environment(\.layoutDirection, layoutDirection)
             // Light and Dark force the theme on presented screens too (Theme.kt).
