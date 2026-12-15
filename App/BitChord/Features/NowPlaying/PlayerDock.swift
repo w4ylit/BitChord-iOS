@@ -244,42 +244,42 @@ enum PlayerDockMotion {
 @MainActor
 @Observable
 final class PlayerDock {
-    private(set) var isPresented = false
+    @Published private(set) var isPresented = false
     /// 0 on the mini player, 1 open. Read per frame, only through ``DockFrame``.
-    private(set) var fraction: CGFloat = 0
+    @Published private(set) var fraction: CGFloat = 0
     /// The mini cover stands aside (Android `coversMiniArt`). Flips twice a trip.
-    private(set) var coversMiniArt = false
+    @Published private(set) var coversMiniArt = false
     /// A trip is under way: canvas clips pause. Flips twice a trip.
-    private(set) var isMoving = false
+    @Published private(set) var isMoving = false
     /// The banner is drawn over the rest of the player. Only once that has faded out, so the change
     /// of order can't be seen. Flips twice a trip.
-    private(set) var bannerOverPlayer = false
+    @Published private(set) var bannerOverPlayer = false
     /// Window height, written by RootTabView only.
-    var travel: CGFloat = 0
+    @Published var travel: CGFloat = 0
     /// Pulls from the mini player are on (off under Reduce animation, or before a window is measured).
     var allowsPull: Bool { travel > 0 && !reduced() }
 
-    private var miniArt: [AppTab: MiniArt] = [:]
+    @Published private var miniArt: [AppTab: MiniArt] = [:]
     private var attached = false
-    @ObservationIgnored private var lastLayoutChange = ContinuousClock.now
+    private var lastLayoutChange = ContinuousClock.now
     /// Whether the full-bleed banner stands in for the sleeve. Latched for a trip: a report is taken
     /// only at rest, before the slide has moved, or when none is held yet, so a banner that settles
     /// mid-open swaps in at t = 1. The landing rect itself stays live: the layout is still settling
     /// in the first frames of an open, and a rect latched then flew to the wrong place (verify 47).
-    @ObservationIgnored private var landingIsBanner: Bool?
-    @ObservationIgnored private var closing = false
-    @ObservationIgnored private var held = false
+    private var landingIsBanner: Bool?
+    private var closing = false
+    private var held = false
     /// The way the player is heading: set as a finger takes hold and as a slide starts.
-    @ObservationIgnored private var headingUp = true
+    private var headingUp = true
     /// A slide that turned back mid-trip: the edge's strength as it turned, let go over the
     /// slide's span. Outlives the slide when a finger catches it; a new trip clears it.
-    @ObservationIgnored private var carry: (share: CGFloat, from: CGFloat, to: CGFloat)?
-    @ObservationIgnored private var slide: Slide?
-    @ObservationIgnored private var pendingOpenVelocity: CGFloat?
-    @ObservationIgnored private var layoutWait: Task<Void, Never>?
-    @ObservationIgnored private var link: CADisplayLink?
-    @ObservationIgnored private let reduced: @MainActor () -> Bool
-    @ObservationIgnored private let drivesFrames: Bool
+    private var carry: (share: CGFloat, from: CGFloat, to: CGFloat)?
+    private var slide: Slide?
+    private var pendingOpenVelocity: CGFloat?
+    private var layoutWait: Task<Void, Never>?
+    private var link: CADisplayLink?
+    private let reduced: @MainActor () -> Bool
+    private let drivesFrames: Bool
 
     private struct Slide {
         var from: CGFloat, to: CGFloat, velocity: CGFloat   // fraction units, fraction/s
@@ -581,7 +581,7 @@ final class PlayerDock {
     var probeShown: [ArtworkRole: CGRect] = [:]
 
     /// What `hold` saw after the cover was already up.
-    @ObservationIgnored fileprivate(set) var holds = HoldTrace()
+    fileprivate(set) var holds = HoldTrace()
     struct HoldTrace {
         var count = 0
         var low: CGFloat = 1
