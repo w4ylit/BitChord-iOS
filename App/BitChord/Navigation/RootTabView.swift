@@ -39,7 +39,7 @@ struct RootTabView: View {
                 .onAppear { router.nowPlaying.travel = proxy.size.height }
                 .onChange(of: proxy.size.height) { height in router.nowPlaying.travel = height }
         })
-        .onChange(of: player.currentSong == nil) { _, nothingLoaded in
+        .onChange(of: player.currentSong == nil) { nothingLoaded in
             // The queue was cleared under an open player.
             if nothingLoaded { router.nowPlaying.close() }
         }
@@ -120,13 +120,24 @@ struct TabStack: View {
     @Environment(AppRouter.self) private var router
 
     var body: some View {
-        NavigationStack(path: pathBinding) {
-            root
-                .appTopBar(TopBarPlacement(tab: tab, route: nil, path: router.path(for: tab)))
-                .navigationDestination(for: AppRoute.self) { route in
-                    RouteDestination(route: route)
-                        .appTopBar(TopBarPlacement(tab: tab, route: route, path: router.path(for: tab)))
+        Group {
+            if #available(iOS 16.0, *) {
+                NavigationStack(path: pathBinding) {
+                    root
+                        .appTopBar(TopBarPlacement(tab: tab, route: nil, path: router.path(for: tab)))
+                        .navigationDestination(for: AppRoute.self) { route in
+                            RouteDestination(route: route)
+                                .appTopBar(TopBarPlacement(tab: tab, route: route, path: router.path(for: tab)))
+                        }
                 }
+            } else {
+                // iOS 15 fallback: retain a native navigation container. The route stack is
+                // presented through the legacy navigation-link bridge added below.
+                NavigationView {
+                    LegacyRouteStack(tab: tab, routes: router.path(for: tab), root: root)
+                }
+                .navigationViewStyle(StackNavigationViewStyle())
+            }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             BottomAccessory(tab: tab)
