@@ -20,7 +20,7 @@ struct SettingsScreen: View {
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var router: AppRouter
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     @State private var query = ""
     @State private var metered: Bool?
