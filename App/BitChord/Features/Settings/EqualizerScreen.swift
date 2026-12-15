@@ -46,7 +46,7 @@ struct EqualizerScreen: View {
                     .labelsHidden()
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
-                    .sensoryFeedback(.selection, trigger: settings.equalizerMode)
+                    .selectionFeedbackCompat(trigger: settings.equalizerMode)
                 }
 
                 switch settings.equalizerMode {
