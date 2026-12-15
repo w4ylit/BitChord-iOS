@@ -59,7 +59,6 @@ struct PlayerLyricStrip: View {
             Image(systemName: AppSymbol.musicNote)
                 .font(.footnote)
                 .foregroundStyle(.white.opacity(0.4))
-                .symbolEffect(.pulse, options: .repeating)
                 .accessibilityHidden(true)
         }
     }
