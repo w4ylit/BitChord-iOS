@@ -47,7 +47,7 @@ struct SpotifyTokenHarvester: CanvasSpotifyTokenHarvester {
             await withCheckedContinuation { continuation in
                 waiter = continuation
                 Task { [weak self] in
-                    try? await Task.sleep(for: timeout)
+                    try? await sleep(for: timeout)
                     self?.finish(nil)
                 }
             }
