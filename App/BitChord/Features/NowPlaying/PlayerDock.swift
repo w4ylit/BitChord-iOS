@@ -727,7 +727,7 @@ private struct Docked: ViewModifier {
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-        .onChange(of: open, initial: true) { dock.layoutDidChange() }
+        .onChangeCompat(of: open, initial: true) { _, _ in dock.layoutDidChange() }
     }
 }
 
