@@ -72,8 +72,7 @@ struct LyricsSourcesSheet: View {
             }
             .listStyle(.plain)
             .environment(\.defaultMinListRowHeight, 44)
-            .scrollContentBackground(.hidden)
-            .environment(\.editMode, .constant(.active))
+                .environment(\.editMode, .constant(.active))
             .accessibilityIdentifier("lyricsSources.list")
 
             Divider()
@@ -96,8 +95,8 @@ struct LyricsSourcesSheet: View {
             AlertActionRow(label: L10n.done, emphasised: true) { dismiss() }
                 .accessibilityIdentifier("lyricsSources.done")
         }
-        .presentationDetents([.large])
-        .presentationBackground(.regularMaterial)
+        .compatibleSheetDetents(["large"])
+        .background(.regularMaterial)
         .alert(L10n.paxsenixApiKey, isPresented: $editingKey) {
             SecureField(L10n.paxsenixApiKey, text: $keyInput)
                 .textInputAutocapitalization(.never)
