@@ -67,7 +67,7 @@ private struct AppTopBarItems: ViewModifier {
     func body(content: Content) -> some View {
         content.toolbar {
             if placement.showsItems {
-                ToolbarItemGroup(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .navigationBarTrailing) {
                     if placement.showsHistory {
                         Button {
                             router.open(.history)
