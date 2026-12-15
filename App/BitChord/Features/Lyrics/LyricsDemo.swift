@@ -73,7 +73,7 @@ enum LyricsDemo {
         var delay: Duration = .zero
 
         func lyrics(for request: LyricsProviderRequest) async throws -> LyricsProviderAnswer? {
-            if delay > .zero { try await Task.sleep(for: delay) }
+            if delay > .zero { try await sleep(for: delay) }
             return lines.map { LyricsProviderAnswer(lines: $0) }
         }
     }
@@ -153,7 +153,7 @@ private struct LyricsDebugHost: View {
             guard playing else { return }
             startedAt = Date()
             while !Task.isCancelled {
-                try? await Task.sleep(for: .milliseconds(250))
+                try? await sleep(for: .milliseconds(250))
                 clock.report(positionMs: position + Int(Date().timeIntervalSince(startedAt) * 1_000), isPlaying: true)
             }
         }
