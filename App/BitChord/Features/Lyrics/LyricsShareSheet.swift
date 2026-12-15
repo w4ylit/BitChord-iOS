@@ -1,5 +1,5 @@
 import BitChordCore
-import Observation
+import Combine
 import SwiftUI
 import UIKit
 
@@ -15,16 +15,15 @@ import UIKit
 /// The sheet's state: the picture, whether it is drawn as a story, and the two actions
 /// (Android's `image` / `failed` / `saved` and the drawing effect).
 @MainActor
-@Observable
-final class LyricsShareModel {
-    private(set) var card: UIImage?
-    private(set) var story = false
-    private(set) var failed = false
-    private(set) var saved = false
-    private(set) var saving = false
+final class LyricsShareModel: ObservableObject {
+    @Published private(set) var card: UIImage?
+    @Published private(set) var story = false
+    @Published private(set) var failed = false
+    @Published private(set) var saved = false
+    @Published private(set) var saving = false
 
-    @ObservationIgnored private let draw: (Bool) async -> UIImage?
-    @ObservationIgnored private let saver: ReplayPhotoSaver
+    private let draw: (Bool) async -> UIImage?
+    private let saver: ReplayPhotoSaver
 
     init(story: Bool = false, draw: @escaping (Bool) async -> UIImage?, saver: @escaping ReplayPhotoSaver = ReplayPhotos.live) {
         self.story = story
@@ -74,11 +73,11 @@ final class LyricsShareModel {
 
 struct LyricsShareSheet: View {
     let request: LyricsShareRequest
-    @State private var model: LyricsShareModel
+    @StateObject private var model: LyricsShareModel
 
     init(request: LyricsShareRequest, saver: @escaping ReplayPhotoSaver = ReplayPhotos.live) {
         self.request = request
-        _model = State(initialValue: LyricsShareModel(draw: { story in
+        _model = StateObject(wrappedValue: LyricsShareModel(draw: { story in
             await LyricsShareCard.render(request: request, story: story)
         }, saver: saver))
     }
