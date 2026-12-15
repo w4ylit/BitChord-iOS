@@ -1,5 +1,6 @@
 import BitChordCore
 import Foundation
+import Combine
 import InnerTube
 
 /// Search's state (ports the search half of ui/MainViewModel.kt: `onQueryChange`, `submitSearch`,
@@ -13,33 +14,32 @@ import InnerTube
 /// spinner is only for something genuinely new. Every request carries an id; an answer to anything
 /// but the newest is dropped, whether it succeeded or failed.
 @MainActor
-@Observable
-final class SearchModel {
+final class SearchModel: ObservableObject {
     /// What is in the field.
-    private(set) var query = ""
-    private(set) var filter: SearchFilter = .all
+    @Published private(set) var query = ""
+    @Published private(set) var filter: SearchFilter = .all
     /// Nil until something has been searched (the page then shows recent searches).
-    private(set) var results: LoadState<[SearchResult]>?
+    @Published private(set) var results: LoadState<[SearchResult]>?
     /// Whether `results` answer the query in the field. False while an earlier, shorter query's
     /// rows stand in for it until the real answer lands.
-    private(set) var resultsAreFinal = false
-    private(set) var loadingMore = false
+    @Published private(set) var resultsAreFinal = false
+    @Published private(set) var loadingMore = false
     /// The typed text first, then YouTube's completions; non-empty only while the field is mid-edit.
-    private(set) var suggestions: [String] = []
+    @Published private(set) var suggestions: [String] = []
     /// Live media rows under the completions while typing.
-    private(set) var typeahead: [SearchResult] = []
+    @Published private(set) var typeahead: [SearchResult] = []
     /// Bumped for every new request, so the list returns to the top.
-    private(set) var scrollResetTrigger = 0
+    @Published private(set) var scrollResetTrigger = 0
 
-    @ObservationIgnored var catalog: BrowseCatalog?
-    @ObservationIgnored private var searchSubmitted = false
-    @ObservationIgnored private var newestRequestId = 0
-    @ObservationIgnored private var session: Session?
-    @ObservationIgnored private var cache = SearchCache(capacity: SearchModel.cacheEntries)
-    @ObservationIgnored private var suggestTask: Task<Void, Never>?
-    @ObservationIgnored private var typeaheadTask: Task<Void, Never>?
-    @ObservationIgnored private let suggestDelay: Duration
-    @ObservationIgnored private let typeaheadDelay: Duration
+    var catalog: BrowseCatalog?
+    private var searchSubmitted = false
+    private var newestRequestId = 0
+    private var session: Session?
+    private var cache = SearchCache(capacity: SearchModel.cacheEntries)
+    private var suggestTask: Task<Void, Never>?
+    private var typeaheadTask: Task<Void, Never>?
+    private let suggestDelay: Duration
+    private let typeaheadDelay: Duration
 
     /// `SUGGEST_DEBOUNCE_MS`: long enough that "cold" isn't four lookups, short enough that the
     /// list is up before the next letter.
