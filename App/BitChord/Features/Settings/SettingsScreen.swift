@@ -389,7 +389,7 @@ struct SettingsScreen: View {
             // Both files once the log has rotated. Turning the log on writes its first line at
             // once, so the current file is there to share even when this row was drawn before it.
             let files = DiagnosticLog.shared.existingFileURLs
-            ShareLink(items: files.isEmpty ? [DiagnosticLog.shared.fileURL] : files) {
+            ActivityShareButton(items: files.isEmpty ? [DiagnosticLog.shared.fileURL] : files) {
                 SettingsRow(symbol: "square.and.arrow.up", title: L10n.shareDiagnosticLog,
                             subtitle: L10n.shareDiagnosticLogSubtitle)
             }
