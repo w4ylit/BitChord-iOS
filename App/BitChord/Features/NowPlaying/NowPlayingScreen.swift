@@ -65,8 +65,8 @@ struct NowPlayingScreen: View {
         .sheet(item: $model.sheet) { sheet in
             sheetContent(sheet)
         }
-        .environment(model.lyrics)
-        .environment(lyricsShare)
+        .environment(\.injectedLyricsSession, model.lyrics)
+        .environment(\.injectedLyricsShare, lyricsShare)
         .onChangeCompat(of: router.sheet) { _, sheet in
             // A sheet the app asks for while the player is up (the song menu's "Add to playlist",
             // "Lyrics offset") would be presented under the player and never seen: it replaces the
@@ -200,7 +200,7 @@ struct NowPlayingScreen: View {
             }
         case .lyricsProvider:
             LyricsProviderSheet()
-                .environment(model.lyrics)
+                .environment(\.injectedLyricsSession, model.lyrics)
                 .compatibleSheetDetents(["medium", "large"])
         case .lyricsShare:
             if let request = lyricsShare.request {
@@ -242,7 +242,7 @@ private struct PortraitPlayer: View {
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
-    @Environment(LyricsShareController.self) private var lyricsShare: LyricsShareController?
+    @Environment(\.injectedLyricsShare) private var lyricsShare
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
     @Namespace private var namespace
