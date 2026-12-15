@@ -254,7 +254,7 @@ struct PartySizeStepper: View {
 
 /// Name and size, asked once before a party exists (both can be changed afterwards).
 struct CreatePartySheet: View {
-    @Bindable var model: ListenTogetherModel
+    @ObservedObject var model: ListenTogetherModel
 
     var body: some View {
         VStack(spacing: 0) {
@@ -295,7 +295,7 @@ struct CreatePartySheet: View {
 
 /// Six characters, and the button that looks them up (a party to consider, not yet joined).
 struct JoinPartySheet: View {
-    @Bindable var model: ListenTogetherModel
+    @ObservedObject var model: ListenTogetherModel
 
     var body: some View {
         VStack(spacing: 0) {
@@ -431,7 +431,7 @@ struct MemberAvatarStack: View {
 /// The last step before a slot is committed: who is in there, and a way out that is not the back
 /// gesture.
 struct JoinConfirmSheet: View {
-    @Bindable var model: ListenTogetherModel
+    @ObservedObject var model: ListenTogetherModel
     let preview: PartyPreview
     let server: String?
 
