@@ -122,8 +122,7 @@ struct AlbumPlaylistScreen: View {
                 .padding(.bottom, detailBottomInset(bottomInset: bottomInset, isPlaying: player.currentSong != nil))
             }
             .ignoresSafeArea(edges: .top)
-            .scrollDismissesKeyboard(.interactively)
-            .onChange(of: searching) { _, isSearching in
+                .onChange(of: searching) { _, isSearching in
                 // Opening the search carries the page up to it, so the field lands under the bar
                 // with the tracks beneath it.
                 guard isSearching else { return }
@@ -361,7 +360,6 @@ private struct DetailBar: ViewModifier {
     func body(content: Content) -> some View {
         content
             .navigationTitle(state.scrolled ? title : "")
-            .toolbarBackground(state.scrolled ? .visible : .hidden, for: .navigationBar)
     }
 }
 
