@@ -12,7 +12,7 @@ import ListenTogether
 import Lyrics
 import MediaPlayer
 import NetworkLibrary
-import Observation
+import Combine
 import Playback
 import PlaybackPolicy
 import PlaybackQueue
@@ -55,8 +55,7 @@ struct AppLaunchOptions: Hashable {
 /// until a screen or the player asks. What BitChordApplication.kt did eagerly on a background
 /// thread (opening the source registry, the stream resolver's disk caches) happens on first use.
 @MainActor
-@Observable
-final class AppModel {
+final class AppModel: ObservableObject {
     /// The instance the running app uses, for entry points SwiftUI doesn't reach (App Intents,
     /// CarPlay, the widget's audio intents). Nil in unit tests that build their own.
     private(set) static var current: AppModel?
@@ -72,35 +71,35 @@ final class AppModel {
     let sourceRegistry: SourceRegistry
     /// Whether the app is on screen (ui/ForegroundState.kt): work that only feeds the screen
     /// (position polling, canvas video) stops while it isn't.
-    private(set) var isInForeground = true
+    @Published private(set) var isInForeground = true
     /// Bumped after the in-app language changes (LanguageBundle.override), so the whole tree is
     /// rebuilt with the new strings and layout direction without a relaunch.
-    var languageRevision = 0
+    @Published var languageRevision = 0
 
     // MARK: Services
 
     /// The connection, as the quality ceilings, the Wi-Fi-only gate and the canvas switch see it
     /// (`NetworkStatusProviding`, so a test can stand in `NetworkMonitor`).
-    @ObservationIgnored let network: any NetworkStatusProviding
-    @ObservationIgnored let innerTube: InnerTubeClient
-    @ObservationIgnored let repository: YTMusicRepository
-    @ObservationIgnored let streamResolver: StreamResolver
+    let network: any NetworkStatusProviding
+    let innerTube: InnerTubeClient
+    let repository: YTMusicRepository
+    let streamResolver: StreamResolver
     /// YouTube's own streams (the StreamResolution walk) as a StreamResolving.
-    @ObservationIgnored let youTubeStreams: YouTubeStreamResolving
+    let youTubeStreams: YouTubeStreamResolving
     /// The app's StreamResolving: add-ons, JioSaavn, modules and YouTube raced (Sources).
-    @ObservationIgnored let sourceResolver: SourceResolver
-    @ObservationIgnored let audioCache: AudioStreamCache?
-    @ObservationIgnored let offlineBackup: OfflineBackup
-    @ObservationIgnored let qualityCeiling: PlaybackQualityCeiling
-    @ObservationIgnored let engine: AudioPlayerEngine
-    @ObservationIgnored let queue: PlaybackQueueController
-    @ObservationIgnored let streamFacts: StreamFactsBook
-    @ObservationIgnored let dspProcessors: [AudioDSPProcessor]
-    @ObservationIgnored let palettes: ArtworkPaletteCache
-    @ObservationIgnored let launch: AppLaunchOptions
+    let sourceResolver: SourceResolver
+    let audioCache: AudioStreamCache?
+    let offlineBackup: OfflineBackup
+    let qualityCeiling: PlaybackQualityCeiling
+    let engine: AudioPlayerEngine
+    let queue: PlaybackQueueController
+    let streamFacts: StreamFactsBook
+    let dspProcessors: [AudioDSPProcessor]
+    let palettes: ArtworkPaletteCache
+    let launch: AppLaunchOptions
 
     /// Lyrics from the sixteen providers, with InnerTube's signed-in client behind the two YouTube ones.
-    @ObservationIgnored private(set) lazy var lyrics = LyricsRepository(
+    private(set) lazy var lyrics = LyricsRepository(
         session: BitChordHTTP.session,
         innerTube: InnerTubeLyricsClient(client: innerTube),
         store: launch.integratesWithSystem && !launch.isUITest ? .standard : nil
@@ -108,16 +107,16 @@ final class AppModel {
 
     /// The playing track's lyrics, looked up as the track changes and shared by everything that
     /// shows them (Android: MainViewModel's lyrics state). Follows the player from ``start()``.
-    @ObservationIgnored private(set) lazy var currentLyrics = CurrentTrackLyrics(repository: lyrics)
+    private(set) lazy var currentLyrics = CurrentTrackLyrics(repository: lyrics)
 
     /// The playing track's animated cover for the lock screen: the engine needs its
     /// `MPMediaItemAnimatedArtwork` resolved as the track and the ``CanvasPolicy`` inputs change,
     /// whether or not Now Playing is open. Follows the player from ``start()`` like
     /// ``currentLyrics`` does.
-    @ObservationIgnored private(set) lazy var currentCanvas = CurrentTrackCanvas(app: self)
+    private(set) lazy var currentCanvas = CurrentTrackCanvas(app: self)
 
     /// Lyrics for a download's tags.
-    @ObservationIgnored private lazy var downloadLyrics: DownloadLyricsProvider = { [lyrics, settings] song in
+    private lazy var downloadLyrics: DownloadLyricsProvider = { [lyrics, settings] song in
         let preferences = await MainActor.run { LyricsPreferences(settings: settings) }
         let track = LyricsTrack(videoId: song.videoId, title: song.title, artist: song.artist, album: song.albumName, durationMs: song.durationMillis)
         guard let result = await lyrics.lyrics(for: track, preferences: preferences, onEvent: { _ in }) else { return nil }
@@ -127,7 +126,7 @@ final class AppModel {
     /// Downloads: a background URLSession plus the library in Application Support. Created on
     /// first use, and at the latest shortly after launch (``start()``), before iOS can ask about
     /// finished background transfers.
-    @ObservationIgnored private(set) lazy var downloads: DownloadManager = {
+    private(set) lazy var downloads: DownloadManager = {
         let resolver = streamResolver
         let manager = DownloadManager.live(
             settings: settings,
@@ -144,17 +143,17 @@ final class AppModel {
 
     /// What is saved on this device (downloads and Files imports). Opened on first use: the
     /// first track that needs to know whether it is saved.
-    @ObservationIgnored private(set) lazy var downloadLibrary = DownloadLibrary.live()
+    private(set) lazy var downloadLibrary = DownloadLibrary.live()
 
     /// Artist pictures, pages and genres, kept on this device. Loaded at launch (`start()`).
-    @ObservationIgnored private(set) lazy var replayFacts = ReplayArtistFacts.standard(
+    private(set) lazy var replayFacts = ReplayArtistFacts.standard(
         genresEnabled: ReplayText.genresAvailable(settings: settings)
     )
-    @ObservationIgnored private(set) lazy var replayStats = ReplayListeningStats.standard(facts: replayFacts)
-    @ObservationIgnored private(set) lazy var replayRecorder = ReplayListeningRecorder(sink: replayStats)
+    private(set) lazy var replayStats = ReplayListeningStats.standard(facts: replayFacts)
+    private(set) lazy var replayRecorder = ReplayListeningRecorder(sink: replayStats)
     /// The lookups behind Replay: the album a track belongs to, and each artist's picture, page
     /// and genres.
-    @ObservationIgnored private(set) lazy var replayEnrichment: ReplayEnrichment = {
+    private(set) lazy var replayEnrichment: ReplayEnrichment = {
         let repository = self.repository
         let lastFMKey = (Bundle.main.object(forInfoDictionaryKey: "LASTFM_API_KEY") as? String) ?? ""
         return ReplayEnrichment(
@@ -173,7 +172,7 @@ final class AppModel {
     }()
 
     /// Animated cover art (Apple Music, Tidal, community, Spotify).
-    @ObservationIgnored private(set) lazy var canvas = CanvasRepository(
+    private(set) lazy var canvas = CanvasRepository(
         session: BitChordHTTP.session,
         tokens: CanvasSpotifyTokenStore(
             session: BitChordHTTP.session,
@@ -182,14 +181,14 @@ final class AppModel {
 
     /// Listen Together: party membership and the socket. The sync coordinator starts once a party
     /// is joined (see ``partySync``).
-    @ObservationIgnored private(set) lazy var partyStore = PartyServerStore.standard(defaultServer: Self.defaultPartyServer)
-    @ObservationIgnored private(set) lazy var party = PartyClient(
+    private(set) lazy var partyStore = PartyServerStore.standard(defaultServer: Self.defaultPartyServer)
+    private(set) lazy var party = PartyClient(
         store: partyStore,
         urlSession: BitChordHTTP.session,
         identityProvider: PartyIdentityFromAccount(accounts: accounts, store: partyStore)
     )
-    @ObservationIgnored private(set) lazy var partyBridge = PartyPlaybackBridge(player: player)
-    @ObservationIgnored private(set) lazy var partySync = PartySyncCoordinator(
+    private(set) lazy var partyBridge = PartyPlaybackBridge(player: player)
+    private(set) lazy var partySync = PartySyncCoordinator(
         client: party,
         bridge: partyBridge,
         stash: PartyQueueStashAdapter(queue: queue)
@@ -197,24 +196,24 @@ final class AppModel {
     /// Listen Together for the Social screens: create/join/leave, members, host controls. Starting
     /// and stopping ``partySync``, the queue's party context and the personal-queue stash follow
     /// from its state by themselves.
-    @ObservationIgnored private(set) lazy var listenTogether = ListenTogetherSession(client: party, sync: partySync, player: player)
+    private(set) lazy var listenTogether = ListenTogetherSession(client: party, sync: partySync, player: player)
 
     // MARK: Automix, versions, upgrades
 
     /// The playback cache's renditions as files Automix can decode (nil without a cache).
-    @ObservationIgnored let automixRenditions: AudioCacheRenditions?
+    let automixRenditions: AudioCacheRenditions?
     /// Automix's planner behind the engine's transitions (the engine holds it weakly).
-    @ObservationIgnored let automix: AutomixTransitionPlanner
+    let automix: AutomixTransitionPlanner
     /// Song ↔ music video alignment behind ``PlayerController/switchVersion()``.
-    @ObservationIgnored let versionAlignment: VersionAlignmentService
+    let versionAlignment: VersionAlignmentService
     /// The second look for a better copy of a track that started below the request.
-    @ObservationIgnored let qualityUpgrades: QualityUpgradeController
+    let qualityUpgrades: QualityUpgradeController
     /// Read off the main actor by the analyzer: whether it may measure, and how hard.
-    @ObservationIgnored private let automixStopped: AtomicFlag
-    @ObservationIgnored private let automixBudget: LockedValue<AutomixAnalysisBudget>
+    private let automixStopped: AtomicFlag
+    private let automixBudget: LockedValue<AutomixAnalysisBudget>
 
     /// Play-history pings, so plays show in the account's YouTube Music history.
-    @ObservationIgnored private(set) lazy var historyTracker: PlaybackHistoryTracker = {
+    private(set) lazy var historyTracker: PlaybackHistoryTracker = {
         let resolver = streamResolver
         let network = self.network
         return PlaybackHistoryTracker(
@@ -230,10 +229,10 @@ final class AppModel {
     /// `LISTEN_TOGETHER_SERVER` build default).
     static let defaultPartyServer = "https://bitchord-listen-together.onrender.com"
 
-    @ObservationIgnored private var started = false
-    @ObservationIgnored private var observers: [PlaybackEventObserver] = []
-    @ObservationIgnored private var trackers: [ChangeTracker] = []
-    @ObservationIgnored private let artworkWarmer = PlayerArtworkWarmer()
+    private var started = false
+    private var observers: [PlaybackEventObserver] = []
+    private var trackers: [ChangeTracker] = []
+    private let artworkWarmer = PlayerArtworkWarmer()
 
     init(
         settings: AppSettings,
@@ -595,9 +594,9 @@ final class AppModel {
         return nil
     }
 
-    @ObservationIgnored private var smbPools: [SmbCredentials: SmbConnectionPool] = [:]
+    private var smbPools: [SmbCredentials: SmbConnectionPool] = [:]
     /// What dials a share; tests stand in a share held in memory. Set before the first read.
-    @ObservationIgnored var smbSessionFactory: any SmbSessionFactory = AmSmbSessionFactory()
+    var smbSessionFactory: any SmbSessionFactory = AmSmbSessionFactory()
 
     /// One pooled SMB session per credentials set, as NetworkLibrary expects.
     func smbPool(for credentials: SmbCredentials) -> SmbConnectionPool {
