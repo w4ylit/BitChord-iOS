@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import Observation
 
@@ -10,6 +11,7 @@ import Observation
 @MainActor
 final class ChangeTracker {
     private var cancelled = false
+    private var cancellables: Set<AnyCancellable> = []
 
     /// Starts tracking. `apply` runs once now with the current value unless `initial` is false.
     @discardableResult
@@ -25,7 +27,36 @@ final class ChangeTracker {
         return tracker
     }
 
-    func cancel() { cancelled = true }
+    func cancel() {
+        cancelled = true
+        cancellables.forEach { $0.cancel() }
+        cancellables.removeAll()
+    }
+
+    /// Tracks a Combine observable (used by the iOS 15-compatible settings model).
+    @discardableResult
+    static func track<Owner: ObservableObject, Value: Equatable>(
+        observing owner: Owner,
+        _ read: @escaping @MainActor () -> Value,
+        initial: Bool = true,
+        apply: @escaping @MainActor (Value) -> Void
+    ) -> ChangeTracker {
+        let tracker = ChangeTracker()
+        var last = read()
+        if initial { apply(last) }
+        let cancellable = owner.objectWillChange.sink { [weak tracker] _ in
+            Task { @MainActor [weak tracker] in
+                guard let tracker, !tracker.cancelled else { return }
+                let now = read()
+                if now != last {
+                    last = now
+                    apply(now)
+                }
+            }
+        }
+        tracker.cancellables.insert(cancellable)
+        return tracker
+    }
 
     private func arm<Value: Equatable>(read: @escaping @MainActor () -> Value, last: Value, apply: @escaping @MainActor (Value) -> Void) {
         guard !cancelled else { return }
