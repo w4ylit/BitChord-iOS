@@ -1,5 +1,5 @@
 import Foundation
-import Observation
+import Combine
 
 // Ports data/settings/AppSettings.kt.
 //
@@ -24,8 +24,7 @@ import Observation
 ///
 /// Main-actor isolated: other actors read with `await settings.x`.
 @MainActor
-@Observable
-public final class AppSettings {
+public final class AppSettings: ObservableObject {
     /// The app's instance: `UserDefaults.standard` and the Keychain.
     public static let shared = AppSettings()
 
@@ -53,29 +52,29 @@ public final class AppSettings {
 
     // MARK: Storage
 
-    @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let credentials: CredentialStoring
-    @ObservationIgnored private let bundledLastfmAPIKey: String
-    @ObservationIgnored private let bundledLastfmSecret: String
+    private let defaults: UserDefaults
+    private let credentials: CredentialStoring
+    private let bundledLastfmAPIKey: String
+    private let bundledLastfmSecret: String
     /// True while reading from storage, so the read doesn't write every value straight back.
-    @ObservationIgnored private var isLoading = false
+    private var isLoading = false
 
     // MARK: Audio quality
 
     /// Streaming ceiling on an unmetered connection. The point of the split is that Wi-Fi can stay
     /// on Lossless while mobile data is capped; both default to Lossless because the mobile plan is
     /// the user's to budget, not ours to assume.
-    public var audioQualityWifi: AudioQuality = .lossless {
+    @Published public var audioQualityWifi: AudioQuality = .lossless {
         didSet { write(.audioQualityWifi, audioQualityWifi.rawValue) }
     }
 
     /// Streaming ceiling on a metered connection (cellular, hotspot, Low Data Mode).
-    public var audioQualityCellular: AudioQuality = .lossless {
+    @Published public var audioQualityCellular: AudioQuality = .lossless {
         didSet { write(.audioQualityCellular, audioQualityCellular.rawValue) }
     }
 
     /// Allowed duration difference, in seconds, when replacing a playing stream with a source's.
-    public var upgradeLengthSlackSeconds: Int = AppSettings.defaultUpgradeLengthSlackSeconds {
+    @Published public var upgradeLengthSlackSeconds: Int = AppSettings.defaultUpgradeLengthSlackSeconds {
         didSet {
             let clamped = upgradeLengthSlackSeconds.clamped(to: Self.upgradeLengthSlackRange)
             if clamped != upgradeLengthSlackSeconds { upgradeLengthSlackSeconds = clamped; return }
@@ -86,21 +85,21 @@ public final class AppSettings {
     /// What a saved file should be, answered on its own terms: the streaming ceilings are about what
     /// this minute's connection costs, and a download outlives the minute. Data spend on downloads
     /// is ``wifiOnlyDownloads``' business.
-    public var downloadQuality: DownloadQuality = .lossless {
+    @Published public var downloadQuality: DownloadQuality = .lossless {
         didSet { write(.downloadQuality, downloadQuality.rawValue) }
     }
 
     /// Refuse to start a download while the connection is metered (see ``downloadsAllowed(on:)``).
     /// On by default: with Lossless downloads a tap can cost 35 MB, and of silently overspending a
     /// data plan or refusing with a sentence naming this switch, only the second is recoverable.
-    public var wifiOnlyDownloads: Bool = true {
+    @Published public var wifiOnlyDownloads: Bool = true {
         didSet { write(.wifiOnlyDownloads, wifiOnlyDownloads) }
     }
 
     // MARK: Playback
 
     /// Crossfade length in seconds; 0 is off. Clamped to ``crossfadeRange``.
-    public var crossfadeSeconds: Int = 0 {
+    @Published public var crossfadeSeconds: Int = 0 {
         didSet {
             let clamped = crossfadeSeconds.clamped(to: Self.crossfadeRange)
             if clamped != crossfadeSeconds { crossfadeSeconds = clamped; return }
@@ -111,16 +110,16 @@ public final class AppSettings {
     /// Automix: let the analyser pick each transition's timing and length. ``crossfadeSeconds`` is
     /// only the fallback while a pair is still being analysed. Off by default: analysis costs a
     /// background decode per track.
-    public var smartFadeEnabled: Bool = false {
+    @Published public var smartFadeEnabled: Bool = false {
         didSet { write(.smartFadeEnabled, smartFadeEnabled) }
     }
 
     /// CPU budget for Automix's beat and vocal analysis.
-    public var automixPerformanceMode: AutomixPerformanceMode = .balanced {
+    @Published public var automixPerformanceMode: AutomixPerformanceMode = .balanced {
         didSet { write(.automixPerformanceMode, automixPerformanceMode.rawValue) }
     }
 
-    public var skipSilence: Bool = false {
+    @Published public var skipSilence: Bool = false {
         didSet { write(.skipSilence, skipSilence) }
     }
 
@@ -128,20 +127,20 @@ public final class AppSettings {
     /// (``ResolvedStream/loudnessDb``). On by default: a queue drawn from several sources spans
     /// mastering eras fifteen decibels apart. It is still a gain, so the audio pipeline readout
     /// names it as the first stage altering samples.
-    public var loudnessNormalization: Bool = true {
+    @Published public var loudnessNormalization: Bool = true {
         didSet { write(.loudnessNormalization, loudnessNormalization) }
     }
 
     /// Whether a source offering a Dolby Atmos rendition may serve it. The listener's answer,
     /// independent of whether this device can decode it (so a restored backup on another phone
     /// doesn't rewrite it). Atmos is lossy E-AC-3; someone on wired headphones may prefer the FLAC.
-    public var dolbyAtmos: Bool = true {
+    @Published public var dolbyAtmos: Bool = true {
         didSet { write(.dolbyAtmos, dolbyAtmos) }
     }
 
     /// When a track starts on a ranked source instead of on YouTube with the upgrade partway through
     /// (``StreamRequest/waitsForSources``, ``StreamRequest/readsAheadFromSources``). Playback only.
-    public var directSourceStream: DirectSourceStream = .off {
+    @Published public var directSourceStream: DirectSourceStream = .off {
         didSet {
             write(.directSourceStream, directSourceStream.rawValue)
             write(.directSourceStreamLegacy, directSourceStream == .always)
@@ -149,12 +148,12 @@ public final class AppSettings {
     }
 
     /// The app's own stereo widening (not object-based spatial audio).
-    public var spatialAudio: Bool = false {
+    @Published public var spatialAudio: Bool = false {
         didSet { write(.spatialAudio, spatialAudio) }
     }
 
     /// Playback rate, clamped to ``playbackSpeedRange``.
-    public var playbackSpeed: Float = 1.0 {
+    @Published public var playbackSpeed: Float = 1.0 {
         didSet {
             let clamped = playbackSpeed.clamped(to: Self.playbackSpeedRange)
             if clamped != playbackSpeed { playbackSpeed = clamped; return }
@@ -163,42 +162,42 @@ public final class AppSettings {
     }
 
     /// Keep playing similar music once the queue runs out.
-    public var autoplay: Bool = true {
+    @Published public var autoplay: Bool = true {
         didSet { write(.autoplay, autoplay) }
     }
 
     /// Whether the queue is held in shuffled order.
-    public var shuffleEnabled: Bool = false {
+    @Published public var shuffleEnabled: Bool = false {
         didSet { write(.shuffleEnabled, shuffleEnabled) }
     }
 
-    public var repeatMode: RepeatMode = .off {
+    @Published public var repeatMode: RepeatMode = .off {
         didSet { write(.repeatMode, repeatMode.rawValue) }
     }
 
     /// Swiping a song row plays it next instead of adding it to the end of the queue.
-    public var swipeToPlayNext: Bool = false {
+    @Published public var swipeToPlayNext: Bool = false {
         didSet { write(.swipeToPlayNext, swipeToPlayNext) }
     }
 
     /// Once a song has been suggested or played this session, autoplay won't offer it again.
-    public var dontRepeatSuggestions: Bool = false {
+    @Published public var dontRepeatSuggestions: Bool = false {
         didSet { write(.dontRepeatSuggestions, dontRepeatSuggestions) }
     }
 
     /// Prefer the catalogue audio release when the selected result is a music video. The video is
     /// still handed to the player first so its metadata shows while the match resolves.
-    public var preferMusicOnly: Bool = false {
+    @Published public var preferMusicOnly: Bool = false {
         didSet { write(.preferMusicOnly, preferMusicOnly) }
     }
 
     /// Align the playback moment by waveform when switching between song and video versions.
-    public var smartVersionAlignment: Bool = true {
+    @Published public var smartVersionAlignment: Bool = true {
         didSet { write(.smartVersionAlignment, smartVersionAlignment) }
     }
 
     /// Disk budget for cached audio, clamped to default…10 GB (the floor is the default, not zero).
-    public var audioCacheLimitBytes: Int64 = AppSettings.defaultAudioCacheLimitBytes {
+    @Published public var audioCacheLimitBytes: Int64 = AppSettings.defaultAudioCacheLimitBytes {
         didSet {
             let clamped = audioCacheLimitBytes.clamped(to: Self.defaultAudioCacheLimitBytes...Self.maxAudioCacheLimitBytes)
             if clamped != audioCacheLimitBytes { audioCacheLimitBytes = clamped; return }
@@ -209,17 +208,17 @@ public final class AppSettings {
     // MARK: Equalizer
 
     /// The app's own equaliser, master switch.
-    public var equalizerEnabled: Bool = false {
+    @Published public var equalizerEnabled: Bool = false {
         didSet { write(.equalizerEnabled, equalizerEnabled) }
     }
 
     /// Which tab drives the sound.
-    public var equalizerMode: EqualizerMode = .dynamic {
+    @Published public var equalizerMode: EqualizerMode = .dynamic {
         didSet { write(.equalizerMode, equalizerMode.rawValue) }
     }
 
     /// Tone pad, horizontal: warm at -5, bright at +5. Clamped to ±``equalizerToneSteps``.
-    public var equalizerToneX: Int = 0 {
+    @Published public var equalizerToneX: Int = 0 {
         didSet {
             let clamped = equalizerToneX.clamped(to: -Self.equalizerToneSteps...Self.equalizerToneSteps)
             if clamped != equalizerToneX { equalizerToneX = clamped; return }
@@ -228,7 +227,7 @@ public final class AppSettings {
     }
 
     /// Tone pad, vertical: scooped at -5, mid-forward at +5.
-    public var equalizerToneY: Int = 0 {
+    @Published public var equalizerToneY: Int = 0 {
         didSet {
             let clamped = equalizerToneY.clamped(to: -Self.equalizerToneSteps...Self.equalizerToneSteps)
             if clamped != equalizerToneY { equalizerToneY = clamped; return }
@@ -237,12 +236,12 @@ public final class AppSettings {
     }
 
     /// Tone pad bandwidth: broad when false, focused when true.
-    public var equalizerFocused: Bool = false {
+    @Published public var equalizerFocused: Bool = false {
         didSet { write(.equalizerFocused, equalizerFocused) }
     }
 
     /// Left/right trim, -1 hard left to +1 hard right. Applies to both tabs.
-    public var equalizerBalance: Float = 0 {
+    @Published public var equalizerBalance: Float = 0 {
         didSet {
             let clamped = equalizerBalance.clamped(to: -1...1)
             if clamped != equalizerBalance { equalizerBalance = clamped; return }
@@ -256,7 +255,7 @@ public final class AppSettings {
     /// Which preset these bands are is not stored: derive it with AudioDSP's preset matching, so a
     /// slider dragged back to where a preset left it shows that preset's name again. Applying a
     /// preset is assigning its bands here.
-    public var equalizerBands: [Float] = Array(repeating: 0, count: AppSettings.equalizerBandCount) {
+    @Published public var equalizerBands: [Float] = Array(repeating: 0, count: AppSettings.equalizerBandCount) {
         didSet {
             let normalized = Self.normalizedBands(equalizerBands)
             if normalized != equalizerBands { equalizerBands = normalized; return }
@@ -267,82 +266,82 @@ public final class AppSettings {
 
     // MARK: Appearance and player
 
-    public var themeMode: ThemeMode = .dark {
+    @Published public var themeMode: ThemeMode = .dark {
         didSet { write(.themeMode, themeMode.rawValue) }
     }
 
     /// Put the playing track's codec, bitrate and sample rate on the player.
-    public var showNerdStats: Bool = false {
+    @Published public var showNerdStats: Bool = false {
         didSet { write(.showNerdStats, showNerdStats) }
     }
 
     /// Keep a log file on this device (``DiagnosticLog``). On by default; off deletes it.
-    public var keepDiagnosticLog: Bool = true {
+    @Published public var keepDiagnosticLog: Bool = true {
         didSet { write(.keepDiagnosticLog, keepDiagnosticLog) }
     }
 
     /// Freezes the player's mesh gradient instead of letting it drift and crossfade.
-    public var reduceAnimation: Bool = false {
+    @Published public var reduceAnimation: Bool = false {
         didSet { write(.reduceAnimation, reduceAnimation) }
     }
 
     /// Solid fills instead of blur (status bar, mini player, bottom fade, lyrics focus).
-    public var reduceDynamicBlur: Bool = false {
+    @Published public var reduceDynamicBlur: Bool = false {
         didSet { write(.reduceDynamicBlur, reduceDynamicBlur) }
     }
 
     /// Hides the volume slider on the player.
-    public var hideVolumeBar: Bool = false {
+    @Published public var hideVolumeBar: Bool = false {
         didSet { write(.hideVolumeBar, hideVolumeBar) }
     }
 
     /// Shows up to 25 previously played songs above Now playing in the queue.
-    public var showQueueHistory: Bool = false {
+    @Published public var showQueueHistory: Bool = false {
         didSet { write(.showQueueHistory, showQueueHistory) }
     }
 
     /// Hides the "Playing from" caption at the top of the player.
-    public var hideSongStatus: Bool = false {
+    @Published public var hideSongStatus: Bool = false {
         didSet { write(.hideSongStatus, hideSongStatus) }
     }
 
     /// Cover art as a full-bleed banner off the top of the screen rather than a square card.
-    public var fullBleedArtwork: Bool = true {
+    @Published public var fullBleedArtwork: Bool = true {
         didSet { write(.fullBleedArtwork, fullBleedArtwork) }
     }
 
     /// v1.5's backdrop: four quantised blobs drifting behind the player. Off by default (a mostly
     /// black cover with a red stripe quantises to a red screen, and drifting blobs are a full-screen
     /// blur redrawn while they move); kept because people asked for the old look.
-    public var legacyMeshGradient: Bool = false {
+    @Published public var legacyMeshGradient: Bool = false {
         didSet { write(.legacyMeshGradient, legacyMeshGradient) }
     }
 
     /// Restores the expanded player to the surface the listener left open.
-    public var lastPlayerScreen: LastPlayerScreen = .main {
+    @Published public var lastPlayerScreen: LastPlayerScreen = .main {
         didSet { write(.lastPlayerScreen, lastPlayerScreen.rawValue) }
     }
 
     // MARK: Canvas
 
     /// A looping video behind the cover when one is published for the track.
-    public var animatedCanvas: Bool = true {
+    @Published public var animatedCanvas: Bool = true {
         didSet { write(.animatedCanvas, animatedCanvas) }
     }
 
     /// Whether ``animatedCanvas`` may stream on a metered connection. Off by default: a clip loops
     /// for the whole track and every loop re-fetches it, which is how a reported 8 GB day happened.
-    public var canvasOverCellular: Bool = false {
+    @Published public var canvasOverCellular: Bool = false {
         didSet { write(.canvasOverCellular, canvasOverCellular) }
     }
 
     /// Collapse the lower controls after a Spotify canvas settles.
-    public var spotifyCanvasAutoHide: Bool = true {
+    @Published public var spotifyCanvasAutoHide: Bool = true {
         didSet { write(.spotifyCanvasAutoHide, spotifyCanvasAutoHide) }
     }
 
     /// Try Spotify before Apple Music and the other animated-art providers.
-    public var prioritizeSpotifyCanvas: Bool = false {
+    @Published public var prioritizeSpotifyCanvas: Bool = false {
         didSet { write(.prioritizeSpotifyCanvas, prioritizeSpotifyCanvas) }
     }
 
@@ -350,17 +349,17 @@ public final class AppSettings {
 
     /// Time-synced lyrics on the player. Reaches third-party databases for every track, so it stays
     /// a switch, and ``lyricsSources`` narrows which get asked.
-    public var syncedLyrics: Bool = true {
+    @Published public var syncedLyrics: Bool = true {
         didSet { write(.syncedLyrics, syncedLyrics) }
     }
 
     /// Blurs unfocused lyric lines, keeping the active line sharp.
-    public var lyricsBlur: Bool = true {
+    @Published public var lyricsBlur: Bool = true {
         didSet { write(.lyricsBlur, lyricsBlur) }
     }
 
     /// Positive values delay synced lyrics, negative bring them forward. Clamped to ±5 s.
-    public var lyricsOffsetMs: Int = 0 {
+    @Published public var lyricsOffsetMs: Int = 0 {
         didSet {
             let clamped = lyricsOffsetMs.clamped(to: Self.lyricsOffsetRangeMs)
             if clamped != lyricsOffsetMs { lyricsOffsetMs = clamped; return }
@@ -370,13 +369,13 @@ public final class AppSettings {
 
     /// The language lyrics translate *into* (BCP-47). Blank means "whatever the app is set to", and
     /// is stored blank rather than resolved once, so changing the app language carries lyrics with it.
-    public var translationLanguage: String = "" {
+    @Published public var translationLanguage: String = "" {
         didSet { write(.translationLanguage, translationLanguage) }
     }
 
     /// The databases ``syncedLyrics`` may ask. Empty is the same as off. A source added by an
     /// upgrade is enabled rather than treated as switched off (see `lyrics_sources_seen`).
-    public var lyricsSources: Set<LyricsSource> = Set(LyricsSource.allCases) {
+    @Published public var lyricsSources: Set<LyricsSource> = Set(LyricsSource.allCases) {
         didSet {
             write(.lyricsSources, Self.joinNames(LyricsSource.allCases.filter(lyricsSources.contains)))
             // Everything on the list this choice was made from, so a later build can tell a source
@@ -388,7 +387,7 @@ public final class AppSettings {
     /// The order ``lyricsSources`` are asked in: every enabled source is asked at once, but a
     /// higher one still pending is never pre-empted by a lower one that answered first. Always a
     /// full permutation of ``LyricsSource/allCases`` (enabling and ordering are independent).
-    public var lyricsSourceOrder: [LyricsSource] = LyricsSource.allCases {
+    @Published public var lyricsSourceOrder: [LyricsSource] = LyricsSource.allCases {
         didSet {
             let normalized = Self.completedOrder(lyricsSourceOrder)
             if normalized != lyricsSourceOrder { lyricsSourceOrder = normalized; return }
@@ -398,53 +397,53 @@ public final class AppSettings {
 
     /// Off: the highest-priority source to answer at all wins. On: a line-synced answer is held as
     /// a fallback while the rest are checked for a word-synced one.
-    public var prioritizeSyllableSync: Bool = false {
+    @Published public var prioritizeSyllableSync: Bool = false {
         didSet { write(.prioritizeSyllableSync, prioritizeSyllableSync) }
     }
 
     /// User-issued credential for api.paxsenix.org (Keychain). Set with ``setPaxSenixApiKey(_:)``,
     /// which strips a pasted "Bearer " prefix.
-    public private(set) var paxSenixApiKey: String = "" {
+    @Published public private(set) var paxSenixApiKey: String = "" {
         didSet { writeCredential(.paxSenixApiKey, paxSenixApiKey) }
     }
 
     // MARK: Library
 
     /// Whether Replay may look up genres by artist name (the one part of Replay that isn't local).
-    public var replayGenres: Bool = true {
+    @Published public var replayGenres: Bool = true {
         didSet { write(.replayGenres, replayGenres) }
     }
 
     /// Imported (Files) music ordering.
-    public var localMusicSort: LocalMusicSort = .titleAsc {
+    @Published public var localMusicSort: LocalMusicSort = .titleAsc {
         didSet { write(.localMusicSort, localMusicSort.rawValue) }
     }
 
-    public var downloadedMusicSort: LocalMusicSort = .titleAsc {
+    @Published public var downloadedMusicSort: LocalMusicSort = .titleAsc {
         didSet { write(.downloadedMusicSort, downloadedMusicSort.rawValue) }
     }
 
-    public var localMusicViewType: LibraryViewType = .list {
+    @Published public var localMusicViewType: LibraryViewType = .list {
         didSet { write(.localMusicViewType, localMusicViewType.rawValue) }
     }
 
-    public var downloadedMusicViewType: LibraryViewType = .list {
+    @Published public var downloadedMusicViewType: LibraryViewType = .list {
         didSet { write(.downloadedMusicViewType, downloadedMusicViewType.rawValue) }
     }
 
     /// Layout of the Recents shelf on Home.
-    public var homeRecentsViewType: LibraryViewType = .list {
+    @Published public var homeRecentsViewType: LibraryViewType = .list {
         didSet { write(.homeRecentsViewType, homeRecentsViewType.rawValue) }
     }
 
     /// Library "Show all" grid ordering.
-    public var librarySort: LibrarySort = .default {
+    @Published public var librarySort: LibrarySort = .default {
         didSet { write(.librarySort, librarySort.rawValue) }
     }
 
     /// Each album/playlist page's track order, keyed by browse id. Use ``detailSongSort(for:)`` and
     /// ``setDetailSongSort(_:for:)``.
-    public private(set) var detailSongSorts: [String: SongSort] = [:] {
+    @Published public private(set) var detailSongSorts: [String: SongSort] = [:] {
         didSet {
             let encoded = detailSongSorts.sorted { $0.key < $1.key }
                 .map { "\($0.key)=\($0.value.rawValue)" }
@@ -455,7 +454,7 @@ public final class AppSettings {
 
     /// Browse ids pinned to the top of the Library tab, in pin order (order is part of what a pin
     /// means). At most ``maxPinnedPlaylists``; change with ``togglePinnedPlaylist(_:)``.
-    public private(set) var pinnedPlaylists: [String] = [] {
+    @Published public private(set) var pinnedPlaylists: [String] = [] {
         didSet { write(.pinnedPlaylists, pinnedPlaylists.joined(separator: ",")) }
     }
 
@@ -463,75 +462,75 @@ public final class AppSettings {
 
     /// WebDAV server root, trimmed and without a trailing slash. Empty means unconfigured.
     /// Change with ``configureWebDAV(url:username:password:)``.
-    public private(set) var webdavUrl: String = "" {
+    @Published public private(set) var webdavUrl: String = "" {
         didSet { write(.webdavUrl, webdavUrl) }
     }
 
-    public private(set) var webdavUsername: String = "" {
+    @Published public private(set) var webdavUsername: String = "" {
         didSet { write(.webdavUsername, webdavUsername) }
     }
 
     /// Keychain-backed.
-    public private(set) var webdavPassword: String = "" {
+    @Published public private(set) var webdavPassword: String = "" {
         didSet { writeCredential(.webdavPassword, webdavPassword) }
     }
 
     /// SMB host. Empty host or share means unconfigured. Change with ``configureSMB(host:share:basePath:username:password:)``.
-    public private(set) var smbHost: String = "" {
+    @Published public private(set) var smbHost: String = "" {
         didSet { write(.smbHost, smbHost) }
     }
 
     /// Share name, without surrounding slashes.
-    public private(set) var smbShare: String = "" {
+    @Published public private(set) var smbShare: String = "" {
         didSet { write(.smbShare, smbShare) }
     }
 
     /// Folder inside the share, without surrounding slashes.
-    public private(set) var smbBasePath: String = "" {
+    @Published public private(set) var smbBasePath: String = "" {
         didSet { write(.smbBasePath, smbBasePath) }
     }
 
-    public private(set) var smbUsername: String = "" {
+    @Published public private(set) var smbUsername: String = "" {
         didSet { write(.smbUsername, smbUsername) }
     }
 
     /// Keychain-backed.
-    public private(set) var smbPassword: String = "" {
+    @Published public private(set) var smbPassword: String = "" {
         didSet { writeCredential(.smbPassword, smbPassword) }
     }
 
     // MARK: Scrobbling
 
-    public var lastfmEnabled: Bool = false {
+    @Published public var lastfmEnabled: Bool = false {
         didSet { write(.lastfmEnabled, lastfmEnabled) }
     }
 
-    public var lastfmUsername: String = "" {
+    @Published public var lastfmUsername: String = "" {
         didSet { write(.lastfmUsername, lastfmUsername) }
     }
 
     /// Keychain-backed.
-    public var lastfmSessionKey: String = "" {
+    @Published public var lastfmSessionKey: String = "" {
         didSet { writeCredential(.lastfmSessionKey, lastfmSessionKey) }
     }
 
     /// Keychain-backed. Reads as the bundled key when the user hasn't set one.
-    public var lastfmApiKey: String = "" {
+    @Published public var lastfmApiKey: String = "" {
         didSet { writeCredential(.lastfmApiKey, lastfmApiKey) }
     }
 
     /// Keychain-backed. Reads as the bundled secret when the user hasn't set one.
-    public var lastfmSecret: String = "" {
+    @Published public var lastfmSecret: String = "" {
         didSet { writeCredential(.lastfmSecret, lastfmSecret) }
     }
 
     /// A Last.fm-compatible API endpoint (Libre.fm); empty means Last.fm itself.
-    public var lastfmEndpoint: String = "" {
+    @Published public var lastfmEndpoint: String = "" {
         didSet { write(.lastfmEndpoint, lastfmEndpoint) }
     }
 
     /// Turning scrobbling off also turns off ``lastfmNowPlaying``.
-    public var lastfmScrobbleEnabled: Bool = false {
+    @Published public var lastfmScrobbleEnabled: Bool = false {
         didSet {
             write(.lastfmScrobbleEnabled, lastfmScrobbleEnabled)
             if !lastfmScrobbleEnabled && lastfmNowPlaying { lastfmNowPlaying = false }
@@ -539,7 +538,7 @@ public final class AppSettings {
     }
 
     /// "Now playing" updates. Can't be on while ``lastfmScrobbleEnabled`` is off.
-    public var lastfmNowPlaying: Bool = false {
+    @Published public var lastfmNowPlaying: Bool = false {
         didSet {
             if lastfmNowPlaying && !lastfmScrobbleEnabled { lastfmNowPlaying = false; return }
             write(.lastfmNowPlaying, lastfmNowPlaying)
@@ -547,40 +546,40 @@ public final class AppSettings {
     }
 
     /// Send only the first credited artist (see ``ArtistCredit/primary(of:)``).
-    public var lastfmPrimaryArtistOnly: Bool = false {
+    @Published public var lastfmPrimaryArtistOnly: Bool = false {
         didSet { write(.lastfmPrimaryArtistOnly, lastfmPrimaryArtistOnly) }
     }
 
     /// Tracks shorter than this many seconds are never scrobbled.
-    public var scrobbleMinDuration: Int = 30 {
+    @Published public var scrobbleMinDuration: Int = 30 {
         didSet { write(.scrobbleMinDuration, scrobbleMinDuration) }
     }
 
     /// Scrobble once this fraction of the track has played…
-    public var scrobbleDelayPercent: Float = 0.5 {
+    @Published public var scrobbleDelayPercent: Float = 0.5 {
         didSet { write(.scrobbleDelayPercent, scrobbleDelayPercent) }
     }
 
     /// …or this many seconds, whichever comes first.
-    public var scrobbleDelaySeconds: Int = 180 {
+    @Published public var scrobbleDelaySeconds: Int = 180 {
         didSet { write(.scrobbleDelaySeconds, scrobbleDelaySeconds) }
     }
 
-    public var listenBrainzEnabled: Bool = false {
+    @Published public var listenBrainzEnabled: Bool = false {
         didSet { write(.listenBrainzEnabled, listenBrainzEnabled) }
     }
 
     /// Keychain-backed.
-    public var listenBrainzToken: String = "" {
+    @Published public var listenBrainzToken: String = "" {
         didSet { writeCredential(.listenBrainzToken, listenBrainzToken) }
     }
 
-    public var listenBrainzPrimaryArtistOnly: Bool = false {
+    @Published public var listenBrainzPrimaryArtistOnly: Bool = false {
         didSet { write(.listenBrainzPrimaryArtistOnly, listenBrainzPrimaryArtistOnly) }
     }
 
     /// Spotify `sp_dc` cookie for the Spotify canvas provider. Keychain-backed.
-    public var spotifySpdcToken: String = "" {
+    @Published public var spotifySpdcToken: String = "" {
         didSet { writeCredential(.spotifySpdcToken, spotifySpdcToken) }
     }
 
@@ -588,73 +587,73 @@ public final class AppSettings {
 
     /// The connected Discord account's token; empty means not connected. Keychain-backed: unlike a
     /// scrobbler key, this one *is* the account.
-    public var discordToken: String = "" {
+    @Published public var discordToken: String = "" {
         didSet { writeCredential(.discordToken, discordToken) }
     }
 
     /// Cached at login so settings can show the account offline. Set with ``setDiscordAccount(username:name:avatar:)``.
-    public private(set) var discordUsername: String = "" {
+    @Published public private(set) var discordUsername: String = "" {
         didSet { write(.discordUsername, discordUsername) }
     }
 
-    public private(set) var discordName: String = "" {
+    @Published public private(set) var discordName: String = "" {
         didSet { write(.discordName, discordName) }
     }
 
-    public private(set) var discordAvatar: String = "" {
+    @Published public private(set) var discordAvatar: String = "" {
         didSet { write(.discordAvatar, discordAvatar) }
     }
 
-    public var discordRpcEnabled: Bool = true {
+    @Published public var discordRpcEnabled: Bool = true {
         didSet { write(.discordRpcEnabled, discordRpcEnabled) }
     }
 
     /// Put the track title on the bold profile line, in place of the artist.
-    public var discordUseDetails: Bool = false {
+    @Published public var discordUseDetails: Bool = false {
         didSet { write(.discordUseDetails, discordUseDetails) }
     }
 
     /// Show measured Hi-Res, Lossless or Dolby specs on the presence card.
-    public var discordShowAudioQuality: Bool = true {
+    @Published public var discordShowAudioQuality: Bool = true {
         didSet { write(.discordShowAudioQuality, discordShowAudioQuality) }
     }
 
     /// Reveals the presence-shape controls: status, activity type and name, buttons.
-    public var discordAdvancedMode: Bool = false {
+    @Published public var discordAdvancedMode: Bool = false {
         didSet { write(.discordAdvancedMode, discordAdvancedMode) }
     }
 
-    public var discordStatus: String = "online" {
+    @Published public var discordStatus: String = "online" {
         didSet { write(.discordStatus, discordStatus) }
     }
 
-    public var discordActivityType: String = "listening" {
+    @Published public var discordActivityType: String = "listening" {
         didSet { write(.discordActivityType, discordActivityType) }
     }
 
     /// Overrides the "Listening to ___" line; empty means the app's own name.
-    public var discordActivityName: String = "" {
+    @Published public var discordActivityName: String = "" {
         didSet { write(.discordActivityName, discordActivityName) }
     }
 
-    public var discordButton1Text: String = "" {
+    @Published public var discordButton1Text: String = "" {
         didSet { write(.discordButton1Text, discordButton1Text) }
     }
 
-    public var discordButton1Visible: Bool = true {
+    @Published public var discordButton1Visible: Bool = true {
         didSet { write(.discordButton1Visible, discordButton1Visible) }
     }
 
-    public var discordButton2Text: String = "" {
+    @Published public var discordButton2Text: String = "" {
         didSet { write(.discordButton2Text, discordButton2Text) }
     }
 
-    public var discordButton2Visible: Bool = true {
+    @Published public var discordButton2Visible: Bool = true {
         didSet { write(.discordButton2Visible, discordButton2Visible) }
     }
 
     /// The notice about what connecting an account does has been read.
-    public var discordInfoDismissed: Bool = false {
+    @Published public var discordInfoDismissed: Bool = false {
         didSet { write(.discordInfoDismissed, discordInfoDismissed) }
     }
 
