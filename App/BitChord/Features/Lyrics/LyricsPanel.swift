@@ -55,7 +55,7 @@ struct LyricsPanel: View {
             }
         }
         .task(id: ownLookupKey) { loadOwnLookup() }
-        .onChange(of: translationKey, initial: true) {
+        .onChangeCompat(of: translationKey, initial: true) { _, _ in
             translation.configure(
                 trackId: trackKey,
                 lines: session?.lines,
@@ -63,11 +63,11 @@ struct LyricsPanel: View {
                 appLanguageTag: LanguageBundle.override ?? LyricsTranslationTarget.appLanguageTag
             )
         }
-        .onChange(of: runnable, initial: true) { clock.isRunnable = runnable }
+        .onChangeCompat(of: runnable, initial: true) { _, _ in clock.isRunnable = runnable }
         // The panel's own lines, and the player's sleeve, for the card: the pick indexes into these
         // and the sheet draws them, so a new track or a re-fetched verse starts the pick over rather
         // than leaving stale indices behind.
-        .onChange(of: shareKey, initial: true) {
+        .onChangeCompat(of: shareKey, initial: true) { _, _ in
             share?.configure(song: player?.currentSong, trackKey: trackKey, lines: session?.lines ?? [],
                              subLines: translation.subLines,
                              artworkUrl: player?.currentSong?.thumbnailUrl)
@@ -161,7 +161,7 @@ struct LyricClockFeed: View {
         let position = LyricsOffset.adjustedPosition(positionMs: Int(player.position * 1_000), offsetMs: offsetMs)
         let playing = player.isPlaying
         Color.clear
-            .onChange(of: trackKey, initial: true) {
+            .onChangeCompat(of: trackKey, initial: true) { _, _ in
                 connect()
                 clock.reset(positionMs: position, isPlaying: playing)
             }
@@ -391,7 +391,7 @@ private struct LyricsList: View {
                 tapRevealedAt = Date()
                 chrome.onRevealControls()
             })
-            .onChange(of: followKey, initial: true) { follow(proxy) }
+            .onChangeCompat(of: followKey, initial: true) { _, _ in follow(proxy) }
             .onChangeCompat(of: model.isScrolling) { _, scrolling in chrome.onScrollingChange(scrolling) }
             .task(id: catchUpAt) {
                 guard let wake = catchUpAt else { return }
