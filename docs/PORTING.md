@@ -649,6 +649,8 @@ The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
 - Replaced SwiftUI `ShareLink` in song, album/playlist, lyrics and Replay sharing with a UIKit activity-controller wrapper, and replaced the two iOS 17 `containerRelativeFrame` preview layouts with proportional `GeometryReader` layouts.
 - Added a reusable GeometryReader/PreferenceKey replacement for `onGeometryChange`, and replaced all app-target `Task.sleep(for:)` calls with a nanoseconds-based helper that preserves fractional timing and saturates on overflow.
 - Migrated the shared settings, likes and search-history stores from Observation to Combine `ObservableObject`/`@Published`, moved their SwiftUI consumers to `@EnvironmentObject`, and retained settings-driven service updates through a Combine-aware `ChangeTracker` path.
+- Migrated the app router and Now Playing dock to Combine state, including forwarding dock changes through the router so the existing navigation and player overlays still refresh; moved router consumers to `@EnvironmentObject`.
+- Migrated the Listen Together screen and custom-server editor models to `ObservableObject`/`@Published`, with `@StateObject` and `@ObservedObject` at their SwiftUI call sites.
 - Replaced post-iOS 15 scroll, sheet, symbol-transition and sensory-feedback modifiers with iOS 15-safe insets, backgrounds, native sheet defaults and UIKit haptics. Sheet detents now use guarded compatibility helpers.
 - Replaced additional nested `NavigationStack` and `navigationDestination` usage in settings and artist flows with `NavigationView` and hidden `NavigationLink` fallbacks.
 
