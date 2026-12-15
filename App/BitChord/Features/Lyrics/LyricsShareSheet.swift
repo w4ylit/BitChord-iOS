@@ -155,12 +155,17 @@ struct LyricsShareSheet: View {
     private var preview: some View {
         let ratio = previewRatio
         let share = min(max(0.72 * ratio, 0.36), 0.92)
-        return Color.clear
-            .aspectRatio(ratio, contentMode: .fit)
-            .containerRelativeFrame(.horizontal) { length, _ in length * share }
-            .overlay { previewContent }
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .frame(maxWidth: .infinity)
+        return GeometryReader { proxy in
+            let width = proxy.size.width * share
+            Color.clear
+                .frame(width: width)
+                .aspectRatio(ratio, contentMode: .fit)
+                .overlay { previewContent }
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
+        }
+        .aspectRatio(ratio / share, contentMode: .fit)
+        .frame(maxWidth: .infinity)
     }
 
     private var previewRatio: CGFloat {
