@@ -16,7 +16,7 @@ struct ArtistScreen: View {
     let seed: BrowseItem?
 
     @EnvironmentObject private var model: AppModel
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var settings: AppSettings
     @State private var opened = false
     @State private var scrolled = false
