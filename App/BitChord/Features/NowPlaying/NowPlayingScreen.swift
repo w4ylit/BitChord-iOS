@@ -19,7 +19,7 @@ import Theming
 ///
 /// Swipe the artwork sideways to skip, down to close, up to open the queue.
 struct NowPlayingScreen: View {
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
@@ -238,7 +238,7 @@ private struct PortraitPlayer: View {
     let size: CGSize
     let insets: EdgeInsets
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
