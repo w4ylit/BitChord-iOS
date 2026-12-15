@@ -11,7 +11,7 @@ import SwiftUI
 struct NetworkLibraryScreen: View {
     let kind: NetworkLibraryKind
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var listing: LoadState<[Song]> = .loading
 
     var body: some View {
