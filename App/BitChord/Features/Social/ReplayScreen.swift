@@ -48,7 +48,7 @@ struct ReplayPage: View {
     let genresAvailable: Bool
 
     @EnvironmentObject private var app: AppModel
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var router: AppRouter
     @Environment(\.colorScheme) private var colorScheme
 
