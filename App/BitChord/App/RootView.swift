@@ -34,7 +34,7 @@ struct AppShell: View {
     var body: some View {
         RootTabView()
             .id(model.languageRevision)
-            .environment(model)
+            .environmentObject(model)
             .environmentObject(model.router)
             .environment(model.player)
             .environmentObject(model.settings)
