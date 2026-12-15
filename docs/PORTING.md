@@ -653,6 +653,8 @@ The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
 - Migrated the Listen Together screen and custom-server editor models to `ObservableObject`/`@Published`, with `@StateObject` and `@ObservedObject` at their SwiftUI call sites.
 - Replaced post-iOS 15 scroll, sheet, symbol-transition and sensory-feedback modifiers with iOS 15-safe insets, backgrounds, native sheet defaults and UIKit haptics. Sheet detents now use guarded compatibility helpers.
 - Replaced additional nested `NavigationStack` and `navigationDestination` usage in settings and artist flows with `NavigationView` and hidden `NavigationLink` fallbacks.
+- Migrated the browse feed/search/category models, local-music selection state, source editors, Downloads conflict prompt and lyrics line-follow state from Observation to `ObservableObject`/`@Published`, and updated their SwiftUI ownership wrappers to `@StateObject`/`@ObservedObject`.
+- Switched player injection to `environmentObject`, converted remaining initial-value `onChange` call sites to the compatibility modifier, replaced iOS 17 `.snappy` animation curves and newer toolbar placements, and guarded the navigation back-button modifier.
 
 ### 7.2 Remaining compatibility blockers
 
