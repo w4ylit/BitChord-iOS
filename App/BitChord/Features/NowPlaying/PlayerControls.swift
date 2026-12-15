@@ -277,7 +277,6 @@ struct PlayerTransportRow: View {
                     } label: {
                         Image(systemName: isPlaying ? AppSymbol.pause : AppSymbol.play)
                             .font(.system(size: play))
-                            .contentTransition(.symbolEffect(.replace))
                             .frame(width: touch, height: touch)
                     }
                     .accessibilityLabel(isPlaying ? L10n.pause : L10n.play)
@@ -428,7 +427,6 @@ struct PlayerCircleGlyph: View {
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: 16, weight: .semibold))
-            .contentTransition(.symbolEffect(.replace))
             .foregroundStyle(.white)
             .frame(width: 34, height: 34)
             .background(Circle().fill(Color.white.opacity(active ? 0.34 : 0.18)))
@@ -623,7 +621,6 @@ private struct PillSegment: View {
             HStack(spacing: 4) {
                 Image(systemName: symbol)
                     .font(.system(size: 19, weight: .medium))
-                    .contentTransition(.symbolEffect(.replace))
                 if let trailing {
                     Text(trailing).font(.footnote.weight(.bold))
                 }
