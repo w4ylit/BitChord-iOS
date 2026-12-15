@@ -109,3 +109,16 @@ extension View {
         modifier(OnChangeCompatModifier(value: value, initial: initial, action: action))
     }
 }
+
+extension View {
+    /// Hides the native back button on systems that expose the SwiftUI modifier.
+    /// iOS 15 keeps its native back affordance; the screen's custom back action remains available.
+    @ViewBuilder
+    func compatibleNavigationBarBackButtonHidden(_ hidden: Bool) -> some View {
+        if #available(iOS 16.0, *) {
+            self.navigationBarBackButtonHidden(hidden)
+        } else {
+            self
+        }
+    }
+}
