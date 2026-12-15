@@ -11,7 +11,7 @@ import SwiftUI
 /// accounts (which turns every profile row into a red "Sign out" for its account) and Settings.
 struct ProfileSwitcher: View {
     @Environment(AppModel.self) private var model
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
