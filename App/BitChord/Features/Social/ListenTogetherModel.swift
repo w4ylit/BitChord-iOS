@@ -255,7 +255,7 @@ final class ListenTogetherModel {
     /// since a drawer nobody asked for is worse than not being offered the link.
     func showInviteAfterCreate() async {
         sheet = nil
-        try? await Task.sleep(for: sheetDismissDelay + inviteDelay)
+        try? await sleep(for: sheetDismissDelay + inviteDelay)
         if sheet == nil, inParty { sheet = .invite }
     }
 
