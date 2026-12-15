@@ -37,6 +37,7 @@ struct LocalMusicView: View {
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(title: String, browseId: String, songs: [Song], collections: [DownloadedCollection] = [],
          isDownloads: Bool, emptyMessage: String? = nil, isLoading: Bool = false,
@@ -221,14 +222,15 @@ struct LocalMusicView: View {
                 } label: {
                     // Android's text button, falling back to its icon alone when "Upload to WebDAV"
                     // and "Delete" don't both fit (large text sizes); VoiceOver reads the label.
-                    ViewThatFits(in: .horizontal) {
+                    if typeSize.isAccessibilitySize {
+                        Label(L10n.uploadToWebdav, systemImage: "square.and.arrow.up")
+                            .labelStyle(.iconOnly)
+                            .frame(width: 36, height: 40)
+                    } else {
                         Label(L10n.uploadToWebdav, systemImage: "square.and.arrow.up")
                             .font(.subheadline.weight(.semibold))
                             .lineLimit(1)
                             .fixedSize()
-                        Label(L10n.uploadToWebdav, systemImage: "square.and.arrow.up")
-                            .labelStyle(.iconOnly)
-                            .frame(width: 36, height: 40)
                     }
                     .contentShape(Rectangle())
                 }
