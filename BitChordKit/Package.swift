@@ -76,7 +76,7 @@ let moduleResources: [String: [Resource]] = [
 let package = Package(
     name: "BitChordKit",
     defaultLocalization: "en",
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    platforms: [.iOS(.v15), .macOS(.v14)],
     products: [
         .library(name: "BitChordKit", targets: modules.map(\.name)),
     ],
