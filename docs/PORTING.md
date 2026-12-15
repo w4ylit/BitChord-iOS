@@ -638,6 +638,7 @@ The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
 
 - Swift package platform minimum changed to iOS 15.
 - Xcode app deployment target changed to iOS 15.
+- The optional WidgetKit extension keeps an iOS 17 deployment target, so its newer interactive-widget APIs do not raise the app's minimum OS; widgets are outside the iOS 15 feature scope.
 - Root scene lifecycle uses the iOS 15 one-argument `onChange` callback.
 - The tab shell now has an iOS 15 `NavigationView` fallback. Its hidden `NavigationLink` chain mirrors the router path and preserves push/back navigation.
 - Sheet detents are applied only on iOS 16 and later; iOS 15 uses the system sheet presentation.
