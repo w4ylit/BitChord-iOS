@@ -38,3 +38,12 @@ extension View {
         onGeometryChangeCompat(for: valueType, of: transform, action: action)
     }
 }
+
+extension View {
+    /// Replaces the iOS 17 selection sensory-feedback modifier with the app's UIKit haptics.
+    func selectionFeedbackCompat<Value: Equatable>(trigger: Value) -> some View {
+        onChange(of: trigger) { _ in
+            Haptics.shared.play(.select)
+        }
+    }
+}
