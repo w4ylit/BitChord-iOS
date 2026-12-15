@@ -203,7 +203,7 @@ struct LyricsPanelContent: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(LyricsShareController.self) private var share: LyricsShareController?
     @EnvironmentObject private var player: PlayerController
-    @State private var model = LyricsPanelModel()
+    @StateObject private var model = LyricsPanelModel()
 
     var body: some View {
         let picking = share?.picking ?? false
@@ -241,11 +241,12 @@ struct LyricsPanelContent: View {
                               onShare: { share.share() })
             }
         }
-        .onChange(of: lines, initial: true) {
-            model.setLines(lines)
+        .onChange(of: lines) { newLines in
+            model.setLines(newLines)
             model.update(positionMs: clock.positionMs)
         }
         .onAppear {
+            model.setLines(lines)
             let panel = model
             clock.onTick = { [weak panel] position in panel?.update(positionMs: position) }
             model.update(positionMs: clock.positionMs)
@@ -294,7 +295,7 @@ struct LyricsPanelContent: View {
 
 /// The scrolling stack of lines, its auto-follow, and the hand-scroll hand-over.
 private struct LyricsList: View {
-    let model: LyricsPanelModel
+    @ObservedObject var model: LyricsPanelModel
     let subLines: [LyricLine]?
     let trackKey: String
     let clock: LyricFrameClock
