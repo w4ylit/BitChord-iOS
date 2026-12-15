@@ -8,7 +8,7 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, ios-15-port]
   pull_request:
   workflow_dispatch:
 
