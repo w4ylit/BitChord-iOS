@@ -121,7 +121,6 @@ struct PartyServerEditor: View {
     }
 
     private func card(model: PartyServerEditorModel) -> some View {
-        @Bindable var model = model
         return VStack(spacing: 0) {
             VStack(spacing: 4) {
                 Text(L10n.listenTogetherCustomServer)
