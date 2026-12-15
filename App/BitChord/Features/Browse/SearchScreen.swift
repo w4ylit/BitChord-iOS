@@ -19,7 +19,7 @@ import SwiftUI
 /// opens the song menu. An album, playlist or artist opens its page; holding an album or playlist
 /// opens its menu.
 struct SearchScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var history: SearchHistory
     @State private var search = SearchModel()
     @State private var pendingPlay: String?
