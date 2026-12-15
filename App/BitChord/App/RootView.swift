@@ -36,7 +36,7 @@ struct AppShell: View {
             .id(model.languageRevision)
             .environmentObject(model)
             .environmentObject(model.router)
-            .environment(model.player)
+            .environmentObject(model.player)
             .environmentObject(model.settings)
             .environmentObject(model.likeState)
             .environmentObject(model.searchHistory)
