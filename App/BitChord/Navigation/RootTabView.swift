@@ -270,34 +270,34 @@ struct SheetDestination: View {
         switch sheet {
         case .songActions(let song):
             SongActionsSheet(song: song)
-                .compatibleSheetDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case .browseActions(let item):
             BrowseActionsSheet(item: item)
-                .compatibleSheetDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case .playlistPicker(let songs):
             PlaylistPickerSheet(songs: songs)
-                .compatibleSheetDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case .downloadManager:
             DownloadManagerSheet()
-                .compatibleSheetDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case .lyricsSources:
             LyricsSourcesSheet()
         case .lyricsProvider:
             LyricsProviderSheet()
-                .compatibleSheetDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case .lyricsOffset:
             LyricsOffsetSheet()
-                .compatibleSheetDetents([.medium])
+                .compatibleSheetDetents(["medium"])
         case .translationLanguage:
             TranslationLanguageSheet()
         case .profileSwitcher:
             ProfileSwitcher()
-                .compatibleSheetDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case .googleSignIn:
             // Android covers the whole app; a full-height sheet is the iOS form of an in-app
             // sign-in page, and swiping it down is the back gesture that closed Android's.
             GoogleSignInScreen()
-                .compatibleSheetDetents([.large])
+                .compatibleSheetDetents(["large"])
         case .partyInvite:
             NavigationView { ListenTogetherScreen() }
         }
@@ -306,11 +306,11 @@ struct SheetDestination: View {
 
 
 private extension View {
-    @available(iOS 16.0, *)
     @ViewBuilder
-    func compatibleSheetDetents(_ detents: Set<PresentationDetent>) -> some View {
+    func compatibleSheetDetents(_ detents: [String]) -> some View {
         if #available(iOS 16.0, *) {
-            self.presentationDetents(detents)
+            let values = Set(detents.map { $0 == "medium" ? PresentationDetent.medium : PresentationDetent.large })
+            self.presentationDetents(values)
         } else {
             self
         }
