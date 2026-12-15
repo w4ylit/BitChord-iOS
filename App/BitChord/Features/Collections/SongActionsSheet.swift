@@ -19,7 +19,7 @@ import Theming
 struct SongActionsSheet: View {
     let song: Song
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(PlayerController.self) private var player
     @Environment(\.dismiss) private var dismiss
     @State private var pickingSleepTimer = false
@@ -266,7 +266,7 @@ struct SongDownloadRow: View {
     let isOffline: Bool
     let accent: Color
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let store = CollectionsStore.shared(for: model)
