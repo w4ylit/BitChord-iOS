@@ -274,7 +274,7 @@ struct AccountSwitchRow: View {
             Toggle(title, isOn: $isOn)
                 .labelsHidden()
                 .tint(Color.accentColor)
-                .sensoryFeedback(.selection, trigger: isOn)
+                .selectionFeedbackCompat(trigger: isOn)
         }
         .frame(minHeight: 28)
     }
