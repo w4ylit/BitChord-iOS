@@ -264,7 +264,7 @@ struct DownloadedBadge: View {
     let videoId: String
     let tint: Color
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         if CollectionsStore.shared(for: model).service.isDownloaded(videoId) {
