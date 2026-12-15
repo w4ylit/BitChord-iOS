@@ -501,7 +501,7 @@ struct InviteSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             SheetHeader(title: L10n.listenTogetherInviteTitle)
-            ShareLink(item: shareMessage) {
+            ActivityShareButton(items: [shareMessage]) {
                 PartyPrimaryLabel(title: L10n.listenTogetherShareLink, systemImage: "link")
             }
             .buttonStyle(.plain)
