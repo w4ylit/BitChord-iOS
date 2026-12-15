@@ -266,7 +266,7 @@ struct ListenTogetherPage: View {
 
 /// The code, what is playing, who is in, and the way out.
 private struct InAPartySections: View {
-    @Bindable var model: ListenTogetherModel
+    @ObservedObject var model: ListenTogetherModel
     let onCopy: () -> Void
 
     var body: some View {
