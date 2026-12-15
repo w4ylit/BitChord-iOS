@@ -645,6 +645,7 @@ The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
 - Removed newer presentation-background and geometry-change modifiers from the tab shell. Geometry is measured with `GeometryReader`.
 - Replaced duration-based task sleeping and spring animation initializers in the tab shell with older equivalents.
 - Replaced `Task.sleep(for:)` in app startup, offline-backup debounce and deadline handling with the iOS 15 `nanoseconds` overload (preserving sub-second deadline precision and saturating on overflow).
+- Marked the optional App Intents shortcuts as iOS 16+ so the core app target does not require the Shortcuts integration on iOS 15.
 
 ### 7.2 Remaining compatibility blockers
 
