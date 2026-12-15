@@ -20,7 +20,7 @@ import Theming
 /// Swipe the artwork sideways to skip, down to close, up to open the queue.
 struct NowPlayingScreen: View {
     @Environment(PlayerController.self) private var player
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(AppModel.self) private var app
     @EnvironmentObject private var settings: AppSettings
 
@@ -239,7 +239,7 @@ private struct PortraitPlayer: View {
     let insets: EdgeInsets
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(AppModel.self) private var app
     @EnvironmentObject private var settings: AppSettings
     @Environment(LyricsShareController.self) private var lyricsShare: LyricsShareController?
