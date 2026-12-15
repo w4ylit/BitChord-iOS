@@ -1,5 +1,5 @@
 import BitChordCore
-import Observation
+import Combine
 import Replay
 import SwiftUI
 
@@ -11,22 +11,21 @@ import SwiftUI
 
 /// The story's clock and position, apart from any view so the mechanics can be tested.
 @MainActor
-@Observable
-final class ReplayStoryPlayer {
+final class ReplayStoryPlayer: ObservableObject {
     let pages: [ReplayStoryPage]
     /// The card on screen.
-    private(set) var current: Int
+    @Published private(set) var current: Int
     /// How far through the current card's hold, 0…1.
-    private(set) var progress: Double = 0
+    @Published private(set) var progress: Double = 0
     /// A finger is down.
-    var held = false
+    @Published var held = false
     /// Something is up in front of the story (the share sheet): the clock waits for it, or by the
     /// time an app was chosen the card being sent would be two cards on.
-    var paused = false
+    @Published var paused = false
     /// Nobody is watching the clock run: the app is in the background, or VoiceOver is reading the
     /// card (a card that turns itself mid-sentence can't be listened to). Android gets the first for
     /// free — its progress is a frame animation, and no frames are drawn in the background.
-    var suspended = false
+    @Published var suspended = false
 
     let pageDuration: TimeInterval
 
@@ -98,7 +97,7 @@ struct ReplayStories: View {
     let memberSince: String?
     let onClose: () -> Void
 
-    @State private var player: ReplayStoryPlayer
+    @StateObject private var player: ReplayStoryPlayer
     @State private var share: ReplayShareRequest?
     @State private var pressStarted: Date?
     @Environment(\.layoutDirection) private var layoutDirection
@@ -113,7 +112,7 @@ struct ReplayStories: View {
         self.holder = holder
         self.memberSince = memberSince
         self.onClose = onClose
-        _player = State(initialValue: ReplayStoryPlayer(summary: summary, start: start))
+        _player = StateObject(wrappedValue: ReplayStoryPlayer(summary: summary, start: start))
     }
 
     var body: some View {
