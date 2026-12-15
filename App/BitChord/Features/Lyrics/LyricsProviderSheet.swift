@@ -52,7 +52,7 @@ struct LyricsProviderRowState: Equatable {
 struct LyricsProviderSheet: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var settings: AppSettings
-    @Environment(LyricsSession.self) private var injectedSession: LyricsSession?
+    @Environment(\.injectedLyricsSession) private var injectedSession
     /// Only reached when nothing injected the player's session: every row then reads "not
     /// fetched" and taps are inert, since there is no track to look up.
     @State private var detachedSession = LyricsSession()
