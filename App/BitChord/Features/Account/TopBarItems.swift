@@ -62,7 +62,7 @@ extension View {
 
 private struct AppTopBarItems: ViewModifier {
     let placement: TopBarPlacement
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     func body(content: Content) -> some View {
         content.toolbar {
@@ -101,7 +101,7 @@ private struct AppTopBarItems: ViewModifier {
 /// either end it nudges and springs back. VoiceOver reaches the same through adjustable actions.
 struct TopBarAccountButton: View {
     @Environment(AppModel.self) private var model
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @State private var nudge: CGFloat = 0
 
     /// Android `AVATAR_SIZE`.
@@ -183,7 +183,7 @@ enum AvatarSwipe {
 /// first frame) rather than opening it early to ask.
 struct TopBarDownloadButton: View {
     @Environment(AppModel.self) private var model
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(\.downloadsReady) private var downloadsReady
 
     var body: some View {
