@@ -2,6 +2,7 @@ import BitChordCore
 import Canvas
 import InnerTube
 import PlaybackQueue
+import Combine
 import SwiftUI
 import Theming
 
@@ -345,16 +346,15 @@ struct AlbumPlaylistScreen: View {
 
 /// Whether an album or playlist page has scrolled its header under the bar.
 @MainActor
-@Observable
-final class DetailBarState {
-    var scrolled = false
+final class DetailBarState: ObservableObject {
+    @Published var scrolled = false
 }
 
 /// The bar's title and background, which come in once the header's own title has gone under it
 /// (MainActivity's `detailScrolled`). A modifier of its own so the flag is read here alone: the
 /// page's body, and the track list it builds, stay put as the flag flips.
 private struct DetailBar: ViewModifier {
-    let state: DetailBarState
+    @ObservedObject var state: DetailBarState
     let title: String
 
     func body(content: Content) -> some View {
