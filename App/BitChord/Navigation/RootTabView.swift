@@ -8,7 +8,7 @@ import SwiftUI
 /// The app's tab shell.
 struct RootTabView: View {
     @EnvironmentObject private var router: AppRouter
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var likeState: LikeState
@@ -70,7 +70,7 @@ struct RootTabView: View {
         content
             .environmentObject(model)
             .environmentObject(router)
-            .environment(player)
+            .environmentObject(player)
             .environmentObject(settings)
             .environmentObject(likeState)
             .environmentObject(searchHistory
