@@ -140,10 +140,9 @@ enum LyricStripMetrics {
 /// Which line the strip is on, updated from the frame clock only when it changes — the clock
 /// ticks every frame and must not invalidate the strip's body that often.
 @MainActor
-@Observable
-final class LyricStripTracker {
-    private(set) var index = -1
-    @ObservationIgnored var lines: [LyricLine] = []
+final class LyricStripTracker: ObservableObject {
+    @Published private(set) var index = -1
+    var lines: [LyricLine] = []
 
     func update(positionMs: Int) {
         let next = lines.lastIndex { $0.timeMs <= positionMs } ?? -1
@@ -186,7 +185,7 @@ private struct SyncedLyricStripLine: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var clock = LyricFrameClock()
-    @State private var tracker = LyricStripTracker()
+    @StateObject private var tracker = LyricStripTracker()
 
     var body: some View {
         let item = LyricStripItem(lines: lines, index: tracker.index)
