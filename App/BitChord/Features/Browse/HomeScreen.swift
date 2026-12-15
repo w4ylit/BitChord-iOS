@@ -184,26 +184,40 @@ struct SignInBanner: View {
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    private var message: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(L10n.signInYoutubeMusic)
+                .font(BrowseFont.title)
+                .foregroundStyle(.primary)
+            Text(L10n.personalizedRecommendations)
+                .font(BrowseFont.body)
+                .foregroundStyle(.secondary)
+                .lineLimit(3)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var signInButton: some View {
+        Button(L10n.signIn, action: onSignIn)
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+    }
+
     var body: some View {
         // Side by side as on Android; at the accessibility text sizes the button drops under the
         // text, or the pair runs off the screen's edge.
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
-            : AnyLayout(HStackLayout(spacing: 12))
-        layout {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(L10n.signInYoutubeMusic)
-                    .font(BrowseFont.title)
-                    .foregroundStyle(.primary)
-                Text(L10n.personalizedRecommendations)
-                    .font(BrowseFont.body)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+        Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 10) {
+                    message
+                    signInButton
+                }
+            } else {
+                HStack(spacing: 12) {
+                    message
+                    signInButton
+                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Button(L10n.signIn, action: onSignIn)
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
