@@ -1,7 +1,7 @@
 import BitChordCore
 import Downloads
 import Foundation
-import Observation
+import Combine
 
 // The state LocalMusicScreen.kt kept in `remember` blocks — which tab is up, the filter, the
 // Downloads folder's long-press selection and the artist/album drill-down — with the rules its
@@ -21,8 +21,7 @@ enum DownloadsText {
 
 /// What one LocalMusicScreen page is showing and what is selected on it.
 @MainActor
-@Observable
-final class LocalMusicState {
+final class LocalMusicState: ObservableObject {
     /// LOCAL_TAB_SONGS / _ARTISTS / _ALBUMS.
     enum Tab: Int, CaseIterable, Identifiable {
         case songs, artists, albums
@@ -58,14 +57,14 @@ final class LocalMusicState {
     /// Whether this is the Downloads folder, where holding a row selects it.
     let isDownloads: Bool
 
-    var tab: Tab = .songs
+    @Published var tab: Tab = .songs
     /// Narrows whichever tab is showing — songs by title/artist/album, artists and albums by name.
-    var query = ""
-    private(set) var selectedIds: Set<String> = []
+    @Published var query = ""
+    @Published private(set) var selectedIds: Set<String> = []
     /// Kept separately from the tracks selected: different albums can share tracks, so inferring an
     /// album's selection from its track ids made one held playlist appear to select unrelated albums.
-    private(set) var selectedAlbumKeys: Set<String> = []
-    private(set) var drillDown: DrillDown?
+    @Published private(set) var selectedAlbumKeys: Set<String> = []
+    @Published private(set) var drillDown: DrillDown?
 
     init(isDownloads: Bool) {
         self.isDownloads = isDownloads
