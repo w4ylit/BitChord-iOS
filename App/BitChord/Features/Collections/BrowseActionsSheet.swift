@@ -16,7 +16,7 @@ struct BrowseActionsSheet: View {
 
     @Environment(AppModel.self) private var model
     @Environment(PlayerController.self) private var player
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
     @State private var renaming = false
     @State private var confirmingDelete = false
