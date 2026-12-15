@@ -412,7 +412,6 @@ struct CollectionsSongRow: View {
         Image(systemName: isPlaying ? "waveform" : AppSymbol.play)
             .font(.system(size: size, weight: .semibold))
             .foregroundStyle(activeTint)
-            .symbolEffect(.variableColor.iterative, isActive: isPlaying)
             .accessibilityLabel(L10n.nowPlaying)
     }
 }
