@@ -46,11 +46,11 @@ final class ReplayEnrichment {
         self.trackLinks = trackLinks
         self.retryGap = retryGap
         facts.cardProvider = { name in
-            try? await Task.sleep(for: spacing)
+            try? await sleep(for: spacing)
             return await searchArtist(name)
         }
         facts.tagProvider = { name in
-            try? await Task.sleep(for: spacing)
+            try? await sleep(for: spacing)
             return await topTags(name)
         }
     }
