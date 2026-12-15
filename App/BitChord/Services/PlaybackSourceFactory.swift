@@ -83,7 +83,7 @@ final class PlaybackSourceFactory {
         let delay = completionDelay
         Task { [weak self] in
             // Still this copy: an upgrade that swapped another in meanwhile leaves this one unread.
-            guard (try? await Task.sleep(for: delay)) != nil,
+            guard (try? await sleep(for: delay)) != nil,
                   let self, self.isUnmetered(), self.isPlaying(videoId), self.playingKeys.key(for: videoId) == key.rawValue else { return }
             let whole = await cache.cacheCompletely(key, source: source)
             TrackLog.d(Self.logCategory, "segmented copy \(key) \(whole ? "is whole" : "is not whole yet")", about: videoId)
@@ -254,7 +254,7 @@ final class PlaybackSourceFactory {
         guard facts.trackLoudness(videoId) == nil, SourceRegistry.parseTrackKey(videoId) == nil, let youTube else { return }
         let request = self.request()
         Task { [weak self] in
-            try? await Task.sleep(for: Self.loudnessLookupDelay)
+            try? await sleep(for: Self.loudnessLookupDelay)
             guard let self, self.facts.trackLoudness(videoId) == nil else { return }
             let song = Song(videoId: videoId, title: "", artist: "")
             guard let db = try? await youTube.resolveStream(for: song, request: request).loudnessDb else { return }
@@ -935,7 +935,7 @@ final class PlaybackSourceFactory {
                                 _ = try? await running.value
                                 break
                             }
-                            try await Task.sleep(for: .milliseconds(250))
+                            try await sleep(for: .milliseconds(250))
                         }
                         // Only a kept answer: one the open let go of (it started the row on another
                         // copy, under the same key) isn't. Without one, YouTube's URL is warmed, as
@@ -996,7 +996,7 @@ extension PlaybackSourceFactory {
                                  poll: Duration = .milliseconds(250)) async {
         let deadline = ContinuousClock.now + cap
         while ContinuousClock.now < deadline, !(await ready()) {
-            guard (try? await Task.sleep(for: poll)) != nil else { return }
+            guard (try? await sleep(for: poll)) != nil else { return }
         }
     }
 
@@ -1017,7 +1017,7 @@ extension PlaybackSourceFactory {
                             first.answer(nil)
                             return
                         }
-                        try? await Task.sleep(for: poll)
+                        try? await sleep(for: poll)
                     }
                 }
                 Task {
