@@ -44,7 +44,7 @@ extension LibrarySort {
 struct SongSortButton: View {
     let browseId: String
 
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @State private var open = false
 
     var body: some View {
@@ -125,10 +125,9 @@ struct SongSortPanel: View {
 /// The Library grid's sort (MainActivity's DropdownMenu over `LibrarySort`): a native menu with a
 /// tick on the current order.
 struct LibrarySortButton: View {
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
-        @Bindable var settings = settings
         Menu {
             Picker(L10n.sortLibrary, selection: $settings.librarySort) {
                 ForEach(LibrarySort.allCases, id: \.self) { option in
