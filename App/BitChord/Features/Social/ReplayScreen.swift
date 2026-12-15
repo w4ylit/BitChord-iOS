@@ -83,7 +83,6 @@ struct ReplayPage: View {
         .background { backdrop }
         .navigationTitle(L10n.replay)
         .navigationBarTitleDisplayMode(.large)
-        .toolbarBackground(.hidden, for: .navigationBar)
         .task {
             await model.load()
             #if DEBUG
