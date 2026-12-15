@@ -90,7 +90,7 @@ struct PlayerCredits: View {
     /// The collapsed header over the lyrics or the queue: smaller, and it doesn't crawl.
     var compact = false
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var router: AppRouter
     @State private var titleOverflowing = false
@@ -242,7 +242,7 @@ struct PlayerDeck: View {
     var showsActions = true
     var compact = false
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var router: AppRouter
@@ -279,7 +279,7 @@ struct PlayerDeck: View {
 struct PlayerTransport: View {
     var compact = false
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     var body: some View {
         let locked = player.controlsLocked
@@ -301,7 +301,7 @@ struct PlayerActions: View {
     let song: Song
     let model: NowPlayingModel
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var router: AppRouter
 
