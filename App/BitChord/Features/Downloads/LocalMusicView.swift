@@ -32,7 +32,7 @@ struct LocalMusicView: View {
     /// The three tabs, kept until the songs, the sort or the filter change: a selection toggled or
     /// the playing row moving on re-runs the body, and must not sort and group the folder again.
     @State private var listings = ViewMemo<LocalMusicListing.Input, LocalMusicListing>()
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(PlayerController.self) private var player
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var settings: AppSettings
