@@ -134,7 +134,7 @@ struct TabStack: View {
                 // iOS 15 fallback: retain a native navigation container. The route stack is
                 // presented through the legacy navigation-link bridge added below.
                 NavigationView {
-                    LegacyRouteStack(tab: tab, routes: router.path(for: tab), root: root)
+                    LegacyRouteStack(tab: tab, routes: router.path(for: tab), root: AnyView(root))
                 }
                 .navigationViewStyle(StackNavigationViewStyle())
             }
@@ -156,6 +156,42 @@ struct TabStack: View {
         case .library: LibraryScreen()
         case .search: SearchScreen()
         }
+    }
+}
+
+/// NavigationView bridge for iOS 15. It mirrors the router's path with hidden
+/// NavigationLinks so pushed pages and the back button continue to use AppRouter.
+private struct LegacyRouteStack: View {
+    let tab: AppTab
+    let routes: [AppRoute]
+    let root: AnyView
+    var index: Int = 0
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        Group {
+            if index == 0 {
+                root
+                    .appTopBar(TopBarPlacement(tab: tab, route: nil, path: routes))
+            } else if routes.indices.contains(index - 1) {
+                RouteDestination(route: routes[index - 1])
+                    .appTopBar(TopBarPlacement(tab: tab, route: routes[index - 1], path: routes))
+            } else {
+                EmptyView()
+            }
+        }
+        .background(
+            NavigationLink(
+                destination: LegacyRouteStack(tab: tab, routes: routes, root: root, index: index + 1),
+                isActive: Binding(
+                    get: { routes.count >= index + 1 },
+                    set: { active in
+                        if !active { router.setPath(Array(routes.prefix(index)), for: tab) }
+                    }
+                )
+            ) { EmptyView() }
+            .hidden()
+        )
     }
 }
 
