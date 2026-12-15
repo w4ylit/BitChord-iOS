@@ -8,7 +8,7 @@ import SwiftUI
 /// a tile opens its playlists (``MoodGenreScreen``). Pull to refresh.
 struct ExploreScreen: View {
     @EnvironmentObject private var model: AppModel
-    @State private var explore = ExploreModel()
+    @StateObject private var explore = ExploreModel()
 
     var body: some View {
         let state = explore.state
