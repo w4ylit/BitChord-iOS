@@ -32,7 +32,7 @@ enum MiniPlayerSwipe: Hashable {
 struct MiniPlayer: View {
     let tab: AppTab
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var settings: AppSettings
 
@@ -249,7 +249,7 @@ struct MiniPlayer: View {
 /// The thin progress line along the bottom of the mini player. Its own view so the four-times-a-
 /// second position only redraws this, not the bar (PlayerConnection.kt's `PlaybackPosition`).
 private struct MiniPlayerProgress: View {
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     var body: some View {
         let duration = player.duration
