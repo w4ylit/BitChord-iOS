@@ -1104,7 +1104,7 @@ final class PlayerController {
         addonCachePurge?.cancel()
         let delay = addonCachePurgeDelay
         addonCachePurge = Task { [weak self] in
-            guard (try? await Task.sleep(for: delay)) != nil, let self else { return }
+            guard (try? await sleep(for: delay)) != nil, let self else { return }
             let state = queue.state
             let window = (state.currentIndex - 1)...(state.currentIndex + AudioStreamCache.queueDepth)
             var keep = Set(window.filter { state.songs.indices.contains($0) }.map { state.songs[$0].videoId })
