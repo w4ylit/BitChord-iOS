@@ -119,7 +119,7 @@ struct PlayerScrubberView: View {
     var loading = false
     var badge: PlaybackQualityBadge?
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     var body: some View {
         let duration = max(player.duration, 0)
