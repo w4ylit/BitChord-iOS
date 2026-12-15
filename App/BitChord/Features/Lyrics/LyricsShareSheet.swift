@@ -129,8 +129,7 @@ struct LyricsShareSheet: View {
                 }
                 .accessibilityIdentifier("lyricsShare.save")
                 if let card = model.card {
-                    ShareLink(item: Image(uiImage: card),
-                              preview: SharePreview(L10n.shareYourLyrics, image: Image(uiImage: card))) {
+                    ActivityShareButton(items: [card]) {
                         ShareActionLabel(title: L10n.share, symbol: "square.and.arrow.up", accent: true, enabled: true)
                     }
                     .buttonStyle(.plain)
