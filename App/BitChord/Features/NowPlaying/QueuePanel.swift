@@ -14,7 +14,7 @@ import SwiftUI
 ///
 /// Drawn in white over the player's backdrop, and scrolls back to the top on a track change.
 struct QueuePanel: View {
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @State private var hasScrolledOnce = false
 
     var body: some View {
