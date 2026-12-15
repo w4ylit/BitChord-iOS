@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The app's tab shell.
 struct RootTabView: View {
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(PlayerController.self) private var player
     @Environment(AppModel.self) private var model
     @EnvironmentObject private var settings: AppSettings
@@ -69,7 +69,7 @@ struct RootTabView: View {
     private func presented<Content: View>(_ content: Content, themed: Bool = true) -> some View {
         content
             .environment(model)
-            .environment(router)
+            .environmentObject(router)
             .environment(player)
             .environmentObject(settings)
             .environmentObject(likeState)
@@ -117,7 +117,7 @@ struct RootTabView: View {
 /// player and the queue notice inset above the tab bar so every page scrolls clear of them.
 struct TabStack: View {
     let tab: AppTab
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     var body: some View {
         Group {
@@ -166,7 +166,7 @@ private struct LegacyRouteStack: View {
     let routes: [AppRoute]
     let root: AnyView
     var index: Int = 0
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     var body: some View {
         Group {
