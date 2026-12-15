@@ -208,7 +208,7 @@ struct PartyServerEditor: View {
         fieldFocused = false
         withAnimation(.easeOut(duration: 0.18)) { shown = false }
         Task {
-            try? await Task.sleep(for: .milliseconds(180))
+            try? await sleep(for: .milliseconds(180))
             onDismiss(toast)
         }
     }
