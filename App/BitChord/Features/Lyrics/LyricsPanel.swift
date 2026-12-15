@@ -625,7 +625,7 @@ private struct LyricsList: View {
 /// whether the player's controls go away or come back. Only direct input counts — the panel
 /// scrolls itself every time a line lands, and that is not somebody reading on.
 private struct ScrollInteractionTracking: ViewModifier {
-    let model: LyricsPanelModel
+    @ObservedObject var model: LyricsPanelModel
     let onTravel: (CGFloat) -> Void
 
     @State private var interacting = false
