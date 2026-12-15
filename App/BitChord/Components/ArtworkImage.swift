@@ -232,7 +232,7 @@ final class ArtworkImageCache: @unchecked Sendable {
         }
         guard shouldRun else { return }
         Task.detached(priority: .background) { [weak self] in
-            try? await Task.sleep(for: .seconds(5))
+            try? await sleep(for: .seconds(5))
             guard let self else { return }
             self.trim(to: Self.diskLimitBytes)
             self.lock.withLock { self.trimScheduled = false }
