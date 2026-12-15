@@ -120,7 +120,7 @@ struct SegmentedAudioSource: AudioRangeDataSource {
     /// nothing are the 30 s URLSession gave a dead read, so a dead link fails no later than before.
     /// The loader's retries then carry on from the byte reached (`serveBytes`).
     static let maxCuts = 2
-    static let waitOutStallWindow: StallTimer = { try await Task.sleep(for: SegmentedAudioSource.stallWindow) }
+    static let waitOutStallWindow: StallTimer = { try await sleep(for: SegmentedAudioSource.stallWindow) }
 
     /// Whether `stream` is a playlist rather than one file.
     static func handles(_ stream: ResolvedStream) -> Bool {
