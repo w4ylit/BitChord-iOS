@@ -1,6 +1,6 @@
 import BitChordCore
 import ListenTogether
-import Observation
+import Combine
 import SwiftUI
 
 // Ports ui/screens/PartyServerEditor.kt: the party server's address on the same card an addon is
@@ -9,21 +9,20 @@ import SwiftUI
 // never while a party is live on it), Cancel.
 
 @MainActor
-@Observable
-final class PartyServerEditorModel {
-    @ObservationIgnored private let service: ListenTogetherService
+final class PartyServerEditorModel: ObservableObject {
+    private let service: ListenTogetherService
 
     /// A draft of the stored address, seeded once when the card opens: re-seeding it from the store
     /// while it is being typed into would overwrite the typing.
-    var input: String {
+    @Published var input: String {
         didSet {
             // A result describes the address it was run against; edited, it stops being true.
             if input != oldValue { status = nil }
         }
     }
     /// What the last Test or Save said, and whether it was good news. Nil until one has run.
-    private(set) var status: (message: String, good: Bool)?
-    private(set) var busy = false
+    @Published private(set) var status: (message: String, good: Bool)?
+    @Published private(set) var busy = false
 
     init(service: ListenTogetherService) {
         self.service = service
@@ -93,7 +92,7 @@ struct PartyServerEditor: View {
     /// Called when the card closes, with the toast to show (if any).
     let onDismiss: (String?) -> Void
 
-    @State private var model: PartyServerEditorModel
+    @StateObject private var model: PartyServerEditorModel
     @State private var shown = false
     @FocusState private var fieldFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
@@ -101,11 +100,10 @@ struct PartyServerEditor: View {
     init(service: ListenTogetherService, onDismiss: @escaping (String?) -> Void) {
         self.service = service
         self.onDismiss = onDismiss
-        _model = State(initialValue: PartyServerEditorModel(service: service))
+        _model = StateObject(wrappedValue: PartyServerEditorModel(service: service))
     }
 
     var body: some View {
-        @Bindable var model = model
         ZStack {
             Color.black.opacity(shown ? 0.4 : 0)
                 .ignoresSafeArea()
@@ -136,7 +134,7 @@ struct PartyServerEditor: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("partyServer.status")
                 // Never the default address, even as a placeholder: this box takes somebody else's.
-                TextField("https://party.example.com", text: $model.input)
+                TextField("https://party.example.com", text: Binding(get: { model.input }, set: { model.input = $0 }))
                     .textContentType(.URL)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
