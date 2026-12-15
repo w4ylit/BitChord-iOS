@@ -10,7 +10,7 @@ import SwiftUI
 /// batch download is precisely when a user can't tell from a name whether the right thing is being
 /// fetched. Closing the sheet marks the batch seen, which is what takes the top-bar indicator down.
 struct DownloadManagerSheet: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
