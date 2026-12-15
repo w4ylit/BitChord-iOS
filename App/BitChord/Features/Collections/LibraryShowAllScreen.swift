@@ -17,7 +17,7 @@ struct LibraryShowAllScreen: View {
     let browseId: String
     let title: String
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
     @State private var remote: LoadState<[ShelfItem]> = .loading
 
