@@ -122,12 +122,19 @@ struct ReplayShareSheet: View {
 
     /// Small enough that the two buttons are on screen with it.
     private var preview: some View {
-        Color.clear
-            .aspectRatio(9 / 16, contentMode: .fit)
-            .containerRelativeFrame(.horizontal) { length, _ in length * 0.42 }
-            .overlay { previewContent }
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .frame(maxWidth: .infinity)
+        GeometryReader { proxy in
+            let share: CGFloat = 0.42
+            let ratio: CGFloat = 9.0 / 16.0
+            let width = proxy.size.width * share
+            Color.clear
+                .frame(width: width)
+                .aspectRatio(ratio, contentMode: .fit)
+                .overlay { previewContent }
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
+        }
+        .aspectRatio((9.0 / 16.0) / 0.42, contentMode: .fit)
+        .frame(maxWidth: .infinity)
     }
 
     private var previewContent: some View {
