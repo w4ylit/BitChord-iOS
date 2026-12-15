@@ -15,7 +15,7 @@ import SwiftUI
 /// card); while customising, Presence (status, activity, name) and Buttons; the Preview; and
 /// Disconnect while connected.
 struct DiscordScreen: View {
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(PlayerController.self) private var player
     @State private var alert: AccountAlert?
     @State private var showLogin = false
@@ -28,7 +28,6 @@ struct DiscordScreen: View {
     }
 
     var body: some View {
-        @Bindable var settings = settings
         let connected = DiscordCard.connected(settings)
         let optionsEnabled = DiscordCard.presenceOptionsEnabled(settings)
         List {
@@ -184,7 +183,7 @@ struct DiscordScreen: View {
 /// Who this posts as. Same frame as the account card, with Discord's status dot on the photo.
 private struct DiscordAccountCard: View {
     let onConnect: () -> Void
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
         let connected = DiscordCard.connected(settings)
@@ -272,7 +271,7 @@ private struct DiscordNoticeCard: View {
 /// app's own row pieces — it is a picture of another app's UI. The buttons work, so it doubles as a
 /// way to check the links land.
 private struct RichPresencePreview: View {
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(PlayerController.self) private var player
     @Environment(\.openURL) private var openURL
 
