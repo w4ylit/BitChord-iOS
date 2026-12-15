@@ -28,7 +28,7 @@ struct LocalMusicView: View {
     var onUpload: (([Song]) -> Void)?
     var isDownloaded: (String) -> Bool = { _ in false }
 
-    @State private var state: LocalMusicState
+    @StateObject private var state: LocalMusicState
     /// The three tabs, kept until the songs, the sort or the filter change: a selection toggled or
     /// the playing row moving on re-runs the body, and must not sort and group the folder again.
     @State private var listings = ViewMemo<LocalMusicListing.Input, LocalMusicListing>()
@@ -51,7 +51,7 @@ struct LocalMusicView: View {
         self.onDelete = onDelete
         self.onUpload = onUpload
         self.isDownloaded = isDownloaded
-        _state = State(initialValue: LocalMusicState(isDownloads: isDownloads))
+        _state = StateObject(wrappedValue: LocalMusicState(isDownloads: isDownloads))
     }
 
     private var sort: LocalMusicSort {
