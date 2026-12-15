@@ -33,7 +33,7 @@ struct MiniPlayer: View {
     let tab: AppTab
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var settings: AppSettings
 
     @State private var dragOffset: CGFloat = 0
