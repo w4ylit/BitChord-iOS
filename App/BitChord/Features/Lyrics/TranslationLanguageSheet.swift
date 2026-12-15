@@ -124,17 +124,15 @@ struct TranslationLanguageSheet: View {
             }
             .listStyle(.plain)
             .environment(\.defaultMinListRowHeight, 44)
-            .scrollContentBackground(.hidden)
-            .scrollDismissesKeyboard(.immediately)
 
             // Pinned under the list: on a list this long the way out has to stay put.
             Divider()
             AlertActionRow(label: L10n.done, emphasised: true) { dismiss() }
                 .accessibilityIdentifier("translationLanguage.done")
         }
-        .presentationDetents([.large])
-        .presentationBackground(.regularMaterial)
-        .onChange(of: LanguageBundle.locale.identifier) { _, _ in
+        .compatibleSheetDetents(["large"])
+        .background(.regularMaterial)
+        .onChange(of: LanguageBundle.locale.identifier) { _ in
             choices = TranslationLanguageChoices(locale: LanguageBundle.locale)
         }
         // A container: without this the identifier lands on every child and hides theirs.
