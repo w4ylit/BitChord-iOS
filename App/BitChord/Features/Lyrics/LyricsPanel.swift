@@ -16,7 +16,7 @@ import SwiftUI
 /// ``LyricsTranslationController`` when the player provides one, so the status line and the strip
 /// agree with the panel; otherwise the panel keeps its own.
 struct LyricsPanel: View {
-    @EnvironmentObject private var app: AppModel?
+    @EnvironmentObject private var app: AppModel
     @Environment(PlayerController.self) private var player: PlayerController?
     @EnvironmentObject private var settings: AppSettings
     @Environment(LyricsSession.self) private var injectedSession: LyricsSession?
@@ -51,7 +51,7 @@ struct LyricsPanel: View {
         }
         .onAppear {
             if injectedSession == nil, ownSession == nil {
-                ownSession = LyricsSession(repository: app?.lyrics ?? .shared)
+                ownSession = LyricsSession(repository: app.lyrics)
             }
         }
         .task(id: ownLookupKey) { loadOwnLookup() }
@@ -87,7 +87,7 @@ struct LyricsPanel: View {
     }
 
     private var runnable: Bool {
-        chrome.active && scenePhase == .active && (app?.isInForeground ?? true)
+        chrome.active && scenePhase == .active && app.isInForeground
     }
 
     /// Everything the translation is keyed on (Android: `remember(trackId, translationLanguage,
