@@ -35,9 +35,7 @@ struct ProfileSwitcher: View {
             },
             onOpenSettings: { Self.openSettings(router) }
         )
-        .presentationBackground(model.settings.reduceDynamicBlur ? AnyShapeStyle(Color(.systemBackground))
-                                                                  : AnyShapeStyle(.thinMaterial))
-        .presentationDragIndicator(.visible)
+        .background(model.settings.reduceDynamicBlur ? Color(.systemBackground) : Color(.secondarySystemBackground))
     }
 }
 
@@ -93,7 +91,6 @@ struct AccountProfileSelector: View {
             }
             .padding(.bottom, 12)
         }
-        .scrollBounceBehavior(.basedOnSize)
     }
 }
 
