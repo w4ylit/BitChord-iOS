@@ -17,7 +17,7 @@ import UniformTypeIdentifiers
 /// Grouped settings with search. Opened from the account avatar (signed out) or the account
 /// selector's "Open settings" (`AppRoute.settings`).
 struct SettingsScreen: View {
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var router: AppRouter
     @Environment(PlayerController.self) private var player
