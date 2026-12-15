@@ -2,6 +2,36 @@ import BitChordCore
 import Lyrics
 import SwiftUI
 
+
+private struct InjectedLyricsSessionKey: EnvironmentKey {
+    static let defaultValue: LyricsSession? = nil
+}
+
+private struct InjectedLyricsTranslationKey: EnvironmentKey {
+    static let defaultValue: LyricsTranslationController? = nil
+}
+
+private struct InjectedLyricsShareKey: EnvironmentKey {
+    static let defaultValue: LyricsShareController? = nil
+}
+
+extension EnvironmentValues {
+    var injectedLyricsSession: LyricsSession? {
+        get { self[InjectedLyricsSessionKey.self] }
+        set { self[InjectedLyricsSessionKey.self] = newValue }
+    }
+
+    var injectedLyricsTranslation: LyricsTranslationController? {
+        get { self[InjectedLyricsTranslationKey.self] }
+        set { self[InjectedLyricsTranslationKey.self] = newValue }
+    }
+
+    var injectedLyricsShare: LyricsShareController? {
+        get { self[InjectedLyricsShareKey.self] }
+        set { self[InjectedLyricsShareKey.self] = newValue }
+    }
+}
+
 /// The full lyrics, inside Now Playing (ports `LyricsPanel` and its translate / romanize discs
 /// from ui/player/PlayerLyrics.kt and NowPlayingScreen.kt).
 ///
@@ -19,9 +49,9 @@ struct LyricsPanel: View {
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var settings: AppSettings
-    @Environment(LyricsSession.self) private var injectedSession: LyricsSession?
-    @Environment(LyricsTranslationController.self) private var injectedTranslation: LyricsTranslationController?
-    @Environment(LyricsShareController.self) private var share: LyricsShareController?
+    @Environment(\.injectedLyricsSession) private var injectedSession
+    @Environment(\.injectedLyricsTranslation) private var injectedTranslation
+    @Environment(\.injectedLyricsShare) private var share
     @Environment(\.lyricsPanelChrome) private var chrome
     @Environment(\.scenePhase) private var scenePhase
 
