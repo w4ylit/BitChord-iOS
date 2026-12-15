@@ -360,7 +360,7 @@ private struct LyricsUnavailableLine: View {
             .opacity(visible ? 1 : 0)
             .task(id: trackKey) {
                 visible = true
-                try? await Task.sleep(for: .seconds(Self.hold))
+                try? await sleep(for: .seconds(Self.hold))
                 guard !Task.isCancelled else { return }
                 withAnimation(.easeInOut(duration: Self.fade)) { visible = false }
             }
