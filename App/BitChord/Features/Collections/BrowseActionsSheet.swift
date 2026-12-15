@@ -15,7 +15,7 @@ struct BrowseActionsSheet: View {
     let item: BrowseItem
 
     @EnvironmentObject private var model: AppModel
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
     @State private var renaming = false
