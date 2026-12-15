@@ -199,14 +199,13 @@ struct PlayerMenuButton: View {
     /// Android's `lyricsShareGlyphVisible`: the page has to be the lyrics, there has to be a card
     /// to make here, and the panel has to hold something to pick.
     private var lyricsShareVisible: Bool {
-        guard share != nil else { return false }
         return model.panes.lyricsOpen && !(model.lyrics.lines?.isEmpty ?? true)
     }
 
     private var entry: PlayerMenuEntry {
         PlayerMenuEntry.entry(showsRevertCue: model.showsRevertCue,
                               lyricsShareVisible: lyricsShareVisible,
-                              picking: share?.picking ?? false)
+                              picking: share.picking)
     }
 
     var body: some View {
@@ -215,8 +214,8 @@ struct PlayerMenuButton: View {
             Haptics.shared.play(entry.haptic)
             switch entry.action {
             case .menu: model.sheet = .songActions
-            case .startPick: share?.beginPicking()
-            case .cancelPick: share?.cancel()
+            case .startPick: share.beginPicking()
+            case .cancelPick: share.cancel()
             }
         } label: {
             PlayerCircleGlyph(symbol: entry.symbol)
