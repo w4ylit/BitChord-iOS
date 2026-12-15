@@ -72,7 +72,7 @@ struct AppLanguagePicker: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             List {
                 Section {
                     ForEach(AppLanguage.all) { language in
@@ -111,6 +111,6 @@ struct AppLanguagePicker: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .compatibleSheetDetents(["medium", "large"])
     }
 }
