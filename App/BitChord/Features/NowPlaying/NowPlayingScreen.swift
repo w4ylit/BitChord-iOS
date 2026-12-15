@@ -30,7 +30,7 @@ struct NowPlayingScreen: View {
                                                lyrics: AppModel.current?.currentLyrics)
     /// The pick mode and the card it makes. Shared with the lyrics panel through the environment so
     /// the rows, the bar under them and the deck that stands down all read one state.
-    @State private var lyricsShare = LyricsShareController()
+    @StateObject private var lyricsShare = LyricsShareController()
 
     var body: some View {
         GeometryReader { proxy in
@@ -65,7 +65,7 @@ struct NowPlayingScreen: View {
             sheetContent(sheet)
         }
         .environment(\.injectedLyricsSession, model.lyrics)
-        .environment(\.injectedLyricsShare, lyricsShare)
+        .environmentObject(lyricsShare)
         .onChangeCompat(of: router.sheet) { _, sheet in
             // A sheet the app asks for while the player is up (the song menu's "Add to playlist",
             // "Lyrics offset") would be presented under the player and never seen: it replaces the
@@ -241,7 +241,7 @@ private struct PortraitPlayer: View {
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
-    @Environment(\.injectedLyricsShare) private var lyricsShare
+    @EnvironmentObject private var lyricsShare: LyricsShareController
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
     @Namespace private var namespace
