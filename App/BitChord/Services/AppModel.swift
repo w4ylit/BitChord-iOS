@@ -75,6 +75,7 @@ final class AppModel: ObservableObject {
     /// Bumped after the in-app language changes (LanguageBundle.override), so the whole tree is
     /// rebuilt with the new strings and layout direction without a relaunch.
     @Published var languageRevision = 0
+    private var accountChanges: AnyCancellable?
 
     // MARK: Services
 
@@ -383,6 +384,9 @@ final class AppModel: ObservableObject {
         let alignment = versionAlignment
         player.versionAligner = { source, target in await alignment.offset(from: source, to: target) }
         alignment.publishStatus(to: player)
+        accountChanges = accounts.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }
     }
 
     /// The live app: shared settings, the Keychain, the shared InnerTube client, the disk cache.
