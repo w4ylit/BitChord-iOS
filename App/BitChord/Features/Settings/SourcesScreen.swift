@@ -14,7 +14,7 @@ import SwiftUI
 /// `AppRoute.sources`, from Settings › Audio quality › Source.
 struct SourcesScreen: View {
     @Environment(AppModel.self) private var app
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @State private var model: SourcesModel?
     @State private var metered: Bool?
     @State private var editing: SourceConfig?
@@ -61,10 +61,9 @@ struct SourcesList: View {
     @Binding var editingLibrary: RemoteLibraryKind?
     @Binding var confirmJioSaavn: Bool
     let tester: RemoteLibraryTester
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
-        @Bindable var settings = settings
         let ceiling = SourcesModel.ceiling(settings: settings, metered: metered)
         let addons = model.addons
         let fixed = model.fixed
@@ -236,7 +235,7 @@ private struct RemoteLibrarySection: View {
     let kind: RemoteLibraryKind
     let tester: RemoteLibraryTester
     let onEdit: () -> Void
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @State private var testing = false
     @State private var testResult: String?
 
