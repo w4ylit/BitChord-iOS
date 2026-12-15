@@ -13,7 +13,7 @@ struct MoodGenreScreen: View {
     let moodGenre: MoodGenre
 
     @EnvironmentObject private var model: AppModel
-    @State private var page = MoodGenreModel()
+    @StateObject private var page = MoodGenreModel()
 
     var body: some View {
         let state = page.state
