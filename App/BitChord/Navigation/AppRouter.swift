@@ -1,6 +1,6 @@
 import BitChordCore
 import Foundation
-import Observation
+import Combine
 import PlaybackQueue
 import UIKit
 
@@ -9,22 +9,21 @@ import UIKit
 
 /// The app's navigation: one NavigationStack path per tab, one sheet, Now Playing.
 @MainActor
-@Observable
-final class AppRouter {
-    var selectedTab: AppTab = .home
+final class AppRouter: ObservableObject {
+    @Published var selectedTab: AppTab = .home
     /// Each tab's pushed pages. Kept per tab so switching tabs and back keeps your place.
-    var paths: [AppTab: [AppRoute]] = [:]
-    var sheet: AppSheet?
+    @Published var paths: [AppTab: [AppRoute]] = [:]
+    @Published var sheet: AppSheet?
     let nowPlaying = PlayerDock()
 
     /// A search the Search tab should run (a deep link, "Hey Siri, play …", an artist chip).
     /// SearchScreen takes it and clears it.
-    var pendingSearch: PendingSearch?
+    @Published var pendingSearch: PendingSearch?
     /// Bumped every time the Search tab is tapped: the field resets and takes focus, as on
     /// Android ("every search tab tap resets the field, focuses it, and opens the keyboard").
-    private(set) var searchFocusRequest = 0
+    @Published private(set) var searchFocusRequest = 0
     /// A party invite waiting for the Listen Together screen to offer joining it.
-    var pendingPartyInvite: ParsedInvite?
+    @Published var pendingPartyInvite: ParsedInvite?
 
     struct PendingSearch: Hashable {
         var query: String
@@ -38,9 +37,15 @@ final class AppRouter {
     }
 
     /// Opens a web page outside the app (a shared link's "Playing from").
-    @ObservationIgnored var openExternalURL: @MainActor (URL) -> Void = { UIApplication.shared.open($0) }
+    var openExternalURL: @MainActor (URL) -> Void = { UIApplication.shared.open($0) }
 
-    init() {}
+    private var dockChanges: AnyCancellable?
+
+    init() {
+        dockChanges = nowPlaying.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }
+    }
 
     /// The path of `tab`, bindable for its NavigationStack.
     func path(for tab: AppTab) -> [AppRoute] {
