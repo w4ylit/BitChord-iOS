@@ -17,7 +17,7 @@ import SwiftUI
 /// agree with the panel; otherwise the panel keeps its own.
 struct LyricsPanel: View {
     @EnvironmentObject private var app: AppModel
-    @Environment(PlayerController.self) private var player: PlayerController?
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var settings: AppSettings
     @Environment(LyricsSession.self) private var injectedSession: LyricsSession?
     @Environment(LyricsTranslationController.self) private var injectedTranslation: LyricsTranslationController?
@@ -202,7 +202,7 @@ struct LyricsPanelContent: View {
     @Environment(\.lyricsPanelChrome) private var chrome
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(LyricsShareController.self) private var share: LyricsShareController?
-    @Environment(PlayerController.self) private var player: PlayerController?
+    @EnvironmentObject private var player: PlayerController
     @State private var model = LyricsPanelModel()
 
     var body: some View {
