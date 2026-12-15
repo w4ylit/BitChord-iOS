@@ -57,7 +57,7 @@ struct MiniPlayer: View {
             ArtworkImage(song: song, pixels: ArtworkSize.row)
                 .frame(width: 40, height: 40)
                 .opacity(router.nowPlaying.coversMiniArt ? 0 : 1)
-                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { rect in
+                .onGeometryChangeCompat(for: CGRect.self, of: { $0.frame(in: .global) }) { rect in
                     router.nowPlaying.reportMiniArt(MiniArt(rect: rect, corner: AppTheme.artCorner), on: tab)
                 }
             VStack(alignment: .leading, spacing: 1) {
