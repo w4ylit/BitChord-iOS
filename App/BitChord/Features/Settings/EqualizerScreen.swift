@@ -15,7 +15,7 @@ import SwiftUI
 /// The app's own equaliser (`AppRoute.equalizer`, from Settings › Playback › Equalizer).
 struct EqualizerScreen: View {
     @EnvironmentObject private var settings: AppSettings
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @State private var pickingPreset = false
 
     var body: some View {
