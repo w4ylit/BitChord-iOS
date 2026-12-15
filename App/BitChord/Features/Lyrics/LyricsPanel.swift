@@ -231,7 +231,7 @@ struct LyricsPanelContent: View {
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.lyricsPanelChrome) private var chrome
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
-    @Environment(LyricsShareController.self) private var share: LyricsShareController?
+    @Environment(\.injectedLyricsShare) private var share
     @EnvironmentObject private var player: PlayerController
     @StateObject private var model = LyricsPanelModel()
 
