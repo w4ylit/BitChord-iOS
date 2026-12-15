@@ -100,7 +100,7 @@ private struct AppTopBarItems: ViewModifier {
 /// account lives. A vertical swipe on it steps to the next (down) or previous (up) profile; at
 /// either end it nudges and springs back. VoiceOver reaches the same through adjustable actions.
 struct TopBarAccountButton: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var router: AppRouter
     @State private var nudge: CGFloat = 0
 
@@ -182,7 +182,7 @@ enum AvatarSwipe {
 /// It waits for the app to have opened the download manager itself (a moment after launch, off the
 /// first frame) rather than opening it early to ask.
 struct TopBarDownloadButton: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var router: AppRouter
     @Environment(\.downloadsReady) private var downloadsReady
 
