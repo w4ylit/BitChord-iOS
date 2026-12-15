@@ -86,7 +86,7 @@ struct NowPlayingScreen: View {
         }
         // The lyrics were looked up when the track started (``CurrentTrackLyrics``, the app's);
         // the player only reads them, so reopening it finds them loaded.
-        .onChange(of: ObjectIdentifier(app.currentLyrics), initial: true) {
+        .onChangeCompat(of: ObjectIdentifier(app.currentLyrics), initial: true) { _, _ in
             model.attachLyrics(app.currentLyrics)
         }
         .task(id: PlayerArtworkLoader.url(for: player.currentSong)) {
