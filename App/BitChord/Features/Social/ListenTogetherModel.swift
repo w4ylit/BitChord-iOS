@@ -28,8 +28,8 @@ protocol ListenTogetherService: AnyObject {
     /// The built-in server's address. Never shown; only compared against.
     var defaultServer: String { get }
     /// The typed server address, or `""` when the built-in one is used.
-    @Published var customServer: String { get }
-    @Published var nickname: String { get }
+    var customServer: String { get }
+    var nickname: String { get }
     func setNickname(_ value: String)
 
     /// Whether there is any server to talk to at all.
