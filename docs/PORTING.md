@@ -644,6 +644,7 @@ The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
 - Sheet detents are applied only on iOS 16 and later; iOS 15 uses the system sheet presentation.
 - Removed newer presentation-background and geometry-change modifiers from the tab shell. Geometry is measured with `GeometryReader`.
 - Replaced duration-based task sleeping and spring animation initializers in the tab shell with older equivalents.
+- Replaced `Task.sleep(for:)` in app startup, offline-backup debounce and deadline handling with the iOS 15 `nanoseconds` overload (preserving sub-second deadline precision and saturating on overflow).
 
 ### 7.2 Remaining compatibility blockers
 
