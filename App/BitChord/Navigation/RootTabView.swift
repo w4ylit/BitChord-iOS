@@ -9,7 +9,7 @@ import SwiftUI
 struct RootTabView: View {
     @EnvironmentObject private var router: AppRouter
     @Environment(PlayerController.self) private var player
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var likeState: LikeState
     @EnvironmentObject private var searchHistory: SearchHistory
@@ -68,7 +68,7 @@ struct RootTabView: View {
     /// that wires its own player or settings keeps them.
     private func presented<Content: View>(_ content: Content, themed: Bool = true) -> some View {
         content
-            .environment(model)
+            .environmentObject(model)
             .environmentObject(router)
             .environment(player)
             .environmentObject(settings)
