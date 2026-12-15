@@ -79,7 +79,7 @@ struct LyricsPanel: View {
             clock.isRunnable = runnable
             clock.resume()
         }
-        .onChange(of: translation.notice) { _, notice in
+        .onChangeCompat(of: translation.notice) { _, notice in
             guard let notice else { return }
             player?.notice = QueueNotice(message: LyricsStatus.message(for: notice.kind), symbol: nil)
         }
@@ -391,7 +391,7 @@ private struct LyricsList: View {
                 chrome.onRevealControls()
             })
             .onChange(of: followKey, initial: true) { follow(proxy) }
-            .onChange(of: model.isScrolling) { _, scrolling in chrome.onScrollingChange(scrolling) }
+            .onChangeCompat(of: model.isScrolling) { _, scrolling in chrome.onScrollingChange(scrolling) }
             .task(id: catchUpAt) {
                 guard let wake = catchUpAt else { return }
                 do { try await sleep(for: .seconds(max(wake.timeIntervalSinceNow, 0))) } catch { return }
@@ -1072,7 +1072,7 @@ private struct LyricsTranslationDiscs: View {
         .opacity(shown ? 1 : 0)
         .animation(.easeOut(duration: shown ? 0.22 : 0.16), value: shown)
         .allowsHitTesting(shown)
-        .onChange(of: readyCount) { old, new in
+        .onChangeCompat(of: readyCount) { old, new in
             if new > old { Haptics.shared.play(.toggleOn) }
         }
     }
