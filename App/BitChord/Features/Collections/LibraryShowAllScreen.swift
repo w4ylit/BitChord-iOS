@@ -18,7 +18,7 @@ struct LibraryShowAllScreen: View {
     let title: String
 
     @Environment(AppModel.self) private var model
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @State private var remote: LoadState<[ShelfItem]> = .loading
 
     private var store: CollectionsStore { CollectionsStore.shared(for: model) }
