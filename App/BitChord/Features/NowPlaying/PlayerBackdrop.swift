@@ -191,7 +191,7 @@ struct PlayerLegacyMeshBackdrop: View {
         .overlay(PlayerScrimGradient(stops: MeshGradientLayout.scrimStops))
         .animation(reduceMotion ? nil : .easeInOut(duration: MeshGradientMotion.colorFadeDuration), value: palette)
         .accessibilityHidden(true)
-        .onChange(of: trackKey, initial: true) {
+        .onChangeCompat(of: trackKey, initial: true) { _, _ in
             guard !reduceMotion else { return }
             withAnimation(.easeInOut(duration: MeshGradientMotion.defaultDriftDuration)) {
                 phase += MeshGradientMotion.driftRadians
