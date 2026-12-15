@@ -714,7 +714,7 @@ private struct Docked: ViewModifier {
                 .offset(placed.offset)
                 .position(x: rect.midX - origin.x, y: rect.midY - origin.y)
                 #if DEBUG
-                .onChange(of: rect, initial: true) { _, rect in
+                .onChangeCompat(of: rect, initial: true) { _, rect in
                     dock.probeArt[shape.role] = rect
                     dock.probeOpen[shape.role] = window
                 }
