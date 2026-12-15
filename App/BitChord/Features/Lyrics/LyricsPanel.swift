@@ -367,13 +367,12 @@ private struct LyricsList: View {
                     }
                 }
                 .padding(.horizontal, max(chrome.bleed - LyricsPanelMetrics.glowRoom, 0))
+                .padding(.top, LyricsPanelMetrics.followTop)
                 // Room to scroll the last line up to the top of the page.
                 .padding(.bottom, viewportHeight * 0.8)
                 .animation(reduceMotion ? nil : LyricMotion.easing(milliseconds: 460), value: subLines == nil)
             }
-            .scrollBounceBehavior(.basedOnSize)
             // The followed line rests at this margin, whatever its height: see followAnchor.
-            .contentMargins(.top, LyricsPanelMetrics.followTop, for: .scrollContent)
             .coordinateSpace(name: Self.space)
             // Masked before bleeding out: a mask applied after the negative padding is sized to the
             // panel's own column, which shaved the bloom and every start-aligned line's first
