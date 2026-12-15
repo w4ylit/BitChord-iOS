@@ -2,7 +2,7 @@ import BitChordCore
 import Foundation
 import InnerTube
 import ListenTogether
-import Observation
+import Combine
 
 // Ports the state ListenTogetherScreen.kt keeps in `remember { … }` — the code being typed, the
 // open sheet, the last failure, the nickname, the size a new party is made at, the invite waiting
@@ -28,8 +28,8 @@ protocol ListenTogetherService: AnyObject {
     /// The built-in server's address. Never shown; only compared against.
     var defaultServer: String { get }
     /// The typed server address, or `""` when the built-in one is used.
-    var customServer: String { get }
-    var nickname: String { get }
+    @Published var customServer: String { get }
+    @Published var nickname: String { get }
     func setNickname(_ value: String)
 
     /// Whether there is any server to talk to at all.
@@ -93,38 +93,37 @@ struct PendingServerSwitch: Hashable, Identifiable {
 }
 
 @MainActor
-@Observable
-final class ListenTogetherModel {
-    @ObservationIgnored let service: ListenTogetherService
+final class ListenTogetherModel: ObservableObject {
+    let service: ListenTogetherService
 
     /// Six characters at most, letters and digits, upper-cased as typed.
-    var codeInput = ""
-    var busy = false
+    @Published var codeInput = ""
+    @Published var busy = false
     /// The last attempt's message. Shown inside the sheet that produced it, or under the page when
     /// no sheet is up.
-    var failure: String?
+    @Published var failure: String?
     var nickname: String
     /// The size a new party is made at, 2…10.
-    var maxMembers = PartyLimits.defaultMaxMembers
-    var pendingServerSwitch: PendingServerSwitch?
-    var sheet: PartySheet?
+    @Published var maxMembers = PartyLimits.defaultMaxMembers
+    @Published var pendingServerSwitch: PendingServerSwitch?
+    @Published var sheet: PartySheet?
     /// The server health line the row and the top bar read.
-    private(set) var connection: PartyServerConnectionState = .checking
+    @Published private(set) var connection: PartyServerConnectionState = .checking
     private(set) var customServer: String
-    private(set) var hasServer = true
+    @Published private(set) var hasServer = true
     /// The server the running party lives on, for the invite link.
-    private(set) var activeServer: String?
-    @ObservationIgnored private var handlingInvite = false
+    @Published private(set) var activeServer: String?
+    private var handlingInvite = false
     /// An invite that arrived while a lookup or join of the user's own was running: taken when
     /// that finishes, instead of waiting for the page to be reopened.
-    @ObservationIgnored private var heldInvite: (code: String, server: String?)?
+    private var heldInvite: (code: String, server: String?)?
 
     /// How long the newly made party sits on screen before the invite rises over it: long enough
     /// to be a page that was arrived at, short enough that nobody has started reading it yet.
-    @ObservationIgnored var inviteDelay: Duration = .seconds(1)
+    var inviteDelay: Duration = .seconds(1)
     /// How long a sheet takes to go down, so the invite is a fresh sheet sliding up rather than a
     /// swap of contents under a drawer that never moved.
-    @ObservationIgnored var sheetDismissDelay: Duration = .milliseconds(350)
+    var sheetDismissDelay: Duration = .milliseconds(350)
 
     init(service: ListenTogetherService) {
         self.service = service
