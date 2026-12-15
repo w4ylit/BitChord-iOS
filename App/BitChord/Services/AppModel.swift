@@ -506,7 +506,7 @@ final class AppModel {
             guard let self else { return }
             await self.accounts.restore()
             // Downloads re-attach to their background session soon after launch, off the first frame.
-            try? await Task.sleep(for: .seconds(2))
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
             _ = self.downloads
         }
         Task.detached(priority: .utility) { [streamResolver] in
