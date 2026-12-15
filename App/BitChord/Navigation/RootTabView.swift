@@ -304,15 +304,3 @@ struct SheetDestination: View {
     }
 }
 
-
-private extension View {
-    @ViewBuilder
-    func compatibleSheetDetents(_ detents: [String]) -> some View {
-        if #available(iOS 16.0, *) {
-            let values = Set(detents.map { $0 == "medium" ? PresentationDetent.medium : PresentationDetent.large })
-            self.presentationDetents(values)
-        } else {
-            self
-        }
-    }
-}
