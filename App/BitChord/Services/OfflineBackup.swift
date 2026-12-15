@@ -169,7 +169,7 @@ final class OfflineBackup {
         guard file != nil else { return }
         saveTask?.cancel()
         saveTask = Task { [weak self] in
-            guard (try? await Task.sleep(for: .seconds(2))) != nil else { return }
+            guard (try? await Task.sleep(nanoseconds: 2_000_000_000)) != nil else { return }
             await self?.flush()
         }
     }
