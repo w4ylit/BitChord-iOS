@@ -122,7 +122,7 @@ struct AlbumPlaylistScreen: View {
                 .padding(.bottom, detailBottomInset(bottomInset: bottomInset, isPlaying: player.currentSong != nil))
             }
             .ignoresSafeArea(edges: .top)
-                .onChange(of: searching) { _, isSearching in
+                .onChangeCompat(of: searching) { _, isSearching in
                 // Opening the search carries the page up to it, so the field lands under the bar
                 // with the tracks beneath it.
                 guard isSearching else { return }
