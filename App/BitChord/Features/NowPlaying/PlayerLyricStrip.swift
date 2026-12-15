@@ -214,7 +214,7 @@ private struct SyncedLyricStripLine: View {
             clock.resume()
             tracker.update(positionMs: clock.positionMs)
         }
-        .onChange(of: scenePhase == .active, initial: true) { _, active in clock.isRunnable = active }
+        .onChangeCompat(of: scenePhase == .active, initial: true) { _, active in clock.isRunnable = active }
         .onDisappear { clock.stop() }
     }
 
