@@ -109,7 +109,7 @@ struct ShelfCarousel: View {
     var onShowAll: (() -> Void)?
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
