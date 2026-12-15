@@ -11,7 +11,7 @@ import SwiftUI
 // Listen Together page opens).
 
 struct ListenTogetherMembersSheet: View {
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     /// Drills into the full Listen Together page. Defaults to closing the player and pushing it.
     var onManage: (() -> Void)?
 
