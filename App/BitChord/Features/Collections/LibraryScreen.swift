@@ -16,7 +16,7 @@ import SwiftUI
 /// account photo are the shared top bar's (Features/Account).
 struct LibraryScreen: View {
     @Environment(AppModel.self) private var model
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
 
     private var store: CollectionsStore { CollectionsStore.shared(for: model) }
 
