@@ -60,7 +60,7 @@ struct LyricsOffsetSheet: View {
                 Text(control.readout)
                     .font(.system(.title, design: .default, weight: .semibold).monospacedDigit())
                     .foregroundStyle(.white)
-                            .animation(.snappy, value: control.offsetMs)
+                            .animation(.easeInOut(duration: 0.2), value: control.offsetMs)
                     .accessibilityIdentifier("lyricsOffset.readout")
                 HStack(spacing: 8) {
                     OffsetStepButton(label: "−", accessibility: L10n.decreaseLyricsOffset, enabled: control.canDecrease) {
