@@ -1,6 +1,6 @@
 import Foundation
 import Lyrics
-import Observation
+import Combine
 import SwiftUI
 
 /// The panel's line-level state: which rows are being sung, which one the page is heading for,
@@ -8,24 +8,23 @@ import SwiftUI
 /// PlayerLyrics.kt). Updated from the frame clock, but only *published* when a value changes, so a
 /// frame costs a comparison and the SwiftUI list re-renders a few times per line, not per frame.
 @MainActor
-@Observable
-final class LyricsPanelModel {
-    private(set) var lines: [LyricLine] = []
+final class LyricsPanelModel: ObservableObject {
+    @Published private(set) var lines: [LyricLine] = []
     /// Whether the source stamps its lines at all. Plain lyrics don't follow the song.
-    private(set) var isSynced = false
+    @Published private(set) var isSynced = false
     /// Only a song that actually names a second voice is laid out as a duet.
-    private(set) var isDuet = false
+    @Published private(set) var isDuet = false
     /// Every row still being sung (overlapping vocals included).
-    private(set) var activeRows: [Int] = []
+    @Published private(set) var activeRows: [Int] = []
     /// The uppermost unfinished vocal: owns the brightness until its end.
-    private(set) var scrollLine = -1
+    @Published private(set) var scrollLine = -1
     /// Where the page is heading — a run-up ahead of the singing, so the words are under your
     /// eye when they land rather than settling after the downbeat.
-    private(set) var leadLine = -1
+    @Published private(set) var leadLine = -1
     /// Reading by hand: following is suspended, the blur clears and the stack flattens.
-    var browsing = false
+    @Published var browsing = false
     /// The list is moving under a finger or a fling.
-    var isScrolling = false
+    @Published var isScrolling = false
 
     /// The row the stack arranges itself around.
     var focusLine: Int { leadLine >= 0 ? leadLine : scrollLine }
@@ -162,7 +161,7 @@ enum LyricFollow: Equatable {
         switch self {
         case .jump: nil
         case .glide(let milliseconds): LyricMotion.easing(milliseconds: milliseconds)
-        case .staged: .smooth(duration: Double(durationMs) / 1_000)
+        case .staged: .easeInOut(duration: Double(durationMs) / 1_000)
         case .shortEase: LyricMotion.reduced
         }
     }
