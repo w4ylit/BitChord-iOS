@@ -764,15 +764,15 @@ struct PlayerMarqueeText: View {
                 guard scrolls else { return }
                 let travel = textWidth + Self.gap
                 let duration = max(Double(travel / Self.pointsPerSecond), 0.4)
-                try? await Task.sleep(for: .seconds(startDelay))
+                try? await sleep(for: .seconds(startDelay))
                 while !Task.isCancelled {
                     withAnimation(.linear(duration: duration)) { offset = -travel }
-                    try? await Task.sleep(for: .seconds(duration))
+                    try? await sleep(for: .seconds(duration))
                     guard !Task.isCancelled else { return }
                     var instant = Transaction()
                     instant.disablesAnimations = true
                     withTransaction(instant) { offset = 0 }
-                    try? await Task.sleep(for: .seconds(Self.rest))
+                    try? await sleep(for: .seconds(Self.rest))
                 }
             }
     }
