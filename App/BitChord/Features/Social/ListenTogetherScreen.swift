@@ -32,7 +32,7 @@ struct ListenTogetherScreen: View {
 /// The page over any ``ListenTogetherService`` (the live one, or a fake in tests).
 struct ListenTogetherPage: View {
     @EnvironmentObject private var router: AppRouter
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     @StateObject private var model: ListenTogetherModel
     @State private var editingServer = false
