@@ -49,7 +49,7 @@ struct EdgeMask: View {
 /// Fills its place from the sheet's top.
 struct DockEdgeShade: View {
     @Environment(AppRouter.self) private var router
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
