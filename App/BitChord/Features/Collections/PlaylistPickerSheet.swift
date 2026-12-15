@@ -90,7 +90,7 @@ struct PlaylistPickerSheet: View {
             .padding(.top, 12)
             .padding(.bottom, 24)
         }
-        .scrollBounceBehavior(.basedOnSize)
+        
     }
 
     /// One line for the whole batch, saying the outcome that matters most (MainActivity's `onAdd`).
@@ -220,7 +220,7 @@ struct NewPlaylistForm: View {
             .padding(.top, 12)
             .padding(.bottom, 28)
         }
-        .scrollBounceBehavior(.basedOnSize)
+        
         // Opened to be typed into: the keyboard comes up with it.
         .onAppear { focused = true }
         .accessibilityElement(children: .contain)
