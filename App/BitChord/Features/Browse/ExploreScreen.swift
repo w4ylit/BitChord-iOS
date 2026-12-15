@@ -7,7 +7,7 @@ import SwiftUI
 /// over a two-column grid of coloured tiles, a tilted cover tucked into each tile's corner. Tapping
 /// a tile opens its playlists (``MoodGenreScreen``). Pull to refresh.
 struct ExploreScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var explore = ExploreModel()
 
     var body: some View {
