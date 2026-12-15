@@ -9,7 +9,7 @@ import SwiftUI
 /// approved once. Loaded on every visit; signed out, it says so.
 struct HistoryScreen: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     private var store: CollectionsStore { CollectionsStore.shared(for: model) }
 
