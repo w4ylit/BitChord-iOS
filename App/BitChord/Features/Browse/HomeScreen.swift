@@ -17,7 +17,7 @@ import SwiftUI
 /// the song or album/playlist menu (none for artists). There is no toolbar of its own: the shared
 /// top bar is the only chrome.
 struct HomeScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
     @State private var feed = HomeFeedModel()
     /// The shelves on screen (by `feedKey`), so paging only runs while the tail is in view.
