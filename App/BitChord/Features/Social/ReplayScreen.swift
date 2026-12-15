@@ -49,7 +49,7 @@ struct ReplayPage: View {
 
     @Environment(AppModel.self) private var app
     @Environment(PlayerController.self) private var player
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(\.colorScheme) private var colorScheme
 
     @State private var model: ReplayPageModel
