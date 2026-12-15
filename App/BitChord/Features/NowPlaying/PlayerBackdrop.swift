@@ -45,7 +45,7 @@ struct PlayerMeshBackdrop: View {
             .overlay(PlayerScrimGradient(stops: ArtworkMeshBackdropStyle.scrimStops))
         }
         .accessibilityHidden(true)
-        .onChange(of: mesh, initial: true) { _, next in
+        .onChangeCompat(of: mesh, initial: true) { _, next in
             fade.receive(next, at: Date.timeIntervalSinceReferenceDate, reduceMotion: reduceMotion)
         }
         .task(id: fade.incoming?.id) {
