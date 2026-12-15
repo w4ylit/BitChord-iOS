@@ -40,14 +40,26 @@ struct ArtistScreen: View {
             // Outside the scroll view, so the header's reading moves as the page scrolls.
             .coordinateSpace(name: "artist")
             .background(ArtworkWash(palette: palette))
-            .navigationDestination(item: $activeShelf) { shelf in
-                ArtistShelfGridPage(shelf: shelf, palette: palette, onOpen: open, onLongPress: longPress)
-                    .navigationTitle(shelf.title)
-            }
+            .background(
+                NavigationLink(
+                    destination: Group {
+                        if let shelf = activeShelf {
+                            ArtistShelfGridPage(shelf: shelf, palette: palette, onOpen: open, onLongPress: longPress)
+                                .navigationTitle(shelf.title)
+                        } else {
+                            EmptyView()
+                        }
+                    },
+                    isActive: Binding(
+                        get: { activeShelf != nil },
+                        set: { if !$0 { activeShelf = nil } }
+                    )
+                ) { EmptyView() }
+                .hidden()
+            )
         }
         .navigationTitle(scrolled ? page.title : "")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(scrolled ? .visible : .hidden, for: .navigationBar)
         .task {
             guard !opened else { return }
             opened = true
