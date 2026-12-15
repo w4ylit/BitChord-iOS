@@ -10,7 +10,7 @@ import SwiftUI
 /// email with its Personal and Brand profiles (a tick on the active one), then Add account, Manage
 /// accounts (which turns every profile row into a red "Sign out" for its account) and Settings.
 struct ProfileSwitcher: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var router: AppRouter
     @Environment(\.dismiss) private var dismiss
 
