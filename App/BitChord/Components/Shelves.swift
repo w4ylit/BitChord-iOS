@@ -108,7 +108,7 @@ struct ShelfCarousel: View {
     var source: PlaybackSourceType = .home
     var onShowAll: (() -> Void)?
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var router: AppRouter
 
     var body: some View {
