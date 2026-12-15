@@ -395,19 +395,19 @@ private struct LyricsList: View {
             .onChange(of: model.isScrolling) { _, scrolling in chrome.onScrollingChange(scrolling) }
             .task(id: catchUpAt) {
                 guard let wake = catchUpAt else { return }
-                do { try await Task.sleep(for: .seconds(max(wake.timeIntervalSinceNow, 0))) } catch { return }
+                do { try await sleep(for: .seconds(max(wake.timeIntervalSinceNow, 0))) } catch { return }
                 catchUpAt = nil
                 follow(proxy, catchingUp: true)
             }
             .task(id: BrowseTimer(browsing: model.browsing, activeOnScreen: activeOnScreen, scrolling: model.isScrolling, playing: playing)) {
                 // Paused, there's no song to follow back to: a hand scroll stays where it was left.
                 guard playing, model.browsing, activeOnScreen, !model.isScrolling else { return }
-                try? await Task.sleep(for: .milliseconds(600))
+                try? await sleep(for: .milliseconds(600))
                 if !Task.isCancelled { model.browsing = false }
             }
             .task(id: BrowseTimer(browsing: model.browsing, activeOnScreen: false, scrolling: model.isScrolling, playing: playing)) {
                 guard playing, model.browsing, !model.isScrolling else { return }
-                try? await Task.sleep(for: .seconds(5))
+                try? await sleep(for: .seconds(5))
                 if !Task.isCancelled { model.browsing = false }
             }
         }
