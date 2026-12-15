@@ -183,12 +183,12 @@ struct NowPlayingScreen: View {
                 makePipeline: { AudioPipelineSheet.build(player: player, settings: settings) },
                 isPlaying: player.isPlaying
             )
-            .presentationDetents([.medium, .large])
+            .compatibleSheetDetents(["medium", "large"])
             .background(.ultraThinMaterial)
             .preferredColorScheme(.dark)
         case .pipeline:
             AudioPipelineSheet(pipeline: AudioPipelineSheet.build(player: player, settings: settings), isPlaying: player.isPlaying)
-                .presentationDetents([.large])
+                .compatibleSheetDetents(["large"])
                 .background(.ultraThinMaterial)
                 .preferredColorScheme(.dark)
         case .songActions:
@@ -196,12 +196,12 @@ struct NowPlayingScreen: View {
                 // The song menu knows it was opened from the player (the player is up and this is
                 // its track) and adds the player's rows: versions, sleep timer, lyrics offset, log.
                 SongActionsSheet(song: song)
-                    .presentationDetents([.medium, .large])
+                    .compatibleSheetDetents(["medium", "large"])
             }
         case .lyricsProvider:
             LyricsProviderSheet()
                 .environment(model.lyrics)
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case .lyricsShare:
             if let request = lyricsShare.request {
                 // Keyed to the passage: a second share is a new card, and the sheet's own state —
