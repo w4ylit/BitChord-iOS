@@ -122,7 +122,7 @@ struct NowPlayingScreen: View {
                     hostFirstName: PlayerPartyBadge.firstName(of: state.members.first(where: \.isHost)?.displayName)
                 )
                 if badge != model.party { model.party = badge }
-                try? await Task.sleep(for: .seconds(2))
+                try? await sleep(for: .seconds(2))
             }
         }
         .onChange(of: player.currentSong?.id) {
@@ -159,7 +159,7 @@ struct NowPlayingScreen: View {
                 settings.fullBleedArtwork = arguments.bool(forKey: "nowPlayingFullBleed")
             }
             guard arguments.string(forKey: "nowPlayingOrientation") == "landscape" else { return }
-            try? await Task.sleep(for: .seconds(1))
+            try? await sleep(for: .seconds(1))
             let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else { return }
             for window in scene.windows {
@@ -367,7 +367,7 @@ private struct PortraitPlayer: View {
                 deckMounted = true
                 return
             }
-            try? await Task.sleep(for: .seconds(NowPlayingMotion.collapseDuration))
+            try? await sleep(for: .seconds(NowPlayingMotion.collapseDuration))
             if !Task.isCancelled { deckMounted = false }
         }
         .task(id: model.lyricsControlsIdleKey) {
