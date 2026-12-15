@@ -11,7 +11,7 @@ import SwiftUI
 /// Scrobbling — ListenBrainz and Last.fm, each with a switch, their sub-switches while connected,
 /// and Last.fm's timing sliders. The ListenBrainz token and Last.fm sign-in are frosted alerts.
 struct AccountScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var router: AppRouter
     @State private var alert: AccountAlert?
