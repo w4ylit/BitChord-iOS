@@ -657,6 +657,7 @@ The `ios-15-port` branch is the compatibility work area. Keep `main` unchanged.
 - Switched player injection to `environmentObject`, converted remaining initial-value `onChange` call sites to the compatibility modifier, replaced iOS 17 `.snappy` animation curves and newer toolbar placements, and guarded the navigation back-button modifier.
 - Removed the last app-target `AnyLayout` and `ViewThatFits` dependencies in favor of conditional `VStack`/`HStack` layouts and a dynamic-type-aware upload label.
 - Also migrated the Replay story clock, Replay page loader, Replay poster sheet and lyrics share-card sheet to Combine-backed state, preserving their async render/save updates under iOS 15.
+- Replaced Observation's typed environment injection for lyrics with ordinary `EnvironmentKey` values, removed the remaining `@Bindable` view locals in favor of explicit bindings, and moved the synced lyric-strip tracker to Combine.
 
 ### 7.2 Remaining compatibility blockers
 
