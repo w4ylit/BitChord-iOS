@@ -34,7 +34,7 @@ struct LocalMusicView: View {
     @State private var listings = ViewMemo<LocalMusicListing.Input, LocalMusicListing>()
     @Environment(AppModel.self) private var model
     @Environment(PlayerController.self) private var player
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
 
