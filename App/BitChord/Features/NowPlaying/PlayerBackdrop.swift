@@ -51,7 +51,7 @@ struct PlayerMeshBackdrop: View {
         .task(id: fade.incoming?.id) {
             // Collapses a finished fade to one layer, which also stops the timeline.
             guard fade.incoming != nil else { return }
-            try? await Task.sleep(for: .seconds(PlayerMeshFade.duration + 0.05))
+            try? await sleep(for: .seconds(PlayerMeshFade.duration + 0.05))
             guard !Task.isCancelled else { return }
             fade.settle(at: Date.timeIntervalSinceReferenceDate)
         }
