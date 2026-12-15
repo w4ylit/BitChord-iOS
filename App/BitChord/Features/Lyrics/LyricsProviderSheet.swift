@@ -86,13 +86,11 @@ struct LyricsProviderSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 20)
             }
-            .scrollBounceBehavior(.basedOnSize)
         }
         .frame(maxWidth: 640)
         .environment(\.colorScheme, .dark)
-        .presentationDragIndicator(.visible)
-        .presentationBackground { PlayerDrawerBackground() }
-        .onChange(of: session.source) { _, source in
+        .background { PlayerDrawerBackground().ignoresSafeArea() }
+        .onChange(of: session.source) { source in
             if let requested, source == requested { dismiss() }
         }
         // A container: without this the identifier lands on every child and hides theirs.
