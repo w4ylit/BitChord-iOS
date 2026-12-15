@@ -372,7 +372,7 @@ struct SettingsChoiceSheet<Value: Hashable>: View {
                 }
             }
             }
-        .presentationDetents([.medium, .large])
+        .compatibleSheetDetents(["medium", "large"])
     }
 }
 
