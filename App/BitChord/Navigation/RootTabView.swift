@@ -259,6 +259,7 @@ struct SheetDestination: View {
 
 
 private extension View {
+    @available(iOS 16.0, *)
     @ViewBuilder
     func compatibleSheetDetents(_ detents: Set<PresentationDetent>) -> some View {
         if #available(iOS 16.0, *) {
