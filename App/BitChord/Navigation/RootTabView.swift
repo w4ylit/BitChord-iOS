@@ -18,7 +18,6 @@ struct RootTabView: View {
     @State private var downloadsReady = false
 
     var body: some View {
-        @Bindable var router = router
         TabView(selection: tabSelection) {
             ForEach(AppTab.allCases) { tab in
                 TabStack(tab: tab)
@@ -26,7 +25,7 @@ struct RootTabView: View {
                     .tag(tab)
             }
         }
-        .sheet(item: $router.sheet) { sheet in
+        .sheet(item: Binding(get: { router.sheet }, set: { router.sheet = $0 })) { sheet in
             presented(SheetDestination(sheet: sheet))
         }
         .fullScreenCover(isPresented: router.nowPlaying.presentation) {
@@ -34,11 +33,12 @@ struct RootTabView: View {
             // compete with its own `.preferredColorScheme(.dark)`.
             presented(NowPlayingScreen(), themed: false)
                 // The tabs stay drawn under the player, so pulling it down shows them.
-                .presentationBackground(.clear)
         }
-        .onGeometryChange(for: CGFloat.self, of: { $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom }) {
-            router.nowPlaying.travel = $0
-        }
+        .background(GeometryReader { proxy in
+            Color.clear
+                .onAppear { router.nowPlaying.travel = proxy.size.height }
+                .onChange(of: proxy.size.height) { height in router.nowPlaying.travel = height }
+        })
         .onChange(of: player.currentSong == nil) { _, nothingLoaded in
             // The queue was cleared under an open player.
             if nothingLoaded { router.nowPlaying.close() }
@@ -53,7 +53,7 @@ struct RootTabView: View {
         .task {
             // AppModel opens the download manager a moment after launch, off the first frame; the
             // top bar's batch indicator reads it only after that.
-            try? await Task.sleep(for: .seconds(2.5))
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
             downloadsReady = true
         }
         #if DEBUG
@@ -170,7 +170,7 @@ private struct BottomAccessory: View {
             }
         }
         .padding(.bottom, player.currentSong == nil && player.notice == nil ? 0 : 8)
-        .animation(.spring(duration: 0.3), value: player.notice?.id)
+        .animation(.spring(response: 0.3, dampingFraction: 0.82), value: player.notice?.id)
         .animation(.spring(duration: 0.3), value: player.currentSong == nil)
     }
 }
@@ -223,7 +223,7 @@ struct SheetDestination: View {
         switch sheet {
         case .songActions(let song):
             SongActionsSheet(song: song)
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents([.medium, .large])
         case .browseActions(let item):
             BrowseActionsSheet(item: item)
                 .presentationDetents([.medium, .large])
@@ -240,7 +240,7 @@ struct SheetDestination: View {
                 .presentationDetents([.medium, .large])
         case .lyricsOffset:
             LyricsOffsetSheet()
-                .presentationDetents([.medium])
+                .compatibleSheetDetents([.medium])
         case .translationLanguage:
             TranslationLanguageSheet()
         case .profileSwitcher:
@@ -250,9 +250,21 @@ struct SheetDestination: View {
             // Android covers the whole app; a full-height sheet is the iOS form of an in-app
             // sign-in page, and swiping it down is the back gesture that closed Android's.
             GoogleSignInScreen()
-                .presentationDetents([.large])
+                .compatibleSheetDetents([.large])
         case .partyInvite:
-            NavigationStack { ListenTogetherScreen() }
+            NavigationView { ListenTogetherScreen() }
+        }
+    }
+}
+
+
+private extension View {
+    @ViewBuilder
+    func compatibleSheetDetents(_ detents: Set<PresentationDetent>) -> some View {
+        if #available(iOS 16.0, *) {
+            self.presentationDetents(detents)
+        } else {
+            self
         }
     }
 }
