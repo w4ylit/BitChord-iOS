@@ -40,6 +40,7 @@ struct AppShell: View {
             .environmentObject(model.settings)
             .environmentObject(model.likeState)
             .environmentObject(model.searchHistory)
+            .environmentObject(LyricsShareController.shared)
             // Theme.kt: System follows the device; Light and Dark force it on every screen,
             // presented sheets included.
             .preferredColorScheme(model.settings.themeMode.colorScheme)
