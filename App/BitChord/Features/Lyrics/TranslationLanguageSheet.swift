@@ -57,7 +57,7 @@ struct TranslationLanguageChoices {
 /// sheet laid out the same way — title and explanation, the filter, the list, Done pinned under it.
 struct TranslationLanguageSheet: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @State private var query = ""
     @State private var choices = TranslationLanguageChoices(locale: LanguageBundle.locale)
     @FocusState private var searchFocused: Bool
