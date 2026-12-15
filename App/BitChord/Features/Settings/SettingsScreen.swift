@@ -263,7 +263,7 @@ struct SettingsScreen: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .sensoryFeedback(.selection, trigger: settings.themeMode)
+                .selectionFeedbackCompat(trigger: settings.themeMode)
             }
             .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 14, trailing: 16))
         case .reduceAnimation:
