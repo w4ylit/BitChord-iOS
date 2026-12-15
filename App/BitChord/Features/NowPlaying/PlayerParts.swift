@@ -194,7 +194,7 @@ struct PlayerMenuEntry: Equatable {
 /// with `menuFromPlayer` — and, while the lyrics are up, the way into and out of the pick mode.
 struct PlayerMenuButton: View {
     let model: NowPlayingModel
-    @Environment(LyricsShareController.self) private var share: LyricsShareController?
+    @Environment(\.injectedLyricsShare) private var share
 
     /// Android's `lyricsShareGlyphVisible`: the page has to be the lyrics, there has to be a card
     /// to make here, and the panel has to hold something to pick.
