@@ -553,7 +553,7 @@ struct FittedSheet: ViewModifier {
                 .fixedSize(horizontal: false, vertical: true)
                 .onGeometryChangeCompat(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         }
-        .scrollIndicators(.automatic)
+        
         .compatibleSheetHeight(height)
     }
 }
