@@ -18,7 +18,7 @@ struct SongRow: View {
     let onTap: () -> Void
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     var body: some View {
         let isCurrent = player.currentSong?.isSameTrackAs(song) == true
