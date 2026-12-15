@@ -34,18 +34,17 @@ struct ListenTogetherPage: View {
     @EnvironmentObject private var router: AppRouter
     @Environment(PlayerController.self) private var player
 
-    @State private var model: ListenTogetherModel
+    @StateObject private var model: ListenTogetherModel
     @State private var editingServer = false
     #if DEBUG
     @State private var debugMembers = false
     #endif
 
     init(service: ListenTogetherService) {
-        _model = State(initialValue: ListenTogetherModel(service: service))
+        _model = StateObject(wrappedValue: ListenTogetherModel(service: service))
     }
 
     var body: some View {
-        @Bindable var model = model
         List {
             if !model.signedIn {
                 Section {
