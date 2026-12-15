@@ -15,7 +15,7 @@ import UIKit
 
 /// One party, one code, up to ten signed-in devices.
 struct ListenTogetherScreen: View {
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
 
     var body: some View {
         ListenTogetherPage(service: service)
