@@ -276,7 +276,7 @@ struct AddonEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 Section {
                     TextField("https://my-addon.example.com", text: $model.url)
@@ -318,7 +318,7 @@ struct AddonEditorSheet: View {
             }
             .interactiveDismissDisabled(model.busy)
         }
-        .presentationDetents([.medium, .large])
+        .compatibleSheetDetents(["medium", "large"])
     }
 
     private func save() {
@@ -356,7 +356,7 @@ struct ServerEditorSheet: View {
     private var canSubmit: Bool { kind.canSubmit(values) && !testing }
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 Section {
                     ForEach(fields.indices, id: \.self) { index in
