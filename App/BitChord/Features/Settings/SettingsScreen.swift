@@ -18,7 +18,7 @@ import UniformTypeIdentifiers
 /// selector's "Open settings" (`AppRoute.settings`).
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var app
-    @Environment(AppSettings.self) private var settings
+    @EnvironmentObject private var settings: AppSettings
     @Environment(AppRouter.self) private var router
     @Environment(PlayerController.self) private var player
 
@@ -162,7 +162,6 @@ struct SettingsScreen: View {
 
     @ViewBuilder
     private func rowView(_ id: SettingsRowID) -> some View {
-        @Bindable var settings = settings
         switch id {
         case .account:
             let account = app.accounts.account
