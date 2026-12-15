@@ -1,5 +1,6 @@
 import BitChordCore
 import Foundation
+import Combine
 
 /// Home's feed (ports the home half of ui/MainViewModel.kt: `loadHome`, `refreshHome`,
 /// `loadMoreHome`, `publishHomeShelves`).
@@ -9,27 +10,26 @@ import Foundation
 /// the head of the page and has its own skeleton there. Shelves are de-duplicated by title across
 /// all of them, and a newer load (or a different listener) makes every older answer harmless.
 @MainActor
-@Observable
-final class HomeFeedModel {
-    private(set) var state: LoadState<[HomeShelf]> = .loading
+final class HomeFeedModel: ObservableObject {
+    @Published private(set) var state: LoadState<[HomeShelf]> = .loading
     /// Signed in and the history request is still out: Recents' skeleton leads the page.
-    private(set) var recentlyPlayedLoading = false
+    @Published private(set) var recentlyPlayedLoading = false
     /// Pull to refresh in flight (the content stays up).
-    private(set) var refreshing = false
+    @Published private(set) var refreshing = false
     /// Whether the tail should show a loading shelf: a continuation page, or a first-page request
     /// still on its way (Android's `homeLoadingMore`).
     var loadingMore: Bool { pagingMore || pendingShelves > 0 }
     /// The listener the current feed belongs to; a change reloads.
-    private(set) var loadedFor: String??
+    @Published private(set) var loadedFor: String??
     /// The page each listener had when we left them, keyed by `listenerKey`, so switching back
     /// paints at once while the first page is fetched behind it (beyond Android, whose
     /// `ListenerSnapshot` has no home). The key is `loadedFor`, whose page is on screen, so one
     /// listener's shelves are never filed under another's. Signing out drops them all.
     private var snapshots: [String: [HomeShelf]] = [:]
 
-    private(set) var continuation: String?
-    private var pagingMore = false
-    private var pendingShelves = 0
+    @Published private(set) var continuation: String?
+    @Published private var pagingMore = false
+    @Published private var pendingShelves = 0
     private var seenTitles: Set<String> = []
     private var generation = 0
     private let supplementIds: [String]
