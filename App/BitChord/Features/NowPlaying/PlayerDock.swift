@@ -350,7 +350,7 @@ final class PlayerDock {
         pendingOpenVelocity = velocity
         setPresented(true)
         layoutWait = Task { [weak self] in
-            try? await Task.sleep(for: PlayerDockMotion.layoutWait)
+            try? await sleep(for: PlayerDockMotion.layoutWait)
             guard !Task.isCancelled else { return }
             self?.startPendingOpen()
         }
@@ -490,7 +490,7 @@ final class PlayerDock {
     private func startOnceLayoutSettles() {
         Task { [weak self] in
             while let self, self.pendingOpenVelocity != nil, ContinuousClock.now - self.lastLayoutChange < PlayerDockMotion.layoutQuiet {
-                try? await Task.sleep(for: .milliseconds(20))
+                try? await sleep(for: .milliseconds(20))
             }
             self?.startPendingOpen()
         }
