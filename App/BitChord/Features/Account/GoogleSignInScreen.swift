@@ -16,7 +16,7 @@ import WebKit
 /// open with "Couldn't read this profile…" in place of the hint.
 struct GoogleSignInScreen: View {
     @Environment(AppModel.self) private var model
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @Environment(\.dismiss) private var dismiss
     @State private var session: GoogleSignInModel
     private let startsLoading: Bool
