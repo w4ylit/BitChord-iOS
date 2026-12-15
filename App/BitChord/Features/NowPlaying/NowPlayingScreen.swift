@@ -67,7 +67,7 @@ struct NowPlayingScreen: View {
         }
         .environment(model.lyrics)
         .environment(lyricsShare)
-        .onChange(of: router.sheet) { _, sheet in
+        .onChangeCompat(of: router.sheet) { _, sheet in
             // A sheet the app asks for while the player is up (the song menu's "Add to playlist",
             // "Lyrics offset") would be presented under the player and never seen: it replaces the
             // player's own sheet instead, as it replaces the song menu everywhere else.
@@ -130,10 +130,10 @@ struct NowPlayingScreen: View {
         }
         // Initial too: opened mid-track, the stream already playing is what an upgrade is judged
         // against.
-        .onChange(of: player.currentStream, initial: true) { _, stream in
+        .onChangeCompat(of: player.currentStream, initial: true) { _, stream in
             model.streamDidChange(stream, entry: player.currentSong?.queueEntryId)
         }
-        .onChange(of: model.panes.lyricsOpen, initial: true) { _, open in
+        .onChangeCompat(of: model.panes.lyricsOpen, initial: true) { _, open in
             // Lyrics are read continuously: hold off the screen timeout while they're up.
             UIApplication.shared.isIdleTimerDisabled = open
             // A pick belongs to the panel and its bar: leaving the lyrics takes both away, and the
@@ -355,11 +355,11 @@ private struct PortraitPlayer: View {
         .overlayPreferenceValue(ArtworkSlotKey.self) { slots in
             artworkOverlay(slots, main: main, hero: hero)
         }
-        .onChange(of: heroMode, initial: true) { _, now in
+        .onChangeCompat(of: heroMode, initial: true) { _, now in
             router.nowPlaying.reportBanner(now)
         }
         // A trip starting locks in the layout on screen at that moment.
-        .onChange(of: router.nowPlaying.isMoving) { _, moving in
+        .onChangeCompat(of: router.nowPlaying.isMoving) { _, moving in
             if moving { router.nowPlaying.reportBanner(heroMode) }
         }
         .task(id: deckShown) {
@@ -377,19 +377,19 @@ private struct PortraitPlayer: View {
         .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) { _ in
             if UIAccessibility.isVoiceOverRunning { model.setLyricsControls(open: true) }
         }
-        .onChange(of: artworkDragging) { _, now in
+        .onChangeCompat(of: artworkDragging) { _, now in
             if !now { cancelArtworkDrag() }
         }
-        .onChange(of: dismissDragging) { _, now in
+        .onChangeCompat(of: dismissDragging) { _, now in
             if !now { router.nowPlaying.abandonHold(settlingOpen: true) }
         }
         // The banner settles — and stays settled — once the cover has loaded or the clip has
         // painted a frame (NowPlayingScreen.kt's `LaunchedEffect(art.loaded, canvasRendered)`).
         // Fed from both so a clip that drops out does not fold the banner back into the sleeve.
-        .onChange(of: model.artwork.loaded, initial: true) { _, loaded in
+        .onChangeCompat(of: model.artwork.loaded, initial: true) { _, loaded in
             model.hero.settle(artworkLoaded: loaded, canvasRendered: model.canvas.rendered)
         }
-        .onChange(of: model.canvas.rendered, initial: true) { _, rendered in
+        .onChangeCompat(of: model.canvas.rendered, initial: true) { _, rendered in
             model.hero.settle(artworkLoaded: model.artwork.loaded, canvasRendered: rendered)
         }
     }
