@@ -169,9 +169,9 @@ private struct LyricsDebugHost: View {
         case "provider":
             LyricsProviderSheet()
                 .environment(session)
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents(["medium", "large"])
         case "offset":
-            LyricsOffsetSheet().presentationDetents([.medium])
+            LyricsOffsetSheet().compatibleSheetDetents(["medium"])
         case "sources":
             LyricsSourcesSheet()
         default:
