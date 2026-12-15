@@ -130,7 +130,7 @@ final class DiscordLoginWebController: NSObject, WKNavigationDelegate {
         guard !captured else { return }
         guard let token = DiscordLogin.token(fromScriptResult: result) else {
             Task {
-                try? await Task.sleep(for: DiscordLogin.tokenRetry)
+                try? await sleep(for: DiscordLogin.tokenRetry)
                 harvestToken()
             }
             return
