@@ -19,7 +19,7 @@ struct AlbumPlaylistScreen: View {
     let browseId: String
     let seed: BrowseItem?
 
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(PlayerController.self) private var player
     @EnvironmentObject private var settings: AppSettings
     @State private var opened = false
