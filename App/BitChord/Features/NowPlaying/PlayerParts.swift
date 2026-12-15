@@ -91,7 +91,7 @@ struct PlayerCredits: View {
     var compact = false
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var router: AppRouter
     @State private var titleOverflowing = false
 
@@ -243,7 +243,7 @@ struct PlayerDeck: View {
     var compact = false
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var router: AppRouter
 
@@ -302,7 +302,7 @@ struct PlayerActions: View {
     let model: NowPlayingModel
 
     @Environment(PlayerController.self) private var player
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var router: AppRouter
 
     var body: some View {
