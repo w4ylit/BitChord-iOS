@@ -15,7 +15,7 @@ import SwiftUI
 /// menu; pull to refresh fetches the feed again. The History button, the download manager and the
 /// account photo are the shared top bar's (Features/Account).
 struct LibraryScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
 
     private var store: CollectionsStore { CollectionsStore.shared(for: model) }
