@@ -129,7 +129,7 @@ private struct WebDavConflictPromptModifier: ViewModifier {
                                      showApplyToAll: conflict.remaining > 0,
                                      applyToAll: $context.applyToAll,
                                      onChoose: { context.resolveConflict($0) })
-                    .presentationDetents([.height(conflict.remaining > 0 ? 330 : 280)])
+                    .compatibleSheetHeight(conflict.remaining > 0 ? 330 : 280)
                         }
         }
     }
