@@ -2,7 +2,7 @@ import BitChordCore
 import Downloads
 import Foundation
 import NetworkLibrary
-import Observation
+import Combine
 
 // The outside world the Downloads screens stand on — the parts of MainActivity.kt and
 // MainViewModel.kt that fed LocalMusicScreen and DownloadManagerSheet: the device folders' track
@@ -237,21 +237,20 @@ final class LiveDownloadsService: DownloadsService {
 /// the WebDAV upload in flight and the clash it may be waiting on (MainActivity's
 /// `uploadToWebDav` and its `WebDavConflictAlert`).
 @MainActor
-@Observable
-final class DownloadsContext {
-    @ObservationIgnored let service: DownloadsService
+final class DownloadsContext: ObservableObject {
+    let service: DownloadsService
     /// Shows a one-line confirmation above the mini player (Android's queue-notice toast).
-    @ObservationIgnored var notify: (String, String?) -> Void = { _, _ in }
+    var notify: (String, String?) -> Void = { _, _ in }
 
     /// The clash the upload is waiting on, for the conflict prompt.
-    private(set) var conflict: WebDavUploads.ConflictRequest?
+    @Published private(set) var conflict: WebDavUploads.ConflictRequest?
     /// The prompt's "Apply to all" box.
-    var applyToAll = false
+    @Published var applyToAll = false
     /// Bumped when an upload put something on the server, so an open WebDAV page lists again.
-    private(set) var webDAVRevision = 0
-    @ObservationIgnored private var pendingAnswer: CheckedContinuation<WebDavUploads.Resolution, Never>?
+    @Published private(set) var webDAVRevision = 0
+    private var pendingAnswer: CheckedContinuation<WebDavUploads.Resolution, Never>?
     /// The batch the next upload waits behind.
-    @ObservationIgnored private var lastUpload: Task<Void, Never>?
+    private var lastUpload: Task<Void, Never>?
 
     init(service: DownloadsService) {
         self.service = service
@@ -265,7 +264,7 @@ final class DownloadsContext {
         let context: DownloadsContext
     }
 
-    @ObservationIgnored private static var contexts: [ObjectIdentifier: Entry] = [:]
+    private static var contexts: [ObjectIdentifier: Entry] = [:]
 
     static func shared(for model: AppModel) -> DownloadsContext {
         let key = ObjectIdentifier(model)
