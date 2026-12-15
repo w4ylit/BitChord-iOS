@@ -15,7 +15,7 @@ struct PlayerLyricStrip: View {
     let session: LyricsSession
     var onOpen: () -> Void
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
