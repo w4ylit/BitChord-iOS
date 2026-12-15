@@ -19,7 +19,7 @@ import SwiftUI
 struct HomeScreen: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
-    @State private var feed = HomeFeedModel()
+    @StateObject private var feed = HomeFeedModel()
     /// The shelves on screen (by `feedKey`), so paging only runs while the tail is in view.
     @State private var onScreen: Set<String> = []
 
