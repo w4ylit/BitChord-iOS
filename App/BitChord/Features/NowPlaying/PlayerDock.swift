@@ -653,7 +653,7 @@ struct ArtworkSlotKey: PreferenceKey {
 
 private struct DockFade: ViewModifier {
     let cutsEdge: Bool
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     func body(content: Content) -> some View {
         let frame = router.dockFrame
@@ -665,7 +665,7 @@ private struct DockFade: ViewModifier {
 }
 
 private struct DockClipFade: ViewModifier {
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     func body(content: Content) -> some View {
         content.opacity(max(Double(PlayerDockMotion.clipFade(router.dockFrame.t)), 1.0 / 255))
@@ -673,7 +673,7 @@ private struct DockClipFade: ViewModifier {
 }
 
 private struct DockStats: ViewModifier {
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     func body(content: Content) -> some View {
         let shown = router.dockFrame.showsStats
@@ -688,7 +688,7 @@ private struct Docked: ViewModifier {
     let open: CGRect
     let shape: ArtworkShape
     let pose: ArtworkPose
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     func body(content: Content) -> some View {
         let dock = router.nowPlaying
@@ -756,7 +756,7 @@ private struct BannerDissolve: ViewModifier {
 }
 
 private struct DockStage: ViewModifier {
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     func body(content: Content) -> some View {
         let frame = router.dockFrame
@@ -773,7 +773,7 @@ extension View {
 }
 
 private struct DockProbe: View {
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     private static func text(_ rect: CGRect?) -> String {
         rect.map { [$0.minX, $0.minY, $0.width, $0.height].map { String(Int($0.rounded())) }.joined(separator: ",") } ?? "none"
