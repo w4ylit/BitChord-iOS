@@ -9,7 +9,7 @@ import SwiftUI
 /// holds whole right now. Most recent first when the page opens; after that rows keep their place
 /// for the visit (``OfflineBackup/ordered(_:places:)``), or playing from it would reshuffle it.
 struct OfflineBackupScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(PlayerController.self) private var player
     @State private var songs: [Song]?
     /// Where each row sits for this visit.
