@@ -13,7 +13,7 @@ import SwiftUI
 struct AccountScreen: View {
     @Environment(AppModel.self) private var model
     @EnvironmentObject private var settings: AppSettings
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @State private var alert: AccountAlert?
 
     var body: some View {
