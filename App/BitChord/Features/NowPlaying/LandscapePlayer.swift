@@ -15,7 +15,7 @@ struct LandscapePlayer: View {
     let model: NowPlayingModel
     let size: CGSize
 
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
