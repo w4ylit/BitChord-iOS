@@ -1,4 +1,5 @@
 import BitChordCore
+import Combine
 import SwiftUI
 import UIKit
 
@@ -242,8 +243,7 @@ enum PlayerDockMotion {
 /// Where Now Playing is between the mini player and fully open, and the only thing that moves it.
 /// Opened with `open`, closed with `close`, held under a finger with `hold`, whoever asks.
 @MainActor
-@Observable
-final class PlayerDock {
+final class PlayerDock: ObservableObject {
     @Published private(set) var isPresented = false
     /// 0 on the mini player, 1 open. Read per frame, only through ``DockFrame``.
     @Published private(set) var fraction: CGFloat = 0
