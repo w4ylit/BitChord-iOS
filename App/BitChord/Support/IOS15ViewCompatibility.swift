@@ -62,3 +62,15 @@ extension View {
         }
     }
 }
+
+extension View {
+    /// Applies a fixed-height sheet detent on iOS 16+, leaving iOS 15's native sheet presentation.
+    @ViewBuilder
+    func compatibleSheetHeight(_ height: CGFloat) -> some View {
+        if #available(iOS 16.0, *) {
+            self.presentationDetents([.height(height)])
+        } else {
+            self
+        }
+    }
+}
