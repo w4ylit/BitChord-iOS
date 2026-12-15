@@ -131,7 +131,7 @@ final class NowPlayingModel {
     /// control away mid-gesture.
     func hideLyricsControlsWhenIdle(after idle: Duration = lyricsControlsIdle) async {
         guard lyricsControlsCanIdle else { return }
-        try? await Task.sleep(for: idle)
+        try? await sleep(for: idle)
         guard !Task.isCancelled, lyricsControlsCanIdle else { return }
         setLyricsControls(open: false)
     }
@@ -163,7 +163,7 @@ final class NowPlayingModel {
         let until = Date().addingTimeInterval(PlayerRevertCue.duration)
         revertCueUntil = until
         Task { [weak self] in
-            try? await Task.sleep(for: .seconds(PlayerRevertCue.duration))
+            try? await sleep(for: .seconds(PlayerRevertCue.duration))
             if self?.revertCueUntil == until { self?.revertCueUntil = nil }
         }
     }
