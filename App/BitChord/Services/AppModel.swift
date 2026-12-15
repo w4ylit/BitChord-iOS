@@ -442,28 +442,31 @@ final class AppModel {
         guard !started else { return }
         started = true
         Self.atmosSetting.value = settings.dolbyAtmos
-        trackers.append(ChangeTracker.track({ [settings] in settings.dolbyAtmos }) { on in Self.atmosSetting.value = on })
+        trackers.append(ChangeTracker.track(observing: settings, { settings.dolbyAtmos }) { on in Self.atmosSetting.value = on })
         if let audioCache { _ = audioCache.followLimit(of: settings) }
         // The settings switch: off deletes the log file, on starts a fresh one.
-        trackers.append(ChangeTracker.track({ [settings] in settings.keepDiagnosticLog }, initial: false) { on in
+        trackers.append(ChangeTracker.track(observing: settings, { settings.keepDiagnosticLog }, initial: false) { on in
             DiagnosticLog.shared.setEnabled(on, header: DiagnosticLog.launchHeader())
         })
 
         // Automix measures nothing while it is off or a party is on (every device then moves
         // through the plain transition together), and at the CPU budget the listener chose.
-        trackers.append(ChangeTracker.track({ [settings, player] in !settings.smartFadeEnabled || player.isInParty }) { [automixStopped] stopped in
+        trackers.append(ChangeTracker.track(observing: settings, { !settings.smartFadeEnabled || player.isInParty }) { [automixStopped] stopped in
+            automixStopped.value = stopped
+        })
+        trackers.append(ChangeTracker.track({ [player] in !settings.smartFadeEnabled || player.isInParty }) { [automixStopped] stopped in
             automixStopped.value = stopped
         })
         // Direct source stream stands aside during a party: every member starts where the host is.
         trackers.append(ChangeTracker.track({ [player] in player.isInParty }) { [qualityCeiling] inParty in qualityCeiling.setInParty(inParty) })
-        trackers.append(ChangeTracker.track({ [settings] in settings.automixPerformanceMode }) { [automixBudget] mode in
+        trackers.append(ChangeTracker.track(observing: settings, { settings.automixPerformanceMode }) { [automixBudget] mode in
             automixBudget.value = AutomixAnalysisBudget(mode)
         })
         listenTogether.start()
         // What Replay already knows about each artist, and whether it may ask Last.fm for genres.
         let facts = replayFacts
         Task.detached { facts.load() }
-        trackers.append(ChangeTracker.track({ [settings] in ReplayText.genresAvailable(settings: settings) }) { facts.genresEnabled = $0 })
+        trackers.append(ChangeTracker.track(observing: settings, { ReplayText.genresAvailable(settings: settings) }) { facts.genresEnabled = $0 })
         // Lyrics load when the track changes, whether or not the player is open.
         currentLyrics.follow(player: player, settings: settings)
         // And the lock screen's animated cover is resolved on the same trigger, for the
