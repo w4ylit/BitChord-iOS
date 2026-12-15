@@ -28,7 +28,7 @@ struct RootView: View {
 /// The running app: the tab shell with every environment value it reads, the theme and language,
 /// deep links, and the scene lifecycle.
 struct AppShell: View {
-    let model: AppModel
+    @ObservedObject var model: AppModel
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
