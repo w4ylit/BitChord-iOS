@@ -92,7 +92,7 @@ final class ReplayPageModel {
     /// open so they appear (the stats cache the merge, so an unchanged answer is cheap).
     func refreshWhileVisible(every interval: Duration = .seconds(5)) async {
         while !Task.isCancelled {
-            try? await Task.sleep(for: interval)
+            try? await sleep(for: interval)
             guard !Task.isCancelled else { return }
             let wanted = period
             let fresh = await source.summary(for: wanted)
