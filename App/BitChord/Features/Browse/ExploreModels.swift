@@ -1,13 +1,13 @@
 import BitChordCore
 import Foundation
+import Combine
 
 /// Explore's categories (ports `loadExplore` / `fetchExplore` / `loadMoodGenreArtwork` from
 /// ui/MainViewModel.kt).
 @MainActor
-@Observable
-final class ExploreModel {
-    private(set) var state: LoadState<[MoodGenreSection]> = .loading
-    private(set) var hasLoaded = false
+final class ExploreModel: ObservableObject {
+    @Published private(set) var state: LoadState<[MoodGenreSection]> = .loading
+    @Published private(set) var hasLoaded = false
     private var generation = 0
     private var artworkTask: Task<Void, Never>?
 
@@ -83,8 +83,7 @@ final class ExploreModel {
 
 /// One category's playlists (ports `openMoodGenre` from ui/MainViewModel.kt).
 @MainActor
-@Observable
-final class MoodGenreModel {
+final class MoodGenreModel: ObservableObject {
     private(set) var state: LoadState<[HomeShelf]> = .loading
     private(set) var hasLoaded = false
 
