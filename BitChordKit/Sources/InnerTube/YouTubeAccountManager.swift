@@ -1,5 +1,5 @@
+import Combine
 import Foundation
-import Observation
 import BitChordCore
 
 // Ports the account and profile logic of ui/MainViewModel.kt (onWebSession, selectProfile,
@@ -29,32 +29,31 @@ public enum YouTubeIdentityChange: Hashable, Sendable {
 /// captured login before persisting any of it, and reports every identity change so the app can
 /// clear and reload listener state.
 @MainActor
-@Observable
-public final class YouTubeAccountManager {
+public final class YouTubeAccountManager: ObservableObject {
     /// Every stored Google login.
-    public private(set) var accounts: [GoogleAccountSession] = []
-    public private(set) var activeAccountId: String?
-    public private(set) var activeProfileId: String?
+    @Published public private(set) var accounts: [GoogleAccountSession] = []
+    @Published public private(set) var activeAccountId: String?
+    @Published public private(set) var activeProfileId: String?
     /// Whether a login that can sign requests is active.
-    public private(set) var isSignedIn = false
+    @Published public private(set) var isSignedIn = false
     /// The active identity's profile as YouTube Music reports it (name, email/handle, avatar).
-    public private(set) var account: Account?
+    @Published public private(set) var account: Account?
     /// Channels the active login can act as, as last listed by ``loadChannels(force:)``.
-    public private(set) var channels: [AccountChannel] = []
-    public private(set) var channelsLoading = false
+    @Published public private(set) var channels: [AccountChannel] = []
+    @Published public private(set) var channelsLoading = false
     /// The chosen profile id, or nil while acting as whatever YouTube Music serves by default.
-    public private(set) var selectedChannelKey: String?
-    public private(set) var selectedChannelName: String?
+    @Published public private(set) var selectedChannelKey: String?
+    @Published public private(set) var selectedChannelName: String?
 
     /// Told after every identity change, once the client already acts as the new identity.
-    @ObservationIgnored public var onIdentityChange: (@MainActor (YouTubeIdentityChange) -> Void)?
+    public var onIdentityChange: (@MainActor (YouTubeIdentityChange) -> Void)?
 
-    @ObservationIgnored private let client: InnerTubeClient
-    @ObservationIgnored private let repository: YTMusicRepository
-    @ObservationIgnored private let store: YouTubeAuthStore
-    @ObservationIgnored private let clearBrowserCookies: @MainActor () async -> Void
-    @ObservationIgnored private let validationTimeout: Duration
-    @ObservationIgnored private let validationRetryDelay: Duration
+    private let client: InnerTubeClient
+    private let repository: YTMusicRepository
+    private let store: YouTubeAuthStore
+    private let clearBrowserCookies: @MainActor () async -> Void
+    private let validationTimeout: Duration
+    private let validationRetryDelay: Duration
 
     /// - Parameters:
     ///   - clearBrowserCookies: forgets the in-app browser's Google login on sign-out (the app passes
