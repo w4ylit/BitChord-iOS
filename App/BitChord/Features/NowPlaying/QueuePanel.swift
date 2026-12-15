@@ -91,8 +91,7 @@ struct QueuePanel: View {
                     }
                 }
                 .listStyle(.plain)
-                .scrollContentBackground(.hidden)
-                // Rows size themselves (a track row is 56pt tall, a heading shorter), as
+                        // Rows size themselves (a track row is 56pt tall, a heading shorter), as
                 // LazyColumn items do.
                 .environment(\.defaultMinListRowHeight, 0)
                 .listSectionSpacing(0)
