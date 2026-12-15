@@ -13,7 +13,7 @@ import SwiftUI
 
 /// `AppRoute.sources`, from Settings › Audio quality › Source.
 struct SourcesScreen: View {
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
     @State private var model: SourcesModel?
     @State private var metered: Bool?
