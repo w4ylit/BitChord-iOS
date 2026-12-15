@@ -646,6 +646,7 @@
 		BC000000000000000000002C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/BitChordWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -671,6 +672,7 @@
 		BC000000000000000000002D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/BitChordWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
