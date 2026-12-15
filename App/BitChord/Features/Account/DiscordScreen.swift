@@ -16,7 +16,7 @@ import SwiftUI
 /// Disconnect while connected.
 struct DiscordScreen: View {
     @EnvironmentObject private var settings: AppSettings
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @State private var alert: AccountAlert?
     @State private var showLogin = false
 
@@ -272,7 +272,7 @@ private struct DiscordNoticeCard: View {
 /// way to check the links land.
 private struct RichPresencePreview: View {
     @EnvironmentObject private var settings: AppSettings
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -333,7 +333,7 @@ private struct RichPresencePreview: View {
 /// Elapsed and total either side of a plain 4 pt track, like Discord's own bar. Its own view so
 /// the position's four-a-second ticks redraw only this.
 private struct DiscordProgressLine: View {
-    @Environment(PlayerController.self) private var player
+    @EnvironmentObject private var player: PlayerController
 
     var body: some View {
         let positionMs = Int64(player.position * 1000)
