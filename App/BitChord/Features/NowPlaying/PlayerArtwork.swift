@@ -81,7 +81,7 @@ final class PlayerArtworkLoader {
                 return
             }
             attempt += 1
-            try? await Task.sleep(for: .seconds(retryDelay))
+            try? await sleep(for: .seconds(retryDelay))
         }
     }
 }
@@ -119,7 +119,7 @@ final class PlayerArtworkWarmer {
     func schedule(_ songs: [Song]) {
         pending?.cancel()
         pending = Task { [self] in
-            try? await Task.sleep(for: delay)
+            try? await sleep(for: delay)
             guard !Task.isCancelled else { return }
             await warm(songs)
         }
