@@ -47,3 +47,18 @@ extension View {
         }
     }
 }
+
+extension View {
+    /// Applies sheet detents where the system supports them; iOS 15 keeps its native sheet size.
+    @ViewBuilder
+    func compatibleSheetDetents(_ detents: [String]) -> some View {
+        if #available(iOS 16.0, *) {
+            let values = Set(detents.map {
+                $0 == "medium" ? PresentationDetent.medium : PresentationDetent.large
+            })
+            self.presentationDetents(values)
+        } else {
+            self
+        }
+    }
+}
