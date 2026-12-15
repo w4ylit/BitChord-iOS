@@ -206,7 +206,7 @@ private struct BottomAccessory: View {
                 QueueNoticeView(notice: notice)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .task(id: notice.id) {
-                        try? await Task.sleep(for: .seconds(2.5))
+                        try? await Task.sleep(nanoseconds: 2_500_000_000)
                         guard player.notice?.id == notice.id else { return }
                         withAnimation(.easeOut(duration: 0.25)) { player.notice = nil }
                     }
@@ -218,7 +218,7 @@ private struct BottomAccessory: View {
         }
         .padding(.bottom, player.currentSong == nil && player.notice == nil ? 0 : 8)
         .animation(.spring(response: 0.3, dampingFraction: 0.82), value: player.notice?.id)
-        .animation(.spring(duration: 0.3), value: player.currentSong == nil)
+        .animation(.spring(response: 0.3, dampingFraction: 0.82), value: player.currentSong == nil)
     }
 }
 
@@ -273,18 +273,18 @@ struct SheetDestination: View {
                 .compatibleSheetDetents([.medium, .large])
         case .browseActions(let item):
             BrowseActionsSheet(item: item)
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents([.medium, .large])
         case .playlistPicker(let songs):
             PlaylistPickerSheet(songs: songs)
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents([.medium, .large])
         case .downloadManager:
             DownloadManagerSheet()
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents([.medium, .large])
         case .lyricsSources:
             LyricsSourcesSheet()
         case .lyricsProvider:
             LyricsProviderSheet()
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents([.medium, .large])
         case .lyricsOffset:
             LyricsOffsetSheet()
                 .compatibleSheetDetents([.medium])
@@ -292,7 +292,7 @@ struct SheetDestination: View {
             TranslationLanguageSheet()
         case .profileSwitcher:
             ProfileSwitcher()
-                .presentationDetents([.medium, .large])
+                .compatibleSheetDetents([.medium, .large])
         case .googleSignIn:
             // Android covers the whole app; a full-height sheet is the iOS form of an in-app
             // sign-in page, and swiping it down is the back gesture that closed Android's.
