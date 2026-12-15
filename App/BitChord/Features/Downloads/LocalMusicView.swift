@@ -93,7 +93,7 @@ struct LocalMusicView: View {
         // Android's BackHandlers: Back clears a selection, then leaves a drill-down, before it
         // leaves the page. The system back button can't be intercepted, so it is swapped for one
         // that asks the page first while there is something to undo.
-        .navigationBarBackButtonHidden(state.isSelecting || state.inDrillDown)
+        .compatibleNavigationBarBackButtonHidden(state.isSelecting || state.inDrillDown)
         .toolbar {
             if state.isSelecting || state.inDrillDown {
                 ToolbarItem(placement: .navigationBarLeading) {
