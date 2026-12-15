@@ -92,7 +92,7 @@ struct PlayerCredits: View {
 
     @Environment(PlayerController.self) private var player
     @Environment(AppModel.self) private var app
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
     @State private var titleOverflowing = false
 
     var body: some View {
@@ -245,7 +245,7 @@ struct PlayerDeck: View {
     @Environment(PlayerController.self) private var player
     @Environment(AppModel.self) private var app
     @EnvironmentObject private var settings: AppSettings
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     var body: some View {
         VStack(spacing: 0) {
@@ -303,7 +303,7 @@ struct PlayerActions: View {
 
     @Environment(PlayerController.self) private var player
     @Environment(AppModel.self) private var app
-    @Environment(AppRouter.self) private var router
+    @EnvironmentObject private var router: AppRouter
 
     var body: some View {
         let output = AudioOutputStatus.shared.current
