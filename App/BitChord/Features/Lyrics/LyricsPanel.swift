@@ -46,6 +46,7 @@ struct LyricsPanel: View {
     @EnvironmentObject private var share: LyricsShareController
     @Environment(\.lyricsPanelChrome) private var chrome
     @Environment(\.scenePhase) private var scenePhase
+    @EnvironmentObject private var share: LyricsShareController
 
     @State private var ownSession: LyricsSession?
     @State private var ownTranslation = LyricsTranslationController()
@@ -90,7 +91,7 @@ struct LyricsPanel: View {
         // and the sheet draws them, so a new track or a re-fetched verse starts the pick over rather
         // than leaving stale indices behind.
         .onChangeCompat(of: shareKey, initial: true) { _, _ in
-            share?.configure(song: player?.currentSong, trackKey: trackKey, lines: session?.lines ?? [],
+            share.configure(song: player?.currentSong, trackKey: trackKey, lines: session?.lines ?? [],
                              subLines: translation.subLines,
                              artworkUrl: player?.currentSong?.thumbnailUrl)
         }
@@ -223,12 +224,11 @@ struct LyricsPanelContent: View {
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.lyricsPanelChrome) private var chrome
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
-    @Environment(\.injectedLyricsShare) private var share
-    @EnvironmentObject private var player: PlayerController
+        @EnvironmentObject private var player: PlayerController
     @StateObject private var model = LyricsPanelModel()
 
     var body: some View {
-        let picking = share?.picking ?? false
+        let picking = share.picking
         ZStack(alignment: .bottom) {
             if lines.isEmpty {
                 emptyState
@@ -246,10 +246,10 @@ struct LyricsPanelContent: View {
                     systemReduceMotion: systemReduceMotion,
                     particleTrigger: reduceMotion ? 0 : translation.transition,
                     picking: picking,
-                    picks: share?.picks ?? [],
-                    canPick: share != nil,
-                    onPick: { refused(share?.pick($0) ?? false) },
-                    onToggle: { refused(share?.toggle($0) ?? false) },
+                    picks: share.picks,
+                    canPick: true,
+                    onPick: { refused(share.pick($0)) },
+                    onToggle: { refused(share.toggle($0)) },
                     onSeek: onSeek
                 )
             }
@@ -257,7 +257,7 @@ struct LyricsPanelContent: View {
                                    shown: chrome.active && chrome.controlsOpen && !picking)
             // The bar arrives and leaves without a transition of its own: it is an instruction over
             // the words, and one that has to be legible the instant it is on.
-            if let share, share.picking {
+            if share.picking {
                 LyricsPickBar(shareEnabled: share.canShare,
                               onCancel: { share.cancel() },
                               onShare: { share.share() })
