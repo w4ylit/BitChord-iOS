@@ -58,7 +58,6 @@ struct AppIconPickerRow: View {
                     ForEach(AppIconChoice.allCases) { tile($0) }
                 }
             }
-            .scrollIndicators(.hidden)
         }
         .padding(.bottom, 6)
     }
