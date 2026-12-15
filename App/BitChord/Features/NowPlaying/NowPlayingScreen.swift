@@ -21,7 +21,7 @@ import Theming
 struct NowPlayingScreen: View {
     @Environment(PlayerController.self) private var player
     @EnvironmentObject private var router: AppRouter
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
 
     /// Handed the app's lyrics up front, so the first frame already shows what is loaded rather
@@ -240,7 +240,7 @@ private struct PortraitPlayer: View {
 
     @Environment(PlayerController.self) private var player
     @EnvironmentObject private var router: AppRouter
-    @Environment(AppModel.self) private var app
+    @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: AppSettings
     @Environment(LyricsShareController.self) private var lyricsShare: LyricsShareController?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
