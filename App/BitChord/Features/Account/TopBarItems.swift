@@ -68,7 +68,7 @@ private struct AppTopBarItems: ViewModifier {
         WithPerceptionTracking {
             content.toolbar {
                 if placement.showsItems {
-                    ToolbarItemGroup(placement: .topBarTrailing) {
+                    ToolbarItemGroup(placement: .compatTopBarTrailing) {
                         if placement.showsHistory {
                             Button {
                                 router.open(.history)

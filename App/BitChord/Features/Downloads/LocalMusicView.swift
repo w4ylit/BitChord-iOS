@@ -97,7 +97,7 @@ struct LocalMusicView: View {
             .navigationBarBackButtonHidden(state.isSelecting || state.inDrillDown)
             .toolbar {
                 if state.isSelecting || state.inDrillDown {
-                    ToolbarItem(placement: .topBarLeading) {
+                    ToolbarItem(placement: .compatTopBarLeading) {
                         Button {
                             withAnimation(.compatSnappy(duration: 0.3)) { _ = state.back() }
                         } label: {

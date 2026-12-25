@@ -331,7 +331,7 @@ struct AddonEditorSheet: View {
                         Button(L10n.save) { save() }.disabled(!model.canSubmit)
                     }
                 }
-                .interactiveDismissDisabled(model.busy)
+                .compatInteractiveDismissDisabled(model.busy)
             }
             .compatPresentationDetents([.medium, .large])
         }
@@ -411,7 +411,7 @@ struct ServerEditorSheet: View {
                         .disabled(!canSubmit)
                     }
                 }
-                .interactiveDismissDisabled(testing)
+                .compatInteractiveDismissDisabled(testing)
             }
             .compatPresentationDetents([.medium, .large])
         }

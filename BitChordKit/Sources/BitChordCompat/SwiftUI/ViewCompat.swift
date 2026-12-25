@@ -145,6 +145,33 @@ public extension View {
                 .background(PresentationProbe { presented, _ in presented.view.backgroundColor = .clear })
         }
     }
+
+    /// `popover(isPresented:arrowEdge:)` (iOS 16). Before that there is no popover modifier; on
+    /// iPhone a sheet is how a popover-style panel presents anyway (iPad keeps the sheet too — a
+    /// `UIPopoverController` cannot be reached from SwiftUI on iOS 15).
+    @ViewBuilder
+    func compatPopover(
+        isPresented: Binding<Bool>,
+        arrowEdge: Edge,
+        @ViewBuilder content: () -> some View
+    ) -> some View {
+        if #available(iOS 16.0, *) {
+            popover(isPresented: isPresented, arrowEdge: arrowEdge, content: content)
+        } else {
+            sheet(isPresented: isPresented, content: content)
+        }
+    }
+
+    /// `interactiveDismissDisabled(_:)` (iOS 16). Before that sheets always allow the swipe or
+    /// tap-outside dismiss, so this is a no-op.
+    @ViewBuilder
+    func compatInteractiveDismissDisabled(_ disabled: Bool) -> some View {
+        if #available(iOS 16.0, *) {
+            interactiveDismissDisabled(disabled)
+        } else {
+            self
+        }
+    }
 }
 
 // MARK: - Scrolling
@@ -419,7 +446,7 @@ public extension Font {
     /// `size:weight:` overload has been available since iOS 8.
     static func compatSystem(size: CGFloat, design: Font.Design = .default, weight: Font.Weight) -> Font {
         if #available(iOS 16.0, *) {
-            .system(size: size, design: design, weight: weight)
+            .system(size: size, weight: weight, design: design)
         } else {
             .system(size: size, weight: weight)
         }
@@ -514,6 +541,27 @@ private struct NavigationBarBackground: UIViewControllerRepresentable {
             bar.scrollEdgeAppearance = appearance
             bar.compactAppearance = appearance
         }
+    }
+}
+
+// MARK: - Toolbar placement (iOS 17 `.topBar*`)
+
+public extension ToolbarItemPlacement {
+    /// `.topBarTrailing` (iOS 17; `.navigationBarTrailing` on iOS 16). Before iOS 16 there is no
+    /// explicit leading/trailing placement, so `.automatic` stands in — on iPhone it lands in the
+    /// navigation bar's trailing slot.
+    static var compatTopBarTrailing: ToolbarItemPlacement {
+        if #available(iOS 17.0, *) { return .topBarTrailing }
+        if #available(iOS 16.0, *) { return .navigationBarTrailing }
+        return .automatic
+    }
+
+    /// `.topBarLeading` (iOS 17; `.navigationBarLeading` on iOS 16). Before iOS 16 there is no
+    /// leading placement, so `.automatic` stands in (on iPhone it lands trailing).
+    static var compatTopBarLeading: ToolbarItemPlacement {
+        if #available(iOS 17.0, *) { return .topBarLeading }
+        if #available(iOS 16.0, *) { return .navigationBarLeading }
+        return .automatic
     }
 }
 

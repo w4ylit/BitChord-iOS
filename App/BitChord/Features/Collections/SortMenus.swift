@@ -57,7 +57,7 @@ struct SongSortButton: View {
             }
             .accessibilityLabel(L10n.sortSongs)
             .accessibilityIdentifier("detail.sort")
-            .popover(isPresented: $open, arrowEdge: .top) {
+            .compatPopover(isPresented: $open, arrowEdge: .top) {
                 WithPerceptionTracking {
                     SongSortPanel(selected: settings.detailSongSort(for: browseId)) { option in
                         settings.setDetailSongSort(option, for: browseId)
