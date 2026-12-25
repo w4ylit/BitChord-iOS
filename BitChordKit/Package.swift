@@ -95,9 +95,11 @@ let package = Package(
         .package(url: "https://github.com/amosavian/AMSMB2.git", from: "4.0.0"),
         // microsoft/onnxruntime-swift-package-manager was deleted upstream (2026-11-18) and has
         // no official successor, which broke every fresh resolve (Codemagic, CI, new clones).
-        // This mirror preserves the original history, so tag 1.24.2 still points at the same
-        // commit b7fb7f7 that Package.resolved pins — byte-identical content, no version change.
-        .package(url: "https://github.com/jaeho0718/onnxruntime-swift-package-manager", exact: "1.24.2"),
+        // This mirror keeps the full package shape (both onnxruntime and onnxruntime_extensions
+        // binary targets) and hosts the prebuilt archives on GitHub Releases — the original
+        // download.onnxruntime.ai URLs fail with an invalid TLS certificate on build machines.
+        // Declared checksums match Microsoft's originals, so the archives are byte-identical.
+        .package(url: "https://github.com/w20labs/onnxruntime-swift-package-manager", exact: "1.24.2"),
         // @Perceptible backport for iOS 13-16 (the app targets iOS 15).
         .package(url: "https://github.com/pointfreeco/swift-perception", from: "2.0.0"),
         // NavigationStack backport for iOS 15 (uses the system NavigationStack from iOS 16).
