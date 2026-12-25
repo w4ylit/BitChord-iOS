@@ -109,7 +109,7 @@ struct ReplayWalletCard: View {
             HStack(alignment: .top, spacing: 10) {
                 Text(L10n.yourListeningExperience.uppercased(with: ReplayText.locale))
                     .font(.system(size: 11, weight: .bold))
-                    .tracking(1.4)
+                    .compatTracking(1.4)
                     .foregroundStyle(.white.opacity(0.72))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 ReplayLogo(height: 22)
@@ -123,7 +123,7 @@ struct ReplayWalletCard: View {
                 .minimumScaleFactor(0.7)
             Text(card.label.uppercased(with: ReplayText.locale))
                 .font(.system(size: 11, weight: .bold))
-                .tracking(1.8)
+                .compatTracking(1.8)
                 .foregroundStyle(.white.opacity(0.65))
             Spacer(minLength: 0).frame(maxHeight: .infinity).layoutPriority(-1)
             HStack(alignment: .bottom, spacing: 10) {
@@ -141,7 +141,7 @@ struct ReplayWalletCard: View {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(L10n.memberSince.uppercased(with: ReplayText.locale))
                             .font(.system(size: 7, weight: .semibold))
-                            .tracking(0.8)
+                            .compatTracking(0.8)
                             .multilineTextAlignment(.trailing)
                             .foregroundStyle(.white.opacity(0.55))
                         ReplayEmbossed(text: memberSince, size: 12)
@@ -190,7 +190,7 @@ struct ReplayEmbossed: View {
         WithPerceptionTracking {
             Text(text)
                 .font(Font.compatSystem(size: size, weight: .semibold, design: .monospaced))
-                .tracking(1.6)
+                .compatTracking(1.6)
                 .foregroundStyle(ReplayInk.polished)
                 .shadow(color: .black.opacity(0.6), radius: 2, y: 1.2)
                 .lineLimit(1)

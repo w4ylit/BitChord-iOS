@@ -286,7 +286,7 @@ private struct InAPartySections: View {
                 // Wide tracking: a string read out loud and typed by somebody else, not a word.
                 Text(state.code ?? "")
                     .font(Font.compatSystem(size: 36, weight: .regular, design: .default))
-                    .tracking(8)
+                    .compatTracking(8)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 10)
                     .padding(.bottom, 6)

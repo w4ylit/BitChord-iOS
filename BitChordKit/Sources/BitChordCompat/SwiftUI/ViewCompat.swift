@@ -426,6 +426,19 @@ public extension Font {
     }
 }
 
+public extension View {
+    /// `tracking(_:)` (iOS 16+ letter spacing). Before that there is no letter-spacing modifier,
+    /// so this is a no-op.
+    @ViewBuilder
+    func compatTracking(_ spacing: CGFloat) -> some View {
+        if #available(iOS 16.0, *) {
+            tracking(spacing)
+        } else {
+            self
+        }
+    }
+}
+
 // MARK: - Animation presets (iOS 17)
 
 public extension Animation {

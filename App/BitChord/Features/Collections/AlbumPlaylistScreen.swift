@@ -168,7 +168,7 @@ struct AlbumPlaylistScreen: View {
                 if !lines.meta.isEmpty {
                     Text(lines.meta)
                         .font(CollectionsType.labelSmall)
-                        .tracking(0.7)
+                        .compatTracking(0.7)
                         .foregroundStyle(palette.onBackgroundVariantColor)
                         .lineLimit(1)
                         .padding(.top, 5)

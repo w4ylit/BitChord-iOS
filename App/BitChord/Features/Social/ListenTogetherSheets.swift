@@ -547,7 +547,7 @@ struct InviteSheet: View {
                         Button(action: onCopyCode) {
                             Text(code)
                                 .font(.headline.weight(.bold))
-                                .tracking(3)
+                                .compatTracking(3)
                                 .foregroundStyle(Color.accentColor)
                         }
                         .buttonStyle(.plain)

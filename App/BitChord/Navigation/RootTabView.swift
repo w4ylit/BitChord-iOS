@@ -131,7 +131,9 @@ struct TabStack: View {
                             .appTopBar(TopBarPlacement(tab: tab, route: route, path: router.path(for: tab)))
                     }
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
+            // `safeAreaInset(edge:spacing:)` is iOS 16+; the alignment-based overload (iOS 14+)
+            // is equivalent here with a zero spacing.
+            .safeAreaInset(.bottom) {
                 BottomAccessory(tab: tab)
             }
         }

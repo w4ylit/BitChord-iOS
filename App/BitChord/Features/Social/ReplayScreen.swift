@@ -456,7 +456,7 @@ private struct ReplayHabits: View {
                 .foregroundStyle(ink)
             Text(label)
                 .font(.caption2)
-                .tracking(1)
+                .compatTracking(1)
                 .foregroundStyle(ink.opacity(0.55))
         }
         .frame(maxWidth: .infinity)
