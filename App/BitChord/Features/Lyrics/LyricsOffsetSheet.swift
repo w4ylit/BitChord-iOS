@@ -59,7 +59,7 @@ struct LyricsOffsetSheet: View {
 
                 VStack(spacing: 8) {
                     Text(control.readout)
-                        .font(.system(.title, design: .default, weight: .semibold).monospacedDigit())
+                        .font(Font.compatSystem(.title, weight: .semibold).monospacedDigit())
                         .foregroundStyle(.white)
                         .compatNumericTextTransition(value: Double(control.offsetMs))
                         .animation(.compatSnappy, value: control.offsetMs)

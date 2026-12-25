@@ -401,6 +401,31 @@ public extension View {
     }
 }
 
+// MARK: - Font (iOS 16 `design:` + `weight:` overloads)
+
+public extension Font {
+    /// `Font.system(_:design:weight:)` (iOS 16+). Before that there is no single Font API
+    /// combining a text style, a design and a weight, so the weight is dropped on iOS 15 and
+    /// the style keeps its system default weight.
+    static func compatSystem(_ style: Font.TextStyle, design: Font.Design = .default, weight: Font.Weight) -> Font {
+        if #available(iOS 16.0, *) {
+            .system(style, design: design, weight: weight)
+        } else {
+            .system(style)
+        }
+    }
+
+    /// `Font.system(size:design:weight:)` (iOS 16+). On iOS 15 the design is dropped; the
+    /// `size:weight:` overload has been available since iOS 8.
+    static func compatSystem(size: CGFloat, design: Font.Design = .default, weight: Font.Weight) -> Font {
+        if #available(iOS 16.0, *) {
+            .system(size: size, design: design, weight: weight)
+        } else {
+            .system(size: size, weight: weight)
+        }
+    }
+}
+
 // MARK: - Animation presets (iOS 17)
 
 public extension Animation {

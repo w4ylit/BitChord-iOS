@@ -156,12 +156,31 @@ struct PlainWidgetControl: View {
     }
 }
 
+private extension Font {
+    /// `Font.system(_:weight:)` (iOS 16+). Before that there is no single Font API combining a
+    /// text style with a weight, so the weight is dropped and the style keeps its system weight.
+    /// Local to this file: the widget extension can't link the kit's compat module.
+    static func compatSystemFont(_ style: Font.TextStyle, weight: Font.Weight) -> Font {
+        if #available(iOS 16.0, *) {
+            .system(style, weight: weight)
+        } else {
+            .system(style)
+        }
+    }
+}
+
 private extension View {
     @ViewBuilder
     func widgetBackground<Background: View>(_ canvas: WidgetCanvas, @ViewBuilder _ background: () -> Background) -> some View {
         switch canvas {
         case .widgetKit:
-            containerBackground(for: .widget) { background() }
+            if #available(iOS 17.0, *) {
+                containerBackground(for: .widget) { background() }
+            } else {
+                // containerBackground is iOS 17+; on iOS 15/16 WidgetKit rounds and clips the
+                // widget itself, so the background goes on the view directly.
+                self.background { background() }
+            }
         case .inline:
             self.background { background() }
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -182,7 +201,7 @@ struct CompactWidgetView: View {
         VStack(spacing: 3) {
             Spacer(minLength: 0)
             Text(face.title)
-                .font(.system(.footnote, weight: .semibold))
+                .font(Font.compatSystemFont(.footnote, weight: .semibold))
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -229,7 +248,7 @@ struct WideWidgetView: View {
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(face.title)
-                        .font(.system(.subheadline, weight: .semibold))
+                        .font(Font.compatSystemFont(.subheadline, weight: .semibold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
                     if face.hasTrack, let artist = face.artist {
@@ -292,7 +311,7 @@ struct PillWidgetView: View {
             .accessibilityLabel(SharedStrings.widgetArtwork)
             VStack(alignment: .leading, spacing: 0) {
                 Text(face.pillTitle)
-                    .font(.system(.callout, weight: .semibold))
+                    .font(Font.compatSystemFont(.callout, weight: .semibold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .padding(.horizontal, 10)

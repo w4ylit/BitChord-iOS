@@ -90,7 +90,7 @@ struct PartyLanding: View {
             VStack(spacing: 0) {
                 GlowingAvatar(url: avatarUrl)
                 Text(L10n.listenTogetherLandingTitle)
-                    .font(.system(.title, design: .default, weight: .bold))
+                    .font(Font.compatSystem(.title, weight: .bold))
                     .multilineTextAlignment(.center)
                     .padding(.top, 20)
                 Text(L10n.listenTogetherLandingSubtitle)

@@ -189,7 +189,7 @@ struct ReplayEmbossed: View {
     var body: some View {
         WithPerceptionTracking {
             Text(text)
-                .font(.system(size: size, weight: .semibold, design: .monospaced))
+                .font(Font.compatSystem(size: size, weight: .semibold, design: .monospaced))
                 .tracking(1.6)
                 .foregroundStyle(ReplayInk.polished)
                 .shadow(color: .black.opacity(0.6), radius: 2, y: 1.2)
